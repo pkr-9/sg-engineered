@@ -1,0 +1,191 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Base: Crisp White / Light Slate */
+    --background: 0 0% 100%;
+    --foreground: 220 14% 10%;
+
+    /* Cards: Clean white with subtle contrast */
+    --card: 0 0% 100%;
+    --card-foreground: 220 14% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 14% 10%;
+
+    /* Primary: Professional Emerald/Teal */
+    --primary: 150 60% 40%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary: Light Slate for subtle backgrounds */
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 220 14% 10%;
+
+    /* Muted: Soft grayish-blue for readable secondary text */
+    --muted: 220 14% 94%;
+    --muted-foreground: 220 10% 40%;
+
+    /* Accent: Very light emerald for hover states */
+    --accent: 150 40% 94%;
+    --accent-foreground: 150 60% 30%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Borders & Rings: Crisp and subtle */
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 150 60% 40%;
+
+    --radius: 0.5rem; /* Reduced radius for a sharper, more professional edge */
+
+    --gear-scroll-progress: 0;
+    --gear-scroll-ease: 0;
+  }
+
+  .dark {
+    /* Base: Deep Charcoal/Slate (Not pure black) */
+    --background: 220 10% 4%;
+    --foreground: 220 14% 90%;
+
+    /* Cards: Slightly elevated slate */
+    --card: 220 10% 6%;
+    --card-foreground: 220 14% 90%;
+    --popover: 220 10% 6%;
+    --popover-foreground: 220 14% 90%;
+
+    /* Primary: Vibrant Emerald for dark mode contrast */
+    --primary: 150 60% 50%;
+    --primary-foreground: 220 10% 4%;
+
+    /* Secondary: Dark interactive surfaces */
+    --secondary: 220 10% 12%;
+    --secondary-foreground: 220 14% 90%;
+
+    /* Muted: Readable gray for paragraphs */
+    --muted: 220 10% 12%;
+    --muted-foreground: 220 10% 65%;
+
+    /* Accent: Dark emerald hover */
+    --accent: 150 40% 12%;
+    --accent-foreground: 150 60% 60%;
+
+    --destructive: 0 62% 40%;
+    --destructive-foreground: 220 14% 90%;
+
+    /* Borders & Rings */
+    --border: 220 10% 16%;
+    --input: 220 10% 16%;
+    --ring: 150 60% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  #root {
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .gear-bg-grid {
+    background-image:
+      linear-gradient(
+        to right,
+        hsl(var(--foreground) / 0.03) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        hsl(var(--foreground) / 0.03) 1px,
+        transparent 1px
+      );
+    background-size: 84px 84px;
+    opacity: 0.55;
+  }
+
+  .gear-bg-vignette {
+    background:
+      radial-gradient(
+        circle at 50% 18%,
+        hsl(var(--primary) / 0.05),
+        transparent 44%
+      ),
+      radial-gradient(
+        circle at 50% 50%,
+        transparent 45%,
+        hsl(var(--background) / 0.18) 100%
+      );
+  }
+
+  .gear-bg-item {
+    opacity: calc(
+      var(--gear-base-opacity) +
+        (var(--gear-scroll-ease, 0) * var(--gear-opacity-range))
+    );
+    will-change: transform, opacity;
+    animation: gear-drift var(--gear-duration) ease-in-out infinite alternate;
+    animation-delay: var(--gear-delay);
+    filter: drop-shadow(0 0 1px hsl(var(--foreground) / 0.05));
+  }
+}
+
+@keyframes gear-drift {
+  from {
+    transform: translate3d(
+        calc(var(--gear-drift-x) * -1),
+        calc(var(--gear-drift-y) * -1),
+        0
+      )
+      rotate(
+        calc(
+          var(--gear-base-rotation) +
+            (var(--gear-scroll-ease, 0) * var(--gear-spin-range)) - 4deg
+        )
+      )
+      scale(calc(0.95 + var(--gear-scroll-ease, 0) * 0.04));
+  }
+
+  to {
+    transform: translate3d(var(--gear-drift-x), var(--gear-drift-y), 0)
+      rotate(
+        calc(
+          var(--gear-base-rotation) +
+            (var(--gear-scroll-ease, 0) * var(--gear-spin-range)) + 4deg
+        )
+      )
+      scale(calc(0.95 + var(--gear-scroll-ease, 0) * 0.04));
+  }
+}
+
+@keyframes slow-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+}
+.animate-sonar {
+  animation: slow-pulse 5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gear-bg-item {
+    animation: none;
+  }
+}
