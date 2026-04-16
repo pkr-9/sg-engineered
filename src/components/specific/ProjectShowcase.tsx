@@ -8,7 +8,7 @@ import {
 import { Github, ExternalLink, Code2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { personalProjects } from "@/data/portfolio-data";
+import { personalProjects } from "@/data/project-data";
 
 // --- ANIMATION VARIANTS ---
 const containerVariants = {

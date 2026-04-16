@@ -12,7 +12,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { industrialProjects } from "@/data/portfolio-data";
+import { industrialProjects } from "@/data/project-data";
 
 function IndustrialCard({
   project,

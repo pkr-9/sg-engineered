@@ -4,80 +4,82 @@
 
 @layer base {
   :root {
-    /* Base: Crisp White / Light Slate */
     --background: 0 0% 100%;
     --foreground: 220 14% 10%;
 
-    /* Cards: Clean white with subtle contrast */
     --card: 0 0% 100%;
     --card-foreground: 220 14% 10%;
+
     --popover: 0 0% 100%;
     --popover-foreground: 220 14% 10%;
 
-    /* Primary: Professional Emerald/Teal */
     --primary: 150 60% 40%;
     --primary-foreground: 0 0% 100%;
 
-    /* Secondary: Light Slate for subtle backgrounds */
     --secondary: 220 14% 96%;
     --secondary-foreground: 220 14% 10%;
 
-    /* Muted: Soft grayish-blue for readable secondary text */
     --muted: 220 14% 94%;
     --muted-foreground: 220 10% 40%;
 
-    /* Accent: Very light emerald for hover states */
     --accent: 150 40% 94%;
     --accent-foreground: 150 60% 30%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    /* Borders & Rings: Crisp and subtle */
     --border: 220 13% 91%;
     --input: 220 13% 91%;
     --ring: 150 60% 40%;
 
-    --radius: 0.5rem; /* Reduced radius for a sharper, more professional edge */
+    --radius: 0.5rem;
 
-    --gear-scroll-progress: 0;
-    --gear-scroll-ease: 0;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
   }
 
   .dark {
-    /* Base: Deep Charcoal/Slate (Not pure black) */
     --background: 220 10% 4%;
     --foreground: 220 14% 90%;
 
-    /* Cards: Slightly elevated slate */
     --card: 220 10% 6%;
     --card-foreground: 220 14% 90%;
     --popover: 220 10% 6%;
     --popover-foreground: 220 14% 90%;
 
-    /* Primary: Vibrant Emerald for dark mode contrast */
     --primary: 150 60% 50%;
     --primary-foreground: 220 10% 4%;
 
-    /* Secondary: Dark interactive surfaces */
     --secondary: 220 10% 12%;
     --secondary-foreground: 220 14% 90%;
 
-    /* Muted: Readable gray for paragraphs */
     --muted: 220 10% 12%;
     --muted-foreground: 220 10% 65%;
 
-    /* Accent: Dark emerald hover */
     --accent: 150 40% 12%;
     --accent-foreground: 150 60% 60%;
 
     --destructive: 0 62% 40%;
     --destructive-foreground: 220 14% 90%;
 
-    /* Borders & Rings */
     --border: 220 10% 16%;
     --input: 220 10% 16%;
     --ring: 150 60% 50%;
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
   }
 }
 
@@ -153,7 +155,6 @@
       )
       scale(calc(0.95 + var(--gear-scroll-ease, 0) * 0.04));
   }
-
   to {
     transform: translate3d(var(--gear-drift-x), var(--gear-drift-y), 0)
       rotate(
@@ -180,6 +181,7 @@
     opacity: 0.8;
   }
 }
+
 .animate-sonar {
   animation: slow-pulse 5s ease-in-out infinite;
 }
@@ -188,4 +190,18 @@
   .gear-bg-item {
     animation: none;
   }
+}
+
+.custom-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--primary)) transparent;
+}
+
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: hsl(var(--primary) / 0.4);
+  border-radius: 10px;
 }

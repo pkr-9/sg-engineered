@@ -10,6 +10,7 @@ import {
   Route,
 } from "react-router-dom";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import { LoadingScreen } from "@/components/LoadingScreen";
 import Projects from "@/pages/Projects";
 // Pages
 import NotFound from "@/pages/NotFound";
@@ -24,8 +25,9 @@ const RootLayout = () => {
   return (
     <div className="relative min-h-screen font-sans antialiased overflow-x-hidden">
       <StickyGearBackground />
+      <LoadingScreen durationMs={3500} />
 
-      <div className="relative z-10 bg-background">
+      <div className="relative z-10 bg-transparent">
         <Outlet />
       </div>
 

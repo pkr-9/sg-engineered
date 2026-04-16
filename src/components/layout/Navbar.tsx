@@ -88,7 +88,7 @@ export function Navbar() {
 
           {/* 4. Contact Action Button (Anchor link to section) */}
           <Link
-            to="/#contact"
+            to="/contact"
             className="group relative inline-flex items-center justify-center px-5 py-2 text-sm font-bold text-primary-foreground bg-primary rounded-full overflow-hidden transition-transform active:scale-95"
           >
             {/* Hover shine effect */}

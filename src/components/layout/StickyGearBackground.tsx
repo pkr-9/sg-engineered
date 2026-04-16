@@ -1,3 +1,26 @@
+import { motion } from "framer-motion";
+
+export function StickyGearBackground() {
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+    >
+      <motion.img
+        src="/assets/images/sticky-bg.png"
+        alt=""
+        className="absolute inset-0 h-full w-full object-cover object-center opacity-25 saturate-110"
+        initial={{ scale: 1.03, y: 0 }}
+        animate={{ scale: [1.03, 1.05, 1.03], y: [0, -10, 0] }}
+        transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
+      />
+
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.04),transparent_42%),radial-gradient(circle_at_center,transparent_45%,hsl(var(--background)/0.82)_100%)]" />
+      <div className="absolute inset-0 bg-gradient-to-b from-background/35 via-background/10 to-background/75" />
+    </div>
+  );
+}
+
 // moiré pattern or interference pattern
 
 // good for dark mode
@@ -22,58 +45,63 @@
 //     </div>
 //   );
 // }
-import { useTheme } from "@/components/ThemeProvider";
 
-// Responsive version dynamically adjusting styles based on theme
-export function StickyGearBackground() {
-  const { theme } = useTheme(); // Simplified, replace with your theme detection mechanism
-  const isDarkMode = theme === "dark";
+// working -------------------------------------------------------------------------------------------------------------------------------------
 
-  // Define optimized gradient colors/opacities for light and dark modes
-  // Keep the performance bottleneck-free pattern by using consistent spacing (41px)
-  const glowColor = isDarkMode ? "#22c55e10" : "#16653430";
-  const lineColor1 = isDarkMode ? "#22c55e05" : "#1665341A";
-  const lineColor2 = isDarkMode ? "#22c55e15" : "#16653433";
+// import { useTheme } from "@/components/ThemeProvider";
 
-  return (
-    <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none bg-background dark:bg-dark-background">
-      {" "}
-      {/* responsive background context */}
-      <div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[60vw] h-[60vw] blur-3xl"
-        style={{
-          backgroundImage: `radial-gradient(circle, ${glowColor}, transparent 60%)`,
-        }}
-      />
-      <div className="absolute inset-0 animate-sonar">
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage: `repeating-radial-gradient(circle at 100% 50%, transparent 0, transparent 40px, ${lineColor1} 40px, ${lineColor2} 41px)`,
-          }}
-        />
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage: `repeating-radial-gradient(circle at 50% 100%, transparent 0, transparent 40px, ${lineColor1} 40px, ${lineColor2} 41px)`,
-          }}
-        />
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage: `repeating-radial-gradient(circle at 50% 50%, transparent 0, transparent 40px, ${lineColor1} 40px, ${lineColor2} 41px)`,
-          }}
-        />
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage: `repeating-radial-gradient(circle at 0% 50%, transparent 0, transparent 40px, ${lineColor1} 40px, ${lineColor2} 41px)`,
-          }}
-        />
-      </div>
-    </div>
-  );
-}
+// // Responsive version dynamically adjusting styles based on theme
+// export function StickyGearBackground() {
+//   const { theme } = useTheme(); // Simplified, replace with your theme detection mechanism
+//   const isDarkMode = theme === "dark";
+
+//   // Define optimized gradient colors/opacities for light and dark modes
+//   // Keep the performance bottleneck-free pattern by using consistent spacing (41px)
+//   const glowColor = isDarkMode ? "#22c55e10" : "#16653430";
+//   const lineColor1 = isDarkMode ? "#22c55e05" : "#1665341A";
+//   const lineColor2 = isDarkMode ? "#22c55e15" : "#16653433";
+
+//   return (
+//     <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none bg-background dark:bg-dark-background">
+//       {" "}
+//       {/* responsive background context */}
+//       <div
+//         className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[60vw] h-[60vw] blur-3xl"
+//         style={{
+//           backgroundImage: `radial-gradient(circle, ${glowColor}, transparent 60%)`,
+//         }}
+//       />
+//       <div className="absolute inset-0 animate-sonar">
+//         <div
+//           className="absolute inset-0"
+//           style={{
+//             backgroundImage: `repeating-radial-gradient(circle at 100% 50%, transparent 0, transparent 40px, ${lineColor1} 40px, ${lineColor2} 41px)`,
+//           }}
+//         />
+//         <div
+//           className="absolute inset-0"
+//           style={{
+//             backgroundImage: `repeating-radial-gradient(circle at 50% 100%, transparent 0, transparent 40px, ${lineColor1} 40px, ${lineColor2} 41px)`,
+//           }}
+//         />
+//         <div
+//           className="absolute inset-0"
+//           style={{
+//             backgroundImage: `repeating-radial-gradient(circle at 50% 50%, transparent 0, transparent 40px, ${lineColor1} 40px, ${lineColor2} 41px)`,
+//           }}
+//         />
+//         <div
+//           className="absolute inset-0"
+//           style={{
+//             backgroundImage: `repeating-radial-gradient(circle at 0% 50%, transparent 0, transparent 40px, ${lineColor1} 40px, ${lineColor2} 41px)`,
+//           }}
+//         />
+//       </div>
+//     </div>
+//   );
+// }
+
+// -------------------------------------------------------------------------------------------------------------------------------------
 
 // Bob Ross
 // export function StickyGearBackground() {

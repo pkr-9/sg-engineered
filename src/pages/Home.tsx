@@ -4,8 +4,9 @@ import Experience from "@/components/specific/about/Experience";
 import Education from "@/components/specific/about/Education";
 import Achievements from "@/components/specific/about/Achievements";
 import Certifications from "@/components/specific/about/Certifications";
+import AIWorkflowSection from "@/components/sections/AIWorkflowSection";
 // import { StickyGearBackground } from "@/components/layout/StickyGearBackground";
-import Contact from "@/pages/Contact";
+import ContactForm from "@/components/sections/ContactForm";
 import { motion } from "framer-motion";
 
 export default function Home() {
@@ -19,6 +20,9 @@ export default function Home() {
 
         {/* 2. Tech Stack & Competencies */}
         <TechEcosystem />
+
+        {/* 2.5. AI Workflow Section */}
+        <AIWorkflowSection />
 
         {/* 3. Professional History (Timeline) */}
         <section className="py-24 bg-transparent relative">
@@ -65,7 +69,7 @@ export default function Home() {
           <div className="container">
             {/* We reuse your existing Contact page component, but wrap it beautifully */}
             <div className="max-w-3xl mx-auto bg-card border border-border rounded-2xl p-8 md:p-12 shadow-sm">
-              <Contact />
+              <ContactForm />
             </div>
           </div>
         </section>
