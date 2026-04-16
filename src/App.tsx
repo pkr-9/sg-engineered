@@ -25,7 +25,7 @@ const RootLayout = () => {
   return (
     <div className="relative min-h-screen font-sans antialiased overflow-x-hidden">
       <StickyGearBackground />
-      <LoadingScreen durationMs={3500} />
+      <LoadingScreen durationMs={1500} />
 
       <div className="relative z-10 bg-transparent">
         <Outlet />
