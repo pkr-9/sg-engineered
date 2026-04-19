@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, X, LayoutGrid, FolderOpen } from "lucide-react";
+import { ArrowUpRight, X, LayoutGrid } from "lucide-react";
 import {
   STATIC_PROJECTS,
   type StaticProjectCompany,
@@ -42,15 +42,13 @@ function LogoTile({
 }) {
   const [imageFailed, setImageFailed] = useState(false);
 
-  const tileHeight = compact ? "h-28 sm:h-32" : "h-32 sm:h-36";
-
   return (
     <motion.button
       type="button"
       onClick={onClick}
       whileHover={{ y: -4, scale: 1.01 }}
       whileTap={{ scale: 0.985 }}
-      className={`group relative w-full overflow-hidden rounded-2xl border border-white/10 bg-background/30 backdrop-blur-md shadow-[0_10px_40px_rgba(0,0,0,0.15)] transition-all ${tileHeight} break-inside-avoid`}
+      className={`group relative w-full overflow-hidden rounded-2xl border border-white/10 bg-background/30 backdrop-blur-md shadow-[0_10px_40px_rgba(0,0,0,0.15)] transition-all ${compact ? "h-28 sm:h-32" : "aspect-square"}`}
       aria-label={`Open details for ${company.companyName}`}
     >
       <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-emerald-400/10 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
@@ -58,10 +56,11 @@ function LogoTile({
 
       <div className="relative flex h-full items-center justify-center p-4">
         {!imageFailed ? (
+          // fix the logo image height and width to prevent layout shift, and use object-contain to maintain aspect ratio
           <img
             src={company.logoSrc}
             alt={company.companyName}
-            className="object-contain p-4 transition-transform duration-300 group-hover:scale-105"
+            className="object-contain transition-transform duration-300 group-hover:scale-105 max-h-60 max-w-full"
             loading="lazy"
             onError={() => setImageFailed(true)}
           />
@@ -96,7 +95,7 @@ function DialogShell({
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="fixed inset-0 z-[999] flex items-center justify-center bg-black/70 px-4 py-6 backdrop-blur-md"
+      className="fixed inset-0 z-[999] flex items-start justify-center overflow-y-auto bg-black/70 px-4 py-4 backdrop-blur-md sm:items-center sm:py-6"
       onClick={onClose}
     >
       <motion.div
@@ -104,13 +103,13 @@ function DialogShell({
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 18, scale: 0.98 }}
         transition={{ type: "spring", stiffness: 220, damping: 22 }}
-        className={`relative w-full ${className}`}
+        className={`relative my-auto w-full ${className}`}
         onClick={(e) => e.stopPropagation()}
       >
         <button
           type="button"
           onClick={onClose}
-          className="absolute right-4 top-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-background/80 text-foreground/80 backdrop-blur-md transition hover:bg-background hover:text-foreground"
+          className="absolute right-3 top-3 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-background/80 text-foreground/80 backdrop-blur-md transition hover:bg-background hover:text-foreground sm:right-4 sm:top-4"
           aria-label={`Close ${title}`}
         >
           <X className="h-4 w-4" />
@@ -158,15 +157,15 @@ export default function StaticProjects() {
   }, [isAllOpen, selectedCompany]);
 
   return (
-    <section className="relative py-24">
+    <section className="relative py-16 sm:py-20 lg:py-24">
       <div className="container mx-auto px-4 md:px-6">
-        <div className="mb-12 max-w-3xl space-y-4">
+        <div className="mb-10 max-w-3xl space-y-4 sm:mb-12">
           {/* <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3 py-1 text-sm font-medium text-primary backdrop-blur-md">
             <FolderOpen className="h-4 w-4" />
             Client Websites
           </div> */}
 
-          <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-foreground">
+          <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-5xl">
             Client{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-emerald-300">
               Projects
@@ -180,15 +179,14 @@ export default function StaticProjects() {
           </p> */}
         </div>
 
-        {/* Masonry preview */}
-        <div className="columns-1 gap-4 sm:columns-2 lg:columns-3 xl:columns-4 [column-fill:_balance]">
+        {/* Square grid preview */}
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-6">
           {previewProjects.map((company) => (
-            <div key={company.id} className="mb-4">
-              <LogoTile
-                company={company}
-                onClick={() => setSelectedCompanyId(company.id)}
-              />
-            </div>
+            <LogoTile
+              key={company.id}
+              company={company}
+              onClick={() => setSelectedCompanyId(company.id)}
+            />
           ))}
         </div>
 
@@ -216,7 +214,7 @@ export default function StaticProjects() {
             className="max-w-7xl"
           >
             <div className="overflow-hidden rounded-3xl border border-white/10 bg-background/95 shadow-[0_30px_80px_rgba(0,0,0,0.35)]">
-              <div className="flex items-start justify-between gap-4 border-b border-white/5 px-5 py-5 md:px-6">
+              <div className="flex flex-col items-start gap-4 border-b border-white/5 px-5 py-5 sm:flex-row sm:justify-between md:px-6">
                 <div>
                   <p className="text-xs uppercase tracking-[0.3em] text-primary/80">
                     Client collection
@@ -235,15 +233,13 @@ export default function StaticProjects() {
               </div>
 
               <div className="max-h-[75vh] overflow-y-auto px-5 py-6 md:px-6">
-                <div className="columns-1 gap-4 sm:columns-2 lg:columns-3 xl:columns-4 [column-fill:_balance]">
+                <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
                   {STATIC_PROJECTS.map((company) => (
-                    <div key={company.id} className="mb-4">
-                      <LogoTile
-                        company={company}
-                        onClick={() => setSelectedCompanyId(company.id)}
-                        compact
-                      />
-                    </div>
+                    <LogoTile
+                      key={company.id}
+                      company={company}
+                      onClick={() => setSelectedCompanyId(company.id)}
+                    />
                   ))}
                 </div>
               </div>
@@ -261,7 +257,7 @@ export default function StaticProjects() {
             className="max-w-3xl"
           >
             <div className="flex max-h-[85vh] w-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-background/95 shadow-[0_30px_80px_rgba(0,0,0,0.45)]">
-              <div className="relative shrink-0 border-b border-white/5 px-5 py-12 md:px-6">
+              <div className="relative shrink-0 border-b border-white/5 px-5 py-8 sm:py-10 md:px-6 md:py-12">
                 <div className="absolute inset-0 bg-gradient-to-r from-primary/10 via-transparent to-emerald-400/10" />
                 <div className="relative flex flex-col gap-5 md:flex-row md:items-center">
                   <div className="relative h-24 w-full overflow-hidden rounded-2xl border border-white/10 bg-background/40 md:w-56">
@@ -276,12 +272,12 @@ export default function StaticProjects() {
                     <p className="text-xs uppercase tracking-[0.3em] text-primary/80">
                       Selected company
                     </p>
-                    <h3 className="text-2xl md:text-3xl font-bold text-foreground">
+                    <h3 className="text-2xl font-bold text-foreground md:text-3xl">
                       {selectedCompany.companyName}
                     </h3>
-                    <p className="max-w-xl text-sm md:text-base text-muted-foreground">
+                    <p className="max-w-xl text-sm text-muted-foreground md:text-base">
                       A collection of client websites delivered under the same
-                      brand, presented as background-open links in new tabs.
+                      brand.
                     </p>
                   </div>
                 </div>
@@ -300,13 +296,13 @@ export default function StaticProjects() {
                       href={site.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group flex items-center justify-between rounded-2xl border border-white/10 bg-background/40 px-4 py-4 transition hover:border-primary/30 hover:bg-primary/5"
+                      className="group flex min-w-0 items-center justify-between gap-3 rounded-2xl border border-white/10 bg-background/40 px-4 py-4 transition hover:border-primary/30 hover:bg-primary/5"
                     >
                       <div className="min-w-0">
                         <p className="font-semibold text-foreground group-hover:text-primary transition-colors">
                           {site.label}
                         </p>
-                        <p className="mt-1 truncate text-xs text-muted-foreground">
+                        <p className="mt-1 break-all text-xs text-muted-foreground sm:truncate">
                           {site.url}
                         </p>
                       </div>

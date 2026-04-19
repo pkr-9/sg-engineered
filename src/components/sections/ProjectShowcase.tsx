@@ -5,6 +5,7 @@ import {
   easeOut,
 } from "framer-motion";
 import { Github, ExternalLink, Code2 } from "lucide-react";
+import { Link } from "react-router-dom";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { personalProjects } from "@/data/project-data";
@@ -36,9 +37,19 @@ function ProjectCard({ project }: { project: (typeof personalProjects)[0] }) {
   return (
     <motion.div
       variants={cardVariants}
-      className="group relative rounded-2xl bg-transparent backdrop-blur-sm border border-border overflow-hidden"
+      className="group relative overflow-hidden rounded-2xl border border-border bg-transparent backdrop-blur-sm"
       onMouseMove={handleMouseMove}
     >
+      <div className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center bg-gradient-to-br from-slate-900/75 via-slate-600/45 to-zinc-900/75 opacity-0 grayscale transition-opacity duration-300 group-hover:pointer-events-auto group-hover:opacity-100">
+        <Button
+          size="sm"
+          className="border border-white/30 bg-white/10 text-white backdrop-blur-md transition hover:bg-white hover:text-black"
+          asChild
+        >
+          <Link to="/contact">Request Access</Link>
+        </Button>
+      </div>
+
       <motion.div
         className="pointer-events-none absolute -inset-px rounded-2xl opacity-0 transition duration-300 group-hover:opacity-100"
         style={{
@@ -64,7 +75,7 @@ function ProjectCard({ project }: { project: (typeof personalProjects)[0] }) {
           </div>
         </div>
 
-        <div className="flex flex-col flex-1 p-6 space-y-4">
+        <div className="flex flex-1 flex-col space-y-4 p-5 sm:p-6">
           <div>
             <h3 className="text-xl font-bold tracking-tight text-foreground group-hover:text-primary transition-colors">
               {project.title}
@@ -90,7 +101,7 @@ function ProjectCard({ project }: { project: (typeof personalProjects)[0] }) {
             )}
           </div>
 
-          <div className="flex gap-3 pt-4 mt-auto">
+          <div className="mt-auto flex flex-col gap-3 pt-4 sm:flex-row">
             {project.demoUrl && project.demoUrl !== "#" && (
               <Button
                 size="sm"
@@ -123,19 +134,19 @@ function ProjectCard({ project }: { project: (typeof personalProjects)[0] }) {
 
 export default function ProjectShowcase() {
   return (
-    <div className="container py-24">
-      <div className="flex flex-col items-center text-center mb-16 space-y-4">
+    <div className="container py-16 sm:py-20 lg:py-24">
+      <div className="mb-12 flex flex-col items-center space-y-4 text-center sm:mb-16">
         <div className="inline-flex items-center rounded-full border border-primary/20 bg-primary/5 px-3 py-1 text-sm font-medium text-primary backdrop-blur-md">
           <Code2 className="mr-2 h-4 w-4" />
           Innovation Lab
         </div>
-        <h2 className="text-3xl md:text-5xl font-bold tracking-tight">
+        <h2 className="text-3xl font-bold tracking-tight md:text-5xl">
           Personal{" "}
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent-foreground">
             Projects
           </span>
         </h2>
-        <p className="text-muted-foreground max-w-2xl text-lg">
+        <p className="max-w-2xl text-base text-muted-foreground sm:text-lg">
           A collection of experiments, side-projects, and open-source
           contributions. Exploring the boundaries of AI, Web, and System Design.
         </p>
@@ -146,7 +157,7 @@ export default function ProjectShowcase() {
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, margin: "-100px" }}
-        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+        className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8"
       >
         {personalProjects.map((project) => (
           <ProjectCard key={project.id} project={project} />

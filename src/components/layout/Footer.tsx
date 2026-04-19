@@ -1,36 +1,32 @@
+import { ArrowUpRight, Github, Linkedin, Mail, Terminal } from "lucide-react";
 import { Link } from "react-router-dom";
-import { Github, Linkedin, Mail, ArrowUpRight, Terminal } from "lucide-react";
+
+import { Logo } from "@/components/layout/Logo";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/data/portfolio-data";
-import { Logo } from "@/components/layout/Logo";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="relative w-full border-t border-border/60 bg-transparent overflow-hidden pt-16 pb-8">
-      {/* Background Decor - Professional Blueprint Grid */}
-      {/* <div className="absolute inset-0 z-0 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none" />
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent pointer-events-none" /> */}
-
+    <footer className="relative w-full overflow-hidden border-t border-border/60 bg-transparent pb-8 pt-12 sm:pt-16">
       <div className="container relative z-10 px-4 md:px-6">
-        {/* TOP SECTION: CALL TO ACTION */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16 items-center">
+        <div className="mb-12 grid grid-cols-1 items-center gap-10 lg:mb-16 lg:grid-cols-2 lg:gap-12">
           <div className="space-y-4">
-            <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground">
+            <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl md:text-5xl">
               Ready to architect <br />
               <span className="text-primary">your next system?</span>
             </h2>
-            <p className="text-muted-foreground text-lg max-w-md">
+            <p className="max-w-md text-base text-muted-foreground sm:text-lg">
               Open for full-stack engineering roles, enterprise system
               development, and technical problem-solving.
             </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-4 lg:justify-end">
+          <div className="flex flex-col gap-4 sm:flex-row lg:justify-end">
             <Button
               size="lg"
-              className="h-14 px-8 text-base shadow-sm hover:scale-105 transition-transform"
+              className="h-14 w-full px-8 text-base shadow-sm transition-transform hover:scale-[1.02] sm:w-auto"
               asChild
             >
               <Link to="/#contact">
@@ -40,7 +36,7 @@ export function Footer() {
             <Button
               variant="outline"
               size="lg"
-              className="h-14 px-8 text-base bg-background/50 backdrop-blur-sm hover:bg-secondary"
+              className="h-14 w-full bg-background/50 px-8 text-base backdrop-blur-sm hover:bg-secondary sm:w-auto"
               asChild
             >
               <a
@@ -54,63 +50,59 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="h-px w-full bg-border/50 mb-12" />
+        <div className="mb-12 h-px w-full bg-border/50" />
 
-        {/* MIDDLE SECTION: LINKS & INFO */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
-          {/* Column 1: Brand */}
-          <div className="md:col-span-2 space-y-4">
-            <div className="flex items-center gap-3">
+        <div className="mb-12 grid grid-cols-1 gap-8 md:grid-cols-4 md:gap-12">
+          <div className="space-y-4 md:col-span-2">
+            <div className="flex flex-wrap items-center gap-3">
               <img
                 src="/assets/images/logo.png"
                 alt="SG Engineered Logo"
-                className="h-20 w-auto object-cover"
+                className="h-16 w-auto object-cover sm:h-20"
                 draggable={false}
               />
               <Logo />
             </div>
-            <p className="text-muted-foreground max-w-xs text-sm leading-relaxed mt-4">
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
               Engineering robust, scalable solutions. From optimizing SQL
               databases to deploying modern React interfaces.
             </p>
           </div>
 
-          {/* Column 2: Navigation (Streamlined) */}
           <div className="space-y-4">
-            <h3 className="font-semibold text-foreground tracking-wide">
+            <h3 className="font-semibold tracking-wide text-foreground">
               Explore
             </h3>
             <ul className="space-y-3 text-sm text-muted-foreground">
               <li>
                 <Link
                   to="/"
-                  className="hover:text-primary transition-colors flex items-center gap-2"
+                  className="flex items-center gap-2 transition-colors hover:text-primary"
                 >
-                  <Terminal className="w-3 h-3" /> Home Overview
+                  <Terminal className="h-3 w-3" /> Home Overview
                 </Link>
               </li>
               <li>
                 <Link
                   to="/projects"
-                  className="hover:text-primary transition-colors flex items-center gap-2"
+                  className="flex items-center gap-2 transition-colors hover:text-primary"
                 >
-                  <Terminal className="w-3 h-3" /> Project Portfolio
+                  <Terminal className="h-3 w-3" /> Project Portfolio
                 </Link>
               </li>
               <li>
                 <Link
                   to="/#contact"
-                  className="hover:text-primary transition-colors flex items-center gap-2"
+                  className="flex items-center gap-2 transition-colors hover:text-primary"
                 >
-                  <Terminal className="w-3 h-3" /> Contact Me
+                  <Terminal className="h-3 w-3" /> Contact Me
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Column 3: Socials */}
           <div className="space-y-4">
-            <h3 className="font-semibold text-foreground tracking-wide">
+            <h3 className="font-semibold tracking-wide text-foreground">
               Connect
             </h3>
             <ul className="space-y-3 text-sm text-muted-foreground">
@@ -119,9 +111,9 @@ export function Footer() {
                   href={siteConfig.socials.linkedin}
                   target="_blank"
                   rel="noreferrer"
-                  className="hover:text-primary transition-colors flex items-center gap-2"
+                  className="flex items-center gap-2 transition-colors hover:text-primary"
                 >
-                  <Linkedin className="w-4 h-4" /> LinkedIn
+                  <Linkedin className="h-4 w-4" /> LinkedIn
                 </a>
               </li>
               <li>
@@ -129,29 +121,28 @@ export function Footer() {
                   href={siteConfig.socials.github}
                   target="_blank"
                   rel="noreferrer"
-                  className="hover:text-primary transition-colors flex items-center gap-2"
+                  className="flex items-center gap-2 transition-colors hover:text-primary"
                 >
-                  <Github className="w-4 h-4" /> GitHub
+                  <Github className="h-4 w-4" /> GitHub
                 </a>
               </li>
               <li>
                 <a
                   href={`mailto:${siteConfig.email}`}
-                  className="hover:text-primary transition-colors flex items-center gap-2"
+                  className="flex items-center gap-2 transition-colors hover:text-primary"
                 >
-                  <Mail className="w-4 h-4" /> Email
+                  <Mail className="h-4 w-4" /> Email
                 </a>
               </li>
             </ul>
           </div>
         </div>
 
-        {/* BOTTOM SECTION: COPYRIGHT */}
-        <div className="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-border/50 text-xs text-muted-foreground">
+        <div className="flex flex-col items-start justify-between gap-2 border-t border-border/50 pt-8 text-xs text-muted-foreground md:flex-row md:items-center">
           <p>
-            © {currentYear} {siteConfig.name}. All rights reserved.
+            &copy; {currentYear} {siteConfig.name}. All rights reserved.
           </p>
-          <p className="flex items-center gap-1 mt-2 md:mt-0">
+          <p className="flex items-center gap-1">
             Engineered with Precision & Clean Code.
           </p>
         </div>

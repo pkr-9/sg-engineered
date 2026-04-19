@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
-import { z } from "zod";
-import { toast } from "sonner";
 import { motion } from "framer-motion";
-import { Send, Mail, MapPin, MessageSquare } from "lucide-react";
-import emailjs from "@emailjs/browser";
+import { Mail, MapPin, MessageSquare, Send } from "lucide-react";
+import { useForm } from "react-hook-form";
+import { toast } from "sonner";
+import { z } from "zod";
+
 import { Button } from "@/components/ui/button";
 import {
   Form,
@@ -17,11 +17,25 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { sendContactMessage } from "@/lib/emailjs";
 
 const formSchema = z.object({
-  username: z.string().min(2, { message: "Name must be at least 2 characters." }),
-  email: z.string().email({ message: "Please enter a valid email address." }),
-  message: z.string().min(10, { message: "Message must be at least 10 characters long." }),
+  username: z
+    .string()
+    .trim()
+    .min(2, { message: "Name must be at least 2 characters." })
+    .max(80, { message: "Name must be 80 characters or fewer." }),
+  email: z
+    .string()
+    .trim()
+    .email({ message: "Please enter a valid email address." })
+    .max(254, { message: "Email must be 254 characters or fewer." }),
+  message: z
+    .string()
+    .trim()
+    .min(20, { message: "Message must be at least 20 characters long." })
+    .max(2000, { message: "Message must be 2000 characters or fewer." }),
+  botField: z.string().max(0).optional(),
 });
 
 export default function ContactForm() {
@@ -29,67 +43,79 @@ export default function ContactForm() {
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
-    defaultValues: { username: "", email: "", message: "" },
+    mode: "onTouched",
+    defaultValues: { username: "", email: "", message: "", botField: "" },
   });
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
+    if (values.botField) {
+      return;
+    }
+
     setIsSubmitting(true);
     try {
-      // Replace these with your actual EmailJS service/template/public key IDs
-      await emailjs.send(
-        "YOUR_SERVICE_ID",
-        "YOUR_TEMPLATE_ID",
-        {
-          from_name: values.username,
-          from_email: values.email,
-          message: values.message,
-        },
-        "YOUR_PUBLIC_KEY"
+      await sendContactMessage({
+        username: values.username,
+        email: values.email,
+        message: values.message,
+      });
+
+      toast.success(
+        "Message transmitted successfully! I will be in touch soon.",
       );
-      toast.success("Message transmitted successfully! I will be in touch soon.");
       form.reset();
-    } catch {
-      toast.error("Failed to send message. Please try again or email me directly.");
+    } catch (error) {
+      console.error("Contact form submission failed:", error);
+      toast.error(
+        error instanceof Error
+          ? error.message
+          : "Failed to send message. Please try again or email me directly.",
+      );
     } finally {
       setIsSubmitting(false);
     }
   }
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-8 lg:gap-16 w-full">
+    <div className="grid w-full grid-cols-1 gap-10 md:grid-cols-2 md:gap-8 lg:gap-16">
       <motion.div
         initial={{ opacity: 0, x: -20 }}
         whileInView={{ opacity: 1, x: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
-        className="flex flex-col justify-center space-y-8"
+        className="flex flex-col justify-center space-y-6 text-center md:space-y-8 md:text-left"
       >
         <div className="space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-semibold tracking-wide border border-primary/20">
-            <MessageSquare className="w-4 h-4" />
+          <div className="mx-auto inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-sm font-semibold tracking-wide text-primary md:mx-0">
+            <MessageSquare className="h-4 w-4" />
             <span>Connection Portal</span>
           </div>
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground">
-            Let's build something <br className="hidden lg:block" />
+          <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">
+            Let&apos;s build something <br className="hidden lg:block" />
             <span className="text-primary">exceptional.</span>
           </h2>
-          <p className="text-muted-foreground leading-relaxed max-w-md">
-            Whether you have a question, a project proposal, or just want to connect about software architecture, my inbox is always open.
+          <p className="mx-auto max-w-md leading-relaxed text-muted-foreground md:mx-0">
+            Whether you have a question, a project proposal, or just want to
+            connect about software architecture, my inbox is always open.
           </p>
         </div>
 
-        <div className="space-y-4 pt-4">
-          <div className="flex items-center gap-4 text-muted-foreground hover:text-foreground transition-colors">
-            <div className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center text-primary shrink-0">
-              <Mail className="w-5 h-5" />
+        <div className="space-y-4 pt-2 md:pt-4">
+          <div className="flex items-center gap-4 text-muted-foreground transition-colors hover:text-foreground">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-secondary text-primary">
+              <Mail className="h-5 w-5" />
             </div>
-            <span className="font-medium text-sm md:text-base">p.kmr.gt@gmail.com</span>
+            <span className="break-all text-sm font-medium md:text-base">
+              p.kmr.gt@gmail.com
+            </span>
           </div>
           <div className="flex items-center gap-4 text-muted-foreground">
-            <div className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center text-primary shrink-0">
-              <MapPin className="w-5 h-5" />
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-secondary text-primary">
+              <MapPin className="h-5 w-5" />
             </div>
-            <span className="font-medium text-sm md:text-base">Pune, Maharashtra, India</span>
+            <span className="text-sm font-medium md:text-base">
+              Pune, Maharashtra, India
+            </span>
           </div>
         </div>
       </motion.div>
@@ -107,9 +133,16 @@ export default function ContactForm() {
               name="username"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-foreground/80 font-semibold">Full Name</FormLabel>
+                  <FormLabel className="font-semibold text-foreground/80">
+                    Full Name
+                  </FormLabel>
                   <FormControl>
-                    <Input placeholder="Your name" className="bg-background focus-visible:ring-primary/50 h-12" {...field} />
+                    <Input
+                      placeholder="Your name"
+                      autoComplete="name"
+                      className="h-12 bg-background text-base focus-visible:ring-primary/50"
+                      {...field}
+                    />
                   </FormControl>
                   <FormMessage className="text-xs" />
                 </FormItem>
@@ -121,9 +154,18 @@ export default function ContactForm() {
               name="email"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-foreground/80 font-semibold">Email Address</FormLabel>
+                  <FormLabel className="font-semibold text-foreground/80">
+                    Email Address
+                  </FormLabel>
                   <FormControl>
-                    <Input placeholder="email@company.com" className="bg-background focus-visible:ring-primary/50 h-12" {...field} />
+                    <Input
+                      type="email"
+                      inputMode="email"
+                      autoComplete="email"
+                      placeholder="email@company.com"
+                      className="h-12 bg-background text-base focus-visible:ring-primary/50"
+                      {...field}
+                    />
                   </FormControl>
                   <FormMessage className="text-xs" />
                 </FormItem>
@@ -135,24 +177,47 @@ export default function ContactForm() {
               name="message"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-foreground/80 font-semibold">Project Details</FormLabel>
+                  <FormLabel className="font-semibold text-foreground/80">
+                    Project Details
+                  </FormLabel>
                   <FormControl>
-                    <Textarea placeholder="Tell me about your system requirements, timeline, and goals..." className="min-h-[140px] bg-background focus-visible:ring-primary/50 resize-y" {...field} />
+                    <Textarea
+                      placeholder="Tell me about your system requirements, timeline, and goals..."
+                      className="min-h-[140px] resize-y bg-background text-base focus-visible:ring-primary/50"
+                      {...field}
+                    />
                   </FormControl>
                   <FormMessage className="text-xs" />
                 </FormItem>
               )}
             />
 
-            <Button type="submit" className="w-full h-12 text-base font-bold tracking-wide shadow-md hover:shadow-lg transition-all" disabled={isSubmitting}>
+            <FormField
+              control={form.control}
+              name="botField"
+              render={({ field }) => (
+                <FormItem className="hidden" aria-hidden="true">
+                  <FormLabel>Leave this field empty</FormLabel>
+                  <FormControl>
+                    <Input tabIndex={-1} autoComplete="off" {...field} />
+                  </FormControl>
+                </FormItem>
+              )}
+            />
+
+            <Button
+              type="submit"
+              className="h-12 w-full text-base font-bold tracking-wide shadow-md transition-all hover:shadow-lg"
+              disabled={isSubmitting}
+            >
               {isSubmitting ? (
                 <span className="flex items-center gap-2">
-                  <span className="w-4 h-4 border-2 border-primary-foreground/20 border-t-primary-foreground rounded-full animate-spin" />
+                  <span className="h-4 w-4 animate-spin rounded-full border-2 border-primary-foreground/20 border-t-primary-foreground" />
                   Transmitting...
                 </span>
               ) : (
                 <span className="flex items-center gap-2">
-                  Send Message <Send className="w-4 h-4" />
+                  Send Message <Send className="h-4 w-4" />
                 </span>
               )}
             </Button>

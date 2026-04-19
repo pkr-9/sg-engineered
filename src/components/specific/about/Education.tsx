@@ -7,18 +7,18 @@ import { Badge } from "@/components/ui/badge";
 export default function Education() {
   return (
     <section className="space-y-8">
-      <div className="flex items-center gap-3 mb-8">
+      <div className="mb-8 flex items-center gap-3">
         <div className="p-3 rounded-lg bg-transparent text-primary">
           <GraduationCap className="w-6 h-6" />
         </div>
-        <h2 className="text-3xl font-bold">Academic Core</h2>
+        <h2 className="text-2xl font-bold sm:text-3xl">Academic Core</h2>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6">
         {education.map((edu) => (
           <Card
             key={edu.id}
-            className="group bg-background/40 backdrop-blur-md border-white/10 hover:border-primary/40 transition-all hover:-translate-y-1"
+            className="group border-white/10 bg-background/40 backdrop-blur-md transition-all hover:-translate-y-1 hover:border-primary/40"
           >
             <CardHeader>
               <div className="flex justify-between items-start mb-2">

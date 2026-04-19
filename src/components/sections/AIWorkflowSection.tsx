@@ -16,19 +16,19 @@ const cardVariants = {
 
 export default function AIWorkflowSection() {
   return (
-    <section className="py-24 relative overflow-hidden bg-transparent">
+    <section className="relative overflow-hidden bg-transparent py-16 sm:py-20 lg:py-24">
       <div className="container relative z-10">
         {/* Section Header */}
-        <div className="max-w-3xl mb-16 space-y-6">
+        <div className="mb-12 max-w-3xl space-y-5 sm:mb-16 sm:space-y-6">
           <div className="flex items-center gap-2 text-primary text-sm font-bold uppercase tracking-wider">
             <BrainCircuit className="w-5 h-5" />
             AI-Augmented Capability
           </div>
-          <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-foreground leading-tight">
+          <h2 className="text-3xl font-bold leading-tight tracking-tight text-foreground md:text-5xl">
             AI-Augmented Development{" "}
             <span className="text-primary">Workflow</span>
           </h2>
-          <p className="text-muted-foreground text-lg leading-relaxed">
+          <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
             I leverage AI-assisted development practices to improve
             productivity, code quality, and system design. The workflow stays
             human-led: I define the system, validate the output, and keep design
@@ -42,11 +42,11 @@ export default function AIWorkflowSection() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+          className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6"
         >
           {aiWorkflowSkills.map((skill) => (
             <motion.div key={skill.id} variants={cardVariants}>
-              <Card className="h-full flex flex-col p-6 bg-card border border-border hover:border-primary/40 transition-all duration-300 group">
+              <Card className="group flex h-full flex-col border border-border bg-card p-5 transition-all duration-300 hover:border-primary/40 sm:p-6">
                 <div className="flex items-start justify-between mb-4">
                   <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
                     <Zap className="w-5 h-5" />

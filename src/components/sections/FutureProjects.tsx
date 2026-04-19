@@ -42,22 +42,31 @@ const cardVariants = {
 
 export default function FutureProjects() {
   return (
-    <section className="container py-24 bg-transparent">
-      <div className="flex flex-col items-center text-center mb-16 space-y-4">
+    <section className="container bg-transparent py-16 sm:py-20 lg:py-24">
+      <div className="mb-12 flex flex-col items-center space-y-4 text-center sm:mb-16">
         <div className="inline-flex items-center rounded-full border border-primary/20 px-3 py-1 text-sm font-medium text-primary backdrop-blur-md">
           <Lightbulb className="mr-2 h-4 w-4" />
           Technical Roadmap
         </div>
-        <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-foreground">
+        <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-5xl">
           Future <span className="text-primary">Architecture</span>
         </h2>
-        <p className="text-muted-foreground max-w-2xl text-lg">Systems and tools currently in the research, design, or prototyping phases.</p>
+        <p className="max-w-2xl text-base text-muted-foreground sm:text-lg">
+          Systems and tools currently in the research, design, or prototyping
+          phases.
+        </p>
       </div>
 
-      <motion.div variants={containerVariants} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-50px" }} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <motion.div
+        variants={containerVariants}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-50px" }}
+        className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8"
+      >
         {futurePlans.map((plan) => (
           <motion.div key={plan.id} variants={cardVariants}>
-            <Card className="h-full flex flex-col p-6 bg-transparent backdrop-blur-sm border-2 border-dashed border-border hover:border-primary/50 transition-colors shadow-none">
+            <Card className="flex h-full flex-col border-2 border-dashed border-border bg-transparent p-5 shadow-none backdrop-blur-sm transition-colors hover:border-primary/50 sm:p-6">
               <div className="flex justify-between items-start mb-4">
                 <div className="p-2 rounded-lg bg-secondary text-primary">
                   <Clock className="w-5 h-5" />

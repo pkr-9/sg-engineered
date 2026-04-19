@@ -7,14 +7,14 @@ import FutureProjects from "@/components/sections/FutureProjects";
 
 export default function Projects() {
   return (
-    <div className="flex flex-col w-full min-h-screen bg-transparent pt-24 pb-12">
+    <div className="flex min-h-screen w-full flex-col bg-transparent pb-12 pt-28 sm:pt-32 md:pt-36">
       <div className="relative z-10">
-        <section className="container max-w-4xl text-center space-y-6 pt-12 pb-8">
+        <section className="container max-w-4xl space-y-5 pb-6 pt-8 text-center sm:space-y-6 sm:pb-8 sm:pt-12">
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="text-4xl md:text-6xl font-bold tracking-tight text-foreground"
+            className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl md:text-6xl"
           >
             Engineering <span className="text-primary">Portfolio</span>
           </motion.h1>
@@ -22,7 +22,7 @@ export default function Projects() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-lg text-muted-foreground leading-relaxed"
+            className="text-base leading-relaxed text-muted-foreground sm:text-lg"
           >
             A comprehensive overview of my production deployments, personal
             laboratory experiments, AI-assisted projects, and upcoming
@@ -42,7 +42,7 @@ export default function Projects() {
           <AIProjectsShowcase />
         </div>
 
-        <div className="bg-transparent">
+        <div id="static" className="bg-transparent">
           <StaticProjects />
         </div>
 

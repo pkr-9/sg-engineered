@@ -1,40 +1,38 @@
-// src/components/specific/about/Certifications.tsx
-import { certifications } from "@/data/portfolio-data";
 import { Award, ExternalLink } from "lucide-react";
+
 import { Card } from "@/components/ui/card";
+import { certifications } from "@/data/portfolio-data";
 
 export default function Certifications() {
   return (
     <section className="space-y-8">
-      <div className="flex items-center gap-3 mb-8">
-        <div className="p-3 rounded-lg bg-primary/10 text-primary">
+      <div className="mb-8 flex items-center gap-3">
+        <div className="rounded-lg bg-primary/10 p-3 text-primary">
           <Award className="w-6 h-6" />
         </div>
-        <h2 className="text-3xl font-bold">Certifications</h2>
+        <h2 className="text-2xl font-bold sm:text-3xl">Certifications</h2>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {certifications.map((cert) => (
           <Card
             key={cert.id}
-            className="p-4 flex items-center gap-4 bg-background/30 border-white/5 hover:bg-background/50 hover:border-primary/20 transition-all cursor-default"
+            className="flex cursor-default items-center gap-3 border-white/5 bg-background/30 p-4 transition-all hover:border-primary/20 hover:bg-background/50 sm:gap-4"
           >
-            <div className="h-10 w-10 rounded-full bg-emerald-500/10 flex items-center justify-center text-primary shrink-0">
-              <cert.icon className="w-5 h-5" />
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-500/10 text-primary">
+              <cert.icon className="h-5 w-5" />
             </div>
-            <div className="flex-1 min-w-0">
-              <h4
-                className="text-sm font-bold truncate pr-2"
-                title={cert.title}
-              >
+
+            <div className="min-w-0 flex-1">
+              <h4 className="truncate pr-2 text-sm font-bold" title={cert.title}>
                 {cert.title}
               </h4>
               <p className="text-xs text-muted-foreground">
                 {cert.issuer} • {cert.date}
               </p>
             </div>
-            {/* Optional external link icon if you add URLs later */}
-            <ExternalLink className="w-3 h-3 text-muted-foreground/50" />
+
+            <ExternalLink className="hidden h-3 w-3 text-muted-foreground/50 sm:block" />
           </Card>
         ))}
       </div>

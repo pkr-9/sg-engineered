@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Bot, ExternalLink, Github } from "lucide-react";
+import { Link } from "react-router-dom";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -17,19 +18,19 @@ const cardVariants = {
 
 export default function AIProjectsShowcase() {
   return (
-    <section className="container py-24 bg-transparent">
-      <div className="flex flex-col items-center text-center mb-16 space-y-4">
+    <section className="container bg-transparent py-16 sm:py-20 lg:py-24">
+      <div className="mb-12 flex flex-col items-center space-y-4 text-center sm:mb-16">
         <div className="inline-flex items-center rounded-full border border-primary/20 bg-primary/5 px-3 py-1 text-sm font-medium text-primary backdrop-blur-md">
           <Bot className="mr-2 h-4 w-4" />
           AI-Assisted Work
         </div>
-        <h2 className="text-3xl md:text-5xl font-bold tracking-tight">
+        <h2 className="text-3xl font-bold tracking-tight md:text-5xl">
           AI-Assisted{" "}
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent-foreground">
             Projects
           </span>
         </h2>
-        <p className="text-muted-foreground max-w-2xl text-lg">
+        <p className="max-w-2xl text-base text-muted-foreground sm:text-lg">
           Projects where AI was integral to the development workflow or the
           product concept itself.
         </p>
@@ -40,11 +41,21 @@ export default function AIProjectsShowcase() {
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, margin: "-50px" }}
-        className="grid grid-cols-1 md:grid-cols-2 gap-8"
+        className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8"
       >
         {aiProjects.map((project) => (
           <motion.div key={project.id} variants={cardVariants}>
-            <Card className="h-full flex flex-col p-6 bg-card border border-border hover:border-primary/40 transition-all duration-300 group">
+            <Card className="group relative flex h-full flex-col overflow-hidden border border-border bg-card p-5 transition-all duration-300 hover:border-primary/40 sm:p-6">
+              <div className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center bg-gradient-to-br from-slate-900/75 via-slate-600/45 to-zinc-900/75 opacity-0 grayscale transition-opacity duration-300 group-hover:pointer-events-auto group-hover:opacity-100">
+                <Button
+                  size="sm"
+                  className="border border-white/30 bg-white/10 text-white backdrop-blur-md transition hover:bg-white hover:text-black"
+                  asChild
+                >
+                  <Link to="/contact">Request Access</Link>
+                </Button>
+              </div>
+
               <div className="flex items-start justify-between mb-4">
                 <Badge
                   variant={
@@ -104,7 +115,7 @@ export default function AIProjectsShowcase() {
 
               {/* Links */}
               {project.links && (
-                <div className="flex gap-3 pt-4 border-t border-border/50">
+                <div className="flex flex-col gap-3 border-t border-border/50 pt-4 sm:flex-row">
                   {project.links.demo && (
                     <Button
                       size="sm"

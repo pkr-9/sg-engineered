@@ -21,11 +21,13 @@ export function LoadingScreen({ durationMs = 2500 }: LoadingScreenProps) {
     <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-background">
       <div className="absolute inset-0 bg-background/20" />
 
-      <img
-        src="/assets/images/loading2.png"
-        alt="Loading"
-        className="h-full w-auto object-cover"
-        draggable={false}
+      <video
+        src="/assets/images/entrance-video.mp4"
+        className="h-full w-auto object-fill"
+        autoPlay
+        muted
+        playsInline
+        preload="auto"
       />
     </div>
   );

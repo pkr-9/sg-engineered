@@ -25,15 +25,15 @@ export default function Home() {
         <AIWorkflowSection />
 
         {/* 3. Professional History (Timeline) */}
-        <section className="py-24 bg-transparent relative">
+        <section className="relative bg-transparent py-16 sm:py-20 lg:py-24">
           <div className="container max-w-5xl">
             <Experience />
           </div>
         </section>
 
         {/* 4. Academic Core & Achievements (Split Layout) */}
-        <section className="py-24 bg-transparent relative">
-          <div className="container max-w-6xl grid grid-cols-1 lg:grid-cols-2 gap-16">
+        <section className="relative bg-transparent py-16 sm:py-20 lg:py-24">
+          <div className="container grid max-w-6xl grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-16">
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -55,7 +55,7 @@ export default function Home() {
         </section>
 
         {/* 5. Certifications */}
-        <section className="py-24 bg-transparent relative">
+        <section className="relative bg-transparent py-16 sm:py-20 lg:py-24">
           <div className="container max-w-6xl">
             <Certifications />
           </div>
@@ -64,11 +64,11 @@ export default function Home() {
         {/* 6. Contact Section (Anchored for the Navbar link) */}
         <section
           id="contact"
-          className="py-24 bg-transparent relative scroll-mt-16"
+          className="relative scroll-mt-24 bg-transparent py-16 sm:py-20 lg:py-24"
         >
           <div className="container">
             {/* We reuse your existing Contact page component, but wrap it beautifully */}
-            <div className="max-w-3xl mx-auto bg-card border border-border rounded-2xl p-8 md:p-12 shadow-sm">
+            <div className="mx-auto max-w-3xl rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-8 lg:p-12">
               <ContactForm />
             </div>
           </div>

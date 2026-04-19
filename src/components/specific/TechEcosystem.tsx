@@ -66,18 +66,18 @@ const cardVariants = {
 
 export default function TechEcosystem() {
   return (
-    <section className="py-24 relative overflow-hidden bg-transparent">
-      <div className="container relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+    <section className="relative overflow-hidden bg-transparent py-16 sm:py-20 lg:py-24">
+      <div className="container relative z-10 grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
         {/* Left Column: Narrative */}
-        <div className="lg:col-span-4 space-y-6">
+        <div className="space-y-5 lg:col-span-4 lg:space-y-6">
           <div className="flex items-center gap-2 text-primary text-sm font-bold uppercase tracking-wider mb-2">
             <span className="h-px w-6 bg-primary" />
             Core Competencies
           </div>
-          <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-foreground leading-tight">
+          <h2 className="text-3xl font-bold leading-tight tracking-tight text-foreground md:text-5xl">
             Practical Application Over Theory.
           </h2>
-          <p className="text-muted-foreground text-lg leading-relaxed">
+          <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
             I don't just list technologies. My toolset is strictly curated based
             on what I have proven in production environments, certified through
             rigorous exams, or researched deeply during my master's degree.
@@ -100,13 +100,13 @@ export default function TechEcosystem() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
-          className="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-4"
+          className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-8"
         >
           {COMPETENCIES.map((skill) => (
             <motion.div
               key={skill.name}
               variants={cardVariants}
-              className={`group flex flex-col justify-between p-6 rounded-xl bg-card border border-border hover:border-primary/40 transition-all duration-300 shadow-sm hover:shadow-md ${skill.colSpan}`}
+              className={`group flex flex-col justify-between rounded-xl border border-border bg-card p-5 shadow-sm transition-all duration-300 hover:border-primary/40 hover:shadow-md sm:p-6 ${skill.colSpan}`}
             >
               <div className="space-y-4">
                 <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform duration-300">
