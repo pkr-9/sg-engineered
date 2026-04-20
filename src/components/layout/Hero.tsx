@@ -50,9 +50,9 @@ export default function Hero() {
             className="mx-auto max-w-[42rem] text-balance text-base leading-relaxed text-muted-foreground sm:text-lg lg:mx-0 lg:text-xl"
           >
             Hi, I'm {siteConfig.name}. I specialize in Full Stack Development
-            with Java, Spring Boot, and React. From optimizing SQL databases to
-            deploying robust enterprise solutions, I build software that drives
-            business value.
+            with Node.js, and React. From optimizing SQL databases to deploying
+            robust enterprise solutions, I build software that drives business
+            value.
           </motion.p>
 
           <motion.div
@@ -131,9 +131,7 @@ export default function Hero() {
                       title="Backend Architecture"
                     >
                       <Server className="h-5 w-5" />
-                      <span className="text-[10px] font-medium">
-                        Spring Boot
-                      </span>
+                      <span className="text-[10px] font-medium">Node.js</span>
                     </div>
                     <div
                       className="flex min-w-[4.5rem] cursor-default flex-col items-center gap-1 text-center transition-colors hover:text-primary"

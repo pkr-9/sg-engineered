@@ -22,8 +22,8 @@ export function LoadingScreen({ durationMs = 2500 }: LoadingScreenProps) {
       <div className="absolute inset-0 bg-background/20" />
 
       <video
-        src="/assets/images/entrance-video.mp4"
-        className="h-full w-auto object-fill"
+        src="/assets/images/entrance-video2.mp4"
+        className="w-full h-full object-cover"
         autoPlay
         muted
         playsInline

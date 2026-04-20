@@ -8,45 +8,47 @@ import {
   CheckCircle2,
 } from "lucide-react";
 
-// --- CONTEXTUAL SKILL DATA ---
-// Linking trending tech stack directly to your real-world experience & education
 const COMPETENCIES = [
-  {
-    name: "Java & Spring Boot",
-    icon: <Server className="w-6 h-6" />,
-    description:
-      "Architecting secure, scalable enterprise backends and microservices.",
-    evidence: "Applied in FinTech Ledger & Ashwamedh Motors RBAC System.",
-    colSpan: "md:col-span-2",
-  },
-  {
-    name: "Applied AI & Python",
-    icon: <BrainCircuit className="w-6 h-6" />,
-    description: "Building ETL pipelines, RAG systems, and integrating LLMs.",
-    evidence: "Specialized during MCA & deployed in Tender Ingestion Engine.",
-    colSpan: "md:col-span-1",
-  },
   {
     name: "Modern Frontend",
     icon: <Code2 className="w-6 h-6" />,
     description:
-      "Creating responsive, state-driven interfaces using React and Next.js.",
-    evidence: "Core framework for BookNest and Enterprise ERP dashboards.",
+      "Building responsive interfaces with React, Next.js, Tailwind CSS, Redux Toolkit, and React Query.",
+    evidence: "Used across portfolio projects and product-style interfaces.",
+    colSpan: "md:col-span-2",
+  },
+  {
+    name: "Backend Engineering",
+    icon: <Server className="w-6 h-6" />,
+    description:
+      "Designing APIs and server-side workflows with Node.js, Express.js, and NestJS.",
+    evidence:
+      "Focused on REST APIs, authentication, and scalable service boundaries.",
     colSpan: "md:col-span-1",
   },
   {
-    name: "Database Architecture",
+    name: "Database & ORM",
     icon: <Database className="w-6 h-6" />,
     description:
-      "Designing relational (PostgreSQL) and NoSQL schemas for high throughput.",
-    evidence: "Backed by MongoDB Developers Toolkit Certification.",
+      "Modeling relational data with PostgreSQL and Prisma, with attention to indexes and query structure.",
+    evidence: "Built for reliable transactions, reporting, and analytics.",
     colSpan: "md:col-span-1",
   },
   {
-    name: "Cloud & Infrastructure",
+    name: "DevOps & Deployment",
     icon: <Cloud className="w-6 h-6" />,
-    description: "Containerizing applications and managing cloud deployments.",
-    evidence: "Backed by Oracle Cloud Infrastructure (OCI) Certification.",
+    description:
+      "Containerizing apps with Docker and automating delivery with GitHub Actions and AWS.",
+    evidence: "Prepared for reproducible builds and production deployment.",
+    colSpan: "md:col-span-1",
+  },
+  {
+    name: "AI, APIs & Architecture",
+    icon: <BrainCircuit className="w-6 h-6" />,
+    description:
+      "Integrating OpenAI APIs, OAuth, webhooks, and clean architecture patterns.",
+    evidence:
+      "Aligned with AI-assisted features, modular design, and system design practice.",
     colSpan: "md:col-span-1",
   },
 ];
@@ -70,7 +72,7 @@ export default function TechEcosystem() {
       <div className="container relative z-10 grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
         {/* Left Column: Narrative */}
         <div className="space-y-5 lg:col-span-4 lg:space-y-6">
-          <div className="flex items-center gap-2 text-primary text-sm font-bold uppercase tracking-wider mb-2">
+          <div className="mb-2 flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-primary">
             <span className="h-px w-6 bg-primary" />
             Core Competencies
           </div>
@@ -78,18 +80,19 @@ export default function TechEcosystem() {
             Practical Application Over Theory.
           </h2>
           <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
-            I don't just list technologies. My toolset is strictly curated based
-            on what I have proven in production environments, certified through
-            rigorous exams, or researched deeply during my master's degree.
+            I build production-ready web applications across frontend, backend,
+            database, deployment, and AI integration layers. My toolset is
+            curated around real-world full-stack work, architecture clarity, and
+            interview-ready depth.
           </p>
           <div className="pt-4 space-y-3">
-            <div className="flex items-center gap-3 text-sm text-foreground/80 font-medium">
+            <div className="flex items-center gap-3 text-sm font-medium text-foreground/80">
               <CheckCircle2 className="w-4 h-4 text-primary" />
               Focus on Scalability & Security
             </div>
-            <div className="flex items-center gap-3 text-sm text-foreground/80 font-medium">
+            <div className="flex items-center gap-3 text-sm font-medium text-foreground/80">
               <CheckCircle2 className="w-4 h-4 text-primary" />
-              Enterprise-Grade Tooling
+              Modern Full-Stack Tooling
             </div>
           </div>
         </div>
@@ -109,22 +112,21 @@ export default function TechEcosystem() {
               className={`group flex flex-col justify-between rounded-xl border border-border bg-card p-5 shadow-sm transition-all duration-300 hover:border-primary/40 hover:shadow-md sm:p-6 ${skill.colSpan}`}
             >
               <div className="space-y-4">
-                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform duration-300">
+                <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 text-primary transition-transform duration-300 group-hover:scale-110">
                   {skill.icon}
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-foreground mb-2">
+                  <h3 className="mb-2 text-lg font-bold text-foreground">
                     {skill.name}
                   </h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
+                  <p className="text-sm leading-relaxed text-muted-foreground">
                     {skill.description}
                   </p>
                 </div>
               </div>
 
-              {/* Context/Evidence Footer */}
-              <div className="mt-6 pt-4 border-t border-border/50">
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-primary/80 mb-1">
+              <div className="mt-6 border-t border-border/50 pt-4">
+                <p className="mb-1 text-[11px] font-semibold uppercase tracking-wider text-primary/80">
                   Verified Context
                 </p>
                 <p className="text-xs font-medium text-foreground/70">

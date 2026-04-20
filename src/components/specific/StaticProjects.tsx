@@ -166,7 +166,7 @@ export default function StaticProjects() {
           </div> */}
 
           <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-5xl">
-            Client{" "}
+            Demo{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-emerald-300">
               Projects
             </span>

@@ -25,32 +25,32 @@ export const industrialProjects = [
         flag: true, // 1 - Visible
         category: "industrial",
     },
-    {
-        id: "ind-3",
-        title: "Predictive Supply Chain Model",
-        company: "Stealth Startup",
-        description: "AI-driven inventory forecasting model using historical sales data to optimize warehouse stock levels.",
-        challenges: "Cleaning noisy time-series data and accounting for seasonal anomalies.",
-        outcome: "Project in active development phase.",
-        techStack: ["Python", "TensorFlow", "Pandas", "AWS SageMaker"],
-        imageUrl: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=1000&auto=format&fit=crop",
-        caseStudyUrl: "#",
-        flag: false, // 0 - Blurred/Restricted
-        category: "industrial",
-    },
-    {
-        id: "ind-4",
-        title: "FinTech Transaction Ledger",
-        company: "FinCorp Solutions",
-        description: "Immutable ledger system for recording high-volume financial transactions with audit trails.",
-        challenges: "Ensuring ACID compliance across distributed database shards.",
-        outcome: "Processed 10k+ transactions/sec with zero data loss.",
-        techStack: ["Java", "Spring Boot", "Kafka", "Cassandra", "Kubernetes"],
-        imageUrl: "https://plus.unsplash.com/premium_photo-1664478157873-50d4963c1d11?q=80&w=869&auto=format&fit=crop",
-        caseStudyUrl: "/industrial/ledger",
-        flag: true, // 1 - Visible
-        category: "industrial",
-    }
+    // {
+    //     id: "ind-3",
+    //     title: "Predictive Supply Chain Model",
+    //     company: "Stealth Startup",
+    //     description: "AI-driven inventory forecasting model using historical sales data to optimize warehouse stock levels.",
+    //     challenges: "Cleaning noisy time-series data and accounting for seasonal anomalies.",
+    //     outcome: "Project in active development phase.",
+    //     techStack: ["Python", "TensorFlow", "Pandas", "AWS SageMaker"],
+    //     imageUrl: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=1000&auto=format&fit=crop",
+    //     caseStudyUrl: "#",
+    //     flag: false, // 0 - Blurred/Restricted
+    //     category: "industrial",
+    // },
+    // {
+    //     id: "ind-4",
+    //     title: "FinTech Transaction Ledger",
+    //     company: "FinCorp Solutions",
+    //     description: "Immutable ledger system for recording high-volume financial transactions with audit trails.",
+    //     challenges: "Ensuring ACID compliance across distributed database shards.",
+    //     outcome: "Processed 10k+ transactions/sec with zero data loss.",
+    //     techStack: ["Java", "Spring Boot", "Kafka", "Cassandra", "Kubernetes"],
+    //     imageUrl: "https://plus.unsplash.com/premium_photo-1664478157873-50d4963c1d11?q=80&w=869&auto=format&fit=crop",
+    //     caseStudyUrl: "/industrial/ledger",
+    //     flag: true, // 1 - Visible
+    //     category: "industrial",
+    // }
 ];
 
 export const personalProjects = [
@@ -74,46 +74,6 @@ export const personalProjects = [
         imageUrl: "/assets/images/finance.png",
         category: "personal",
     },
-    {
-        id: "pers-3",
-        title: "NeuroGen Image Synthesizer",
-        description: "Generative AI tool that creates high-fidelity textures from text prompts using Stable Diffusion pipelines.",
-        techStack: ["Python", "PyTorch", "React", "FastAPI"],
-        repoUrl: "#",
-        demoUrl: "#",
-        imageUrl: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=1000&auto=format&fit=crop",
-        category: "personal",
-    },
-    {
-        id: "pers-4",
-        title: "DocuMind - RAG Assistant",
-        description: "Intelligent document chat bot that uses Retrieval-Augmented Generation to answer questions from uploaded PDFs.",
-        techStack: ["LangChain", "OpenAI API", "Pinecone", "Next.js"],
-        repoUrl: "#",
-        demoUrl: "#",
-        imageUrl: "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?q=80&w=1000&auto=format&fit=crop",
-        category: "personal",
-    },
-    {
-        id: "pers-5",
-        title: "Sentinal - Fraud Detection",
-        description: "Real-time anomaly detection system for financial transactions using isolation forests and autoencoders.",
-        techStack: ["TensorFlow", "Kafka", "Docker", "Grafana"],
-        repoUrl: "#",
-        demoUrl: "#",
-        imageUrl: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1000&auto=format&fit=crop",
-        category: "personal",
-    },
-    {
-        id: "pers-6",
-        title: "EcoSync IoT Dashboard",
-        description: "Smart home energy monitoring platform integrating MQTT data streams for real-time consumption visualization.",
-        techStack: ["Vue.js", "Node.js", "InfluxDB", "MQTT"],
-        repoUrl: "#",
-        demoUrl: "#",
-        imageUrl: "https://images.unsplash.com/photo-1558346490-a72e53ae2d4f?q=80&w=1000&auto=format&fit=crop",
-        category: "personal",
-    },
 ];
 
 export const aiProjects = [
@@ -131,29 +91,16 @@ export const aiProjects = [
             repo: "#",
         },
     },
+    // API Analytics Dashboard - react & python project using fastapi
     {
         id: "ai-2",
-        title: "AI Code Review Helper",
-        description: "A workflow tool that summarizes pull requests, highlights risky changes, and suggests review focus areas.",
-        role: "Designed review prompts, result formatting, and GitHub integration flow.",
-        impact: "Improved code review turnaround and helped teams identify issues faster.",
-        tools: ["TypeScript", "GitHub API", "OpenAI API", "Node.js"],
-        tags: ["Developer Tools", "Automation", "Workflow"],
+        title: "API Analytics Dashboard",
+        description: "A dashboard that uses AI to analyze API usage patterns, detect anomalies, and provide optimization recommendations.",
+        role: "Designed the data pipeline for collecting API logs and implemented the AI analysis layer.",
+        impact: "Enabled proactive performance tuning and early detection of potential issues in API usage.",
+        tools: ["React", "FastAPI", "Python", "OpenAI API", "PostgreSQL"],
+        tags: ["API Analytics", "Anomaly Detection", "Performance Optimization"],
         category: "workflow",
-        links: {
-            demo: "#",
-            repo: "#",
-        },
-    },
-    {
-        id: "ai-3",
-        title: "NeuroGen Image Synthesizer",
-        description: "A text-to-image generation prototype for creating high-fidelity textures and concept visuals from prompts.",
-        role: "Implemented prompt UI, inference handling, and result gallery experience.",
-        impact: "Enabled rapid concept generation for design exploration.",
-        tools: ["Python", "PyTorch", "React", "FastAPI"],
-        tags: ["Generative AI", "Computer Vision", "Prototyping"],
-        category: "product",
         links: {
             demo: "#",
             repo: "#",
