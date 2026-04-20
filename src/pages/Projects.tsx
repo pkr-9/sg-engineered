@@ -4,8 +4,21 @@ import ProjectShowcase from "@/components/sections/ProjectShowcase";
 import AIProjectsShowcase from "@/components/sections/AIProjectsShowcase";
 import StaticProjects from "@/components/specific/StaticProjects";
 import FutureProjects from "@/components/sections/FutureProjects";
+import { useEffect } from "react";
+import { applySeo } from "@/lib/seo";
 
 export default function Projects() {
+  useEffect(() => {
+    applySeo({
+      title: "Projects | SG Engineered",
+      description:
+        "Explore production deployments, personal engineering builds, AI-assisted applications, and upcoming software architecture concepts by Pappu Kumar.",
+      path: "/projects",
+      keywords:
+        "software projects, portfolio projects, AI projects, web apps, full stack projects, SG Engineered",
+    });
+  }, []);
+
   return (
     <div className="flex min-h-screen w-full flex-col bg-transparent pb-12 pt-28 sm:pt-32 md:pt-36">
       <div className="relative z-10">

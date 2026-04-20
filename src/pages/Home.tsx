@@ -8,8 +8,21 @@ import AIWorkflowSection from "@/components/sections/AIWorkflowSection";
 // import { StickyGearBackground } from "@/components/layout/StickyGearBackground";
 import ContactForm from "@/components/sections/ContactForm";
 import { motion } from "framer-motion";
+import { useEffect } from "react";
+import { applySeo } from "@/lib/seo";
 
 export default function Home() {
+  useEffect(() => {
+    applySeo({
+      title: "Pappu Kumar | Full Stack Developer",
+      description:
+        "SG Engineered is the portfolio of Pappu Kumar featuring scalable full stack projects built with Java, Spring Boot, React, and AI workflows.",
+      path: "/",
+      keywords:
+        "Pappu Kumar, SG Engineered, full stack developer, Java, Spring Boot, React, AI projects, software engineer portfolio",
+    });
+  }, []);
+
   return (
     <div className="flex flex-col w-full overflow-hidden bg-transparent">
       {/* <StickyGearBackground /> */}

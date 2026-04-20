@@ -1,7 +1,7 @@
 import { Trophy, Star, GitPullRequest, Briefcase, GraduationCap, Award, Database, Server } from "lucide-react";
 
 export const siteConfig = {
-    name: "Santosh Gupta",
+    name: "Pappu Kumar",
     title: "Full Stack Developer",
     tagline: "Building scalable solutions with Java, Spring Boot, and React.",
     email: "p.kmr.gt@gmail.com",
