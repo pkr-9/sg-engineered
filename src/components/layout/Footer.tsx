@@ -1,4 +1,11 @@
-import { ArrowUpRight, Github, Linkedin, Mail, Terminal } from "lucide-react";
+import {
+  ArrowUpRight,
+  Github,
+  Linkedin,
+  Mail,
+  Terminal,
+  Instagram,
+} from "lucide-react";
 import { Link } from "react-router-dom";
 
 import { Logo } from "@/components/layout/Logo";
@@ -98,6 +105,16 @@ export function Footer() {
                   <Terminal className="h-3 w-3" /> Contact Me
                 </Link>
               </li>
+              <li>
+                <a
+                  href="https://port-clay.vercel.app/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center gap-2 transition-colors hover:text-primary"
+                >
+                  <ArrowUpRight className="h-3 w-3" /> Casual Version
+                </a>
+              </li>
             </ul>
           </div>
 
@@ -134,6 +151,16 @@ export function Footer() {
                   <Mail className="h-4 w-4" /> Email
                 </a>
               </li>
+              <li>
+                <a
+                  href={siteConfig.socials.instagram}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center gap-2 transition-colors hover:text-primary"
+                >
+                  <Instagram className="h-4 w-4" /> Instagram
+                </a>
+              </li>
             </ul>
           </div>
         </div>
@@ -142,9 +169,19 @@ export function Footer() {
           <p>
             &copy; {currentYear} {siteConfig.name}. All rights reserved.
           </p>
-          <p className="flex items-center gap-1">
-            Engineered with Precision & Clean Code.
-          </p>
+          <div className="flex flex-wrap items-center gap-3">
+            <a
+              href="https://casual.sgengineered.in"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-primary/80 px-3 py-1 text-xs font-medium text-white transition-colors hover:border-primary/60 hover:text-foreground hover:bg-orange-500/80"
+            >
+              Try Casual Theme <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+            <p className="flex items-center gap-1">
+              Engineered with Precision & Clean Code.
+            </p>
+          </div>
         </div>
       </div>
     </footer>

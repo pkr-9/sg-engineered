@@ -18,6 +18,8 @@ export const siteConfig = {
     socials: {
         github: "https://github.com/pkr-9",
         linkedin: "https://in.linkedin.com/in/p-kr9",
+        instagram: "https://www.instagram.com/_p._kumar",
+        // instagram: "https://www.instagram.com/_p._kumar?igsh=MWZuaHVxazNvaGhzdA==",
     },
 };
 

@@ -6,8 +6,22 @@ import StaticProjects from "@/components/specific/StaticProjects";
 import FutureProjects from "@/components/sections/FutureProjects";
 import { useEffect } from "react";
 import { applySeo } from "@/lib/seo";
+import { Button } from "@/components/ui/button";
+import { Download, Printer } from "lucide-react";
 
 export default function Projects() {
+  const resumePath = "/assets/pappu-kumar-resume.pdf";
+
+  const handlePrintResume = () => {
+    const printWindow = window.open(resumePath, "_blank");
+    if (!printWindow) return;
+
+    printWindow.addEventListener("load", () => {
+      printWindow.focus();
+      printWindow.print();
+    });
+  };
+
   useEffect(() => {
     applySeo({
       title: "Projects | SG Engineered",
@@ -41,6 +55,21 @@ export default function Projects() {
             laboratory experiments, AI-assisted projects, and upcoming
             architectural concepts.
           </motion.p>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="flex flex-wrap items-center justify-center gap-3 pt-2"
+          >
+            <Button asChild>
+              <a href={resumePath} download>
+                <Download className="h-4 w-4" /> Download Resume
+              </a>
+            </Button>
+            <Button variant="outline" onClick={handlePrintResume}>
+              <Printer className="h-4 w-4" /> Print Resume
+            </Button>
+          </motion.div>
         </section>
 
         <div className="border-b border-border/50 bg-transparent">
