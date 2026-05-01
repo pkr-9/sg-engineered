@@ -18,11 +18,11 @@ export const STATIC_PROJECTS: StaticProjectCompany[] = [
         websites: [
             { label: "Main Website", url: "https://etenderlink.com" },
             { label: "Other Page 1", url: "https://etenderlink.in" },
+            { label: "Other Page 3", url: "https://tenderinfo.in/" },
+            { label: "Other Page 6", url: "https://tendernews.in/" },
             // { label: "Other Page 2", url: "https://tenderlink.top/" },
-            // { label: "Other Page 3", url: "https://tenderinfo.in/" },
             // { label: "Other Page 4", url: "https://tenderlink.online/" },
             // { label: "Other Page 5", url: "https://tenderlink.tech/" },
-            // { label: "Other Page 6", url: "https://tendernews.in/" },
         ],
     },
     {
@@ -94,9 +94,9 @@ export const STATIC_PROJECTS: StaticProjectCompany[] = [
     {
         id: "studio-ck",
         companyName: "Studio CK",
-        logoSrc: "/assets/clientlogo/studio.png",
+        logoSrc: "/assets/clientlogo/studio-ck.png",
         websites: [
-            { label: "Main Site", url: "https://studio-ck.vercel.app/" },
+            { label: "Main Site", url: "https://celebration-studio-stories.vercel.app/" },
         ],
     },
     {
@@ -121,6 +121,22 @@ export const STATIC_PROJECTS: StaticProjectCompany[] = [
         logoSrc: "/assets/clientlogo/bhairavnath-skyline.png",
         websites: [
             { label: "Main Site", url: "https://bhairavnath-skyline.vercel.app/" },
+        ],
+    },
+    {
+        id: "sky-desk",
+        companyName: "SkyDesk360",
+        logoSrc: "/assets/clientlogo/sky-desk.png",
+        websites: [
+            { label: "Main Site", url: "https://skydesk-psi.vercel.app/" },
+        ],
+    },
+    {
+        id: "SG Digital Solutions",
+        companyName: "SG Digital Solutions",
+        logoSrc: "/assets/clientlogo/sg-digital-solutions.png",
+        websites: [
+            { label: "Main Site", url: "https://digital-solutions-gold.vercel.app/" },
         ],
     },
     {
