@@ -1,11 +1,13 @@
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
+  Download,
   MapPin,
   Database,
   Server,
   Code2,
   Terminal,
+  Cloud,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/data/portfolio-data";
@@ -13,7 +15,7 @@ import { motion } from "framer-motion";
 
 export default function Hero() {
   return (
-    <section className="relative flex min-h-[calc(100vh-3rem)] items-center overflow-hidden bg-transparent pb-12 pt-28 sm:min-h-[90vh] sm:pb-16 sm:pt-32 lg:pt-36">
+    <section className="relative flex min-h-[calc(100vh-3rem)] items-center overflow-hidden bg-transparent pb-12 pt-24 sm:min-h-[90vh] sm:pb-16 sm:pt-28 lg:pt-32">
       {/* Ambient Spotlight - Highlights the top left text and fades out */}
       {/* <div className="absolute inset-0 z-0 bg-[radial-gradient(ellipse_80%_80%_at_20%_20%,hsl(var(--primary)/0.08),transparent)]" /> */}
       {/* Optional secondary glow behind the profile card */}
@@ -23,7 +25,7 @@ export default function Hero() {
       {/* Concentric Rings - Echoes the rotational nature of the gears */}
       {/* <div className="absolute inset-0 z-0 bg-[repeating-radial-gradient(circle_at_100%_50%,transparent_0,transparent_40px,hsl(var(--foreground)/0.03)_40px,hsl(var(--foreground)/0.12)_41px)]" /> */}
 
-      <div className="container relative z-10 grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+      <div className="container relative z-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
         {/* Left Column: Professional Typography & CTA */}
         <div className="flex flex-col space-y-6 text-center lg:col-span-7 lg:space-y-8 lg:text-left">
           <motion.div
@@ -34,12 +36,16 @@ export default function Hero() {
           >
             <div className="mx-auto inline-flex items-center rounded-md border border-border bg-secondary/50 px-3 py-1 text-sm font-medium text-foreground backdrop-blur-sm lg:mx-0">
               <Terminal className="mr-2 h-4 w-4 text-primary" />
-              Software Engineer
+              Full-Stack Software Engineer
             </div>
 
             <h1 className="text-4xl font-bold leading-[1.05] tracking-tight text-foreground sm:text-5xl xl:text-7xl">
-              Engineering Scalable <br className="hidden lg:block" />
-              <span className="text-primary">Web Architectures.</span>
+              Building Production-Ready{" "}
+              <span className="text-primary">
+                Full-Stack
+                <br className="hidden lg:block" />
+                Web Applications.
+              </span>
             </h1>
           </motion.div>
 
@@ -47,12 +53,13 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="mx-auto max-w-[42rem] text-balance text-base leading-relaxed text-muted-foreground sm:text-lg lg:mx-0 lg:text-xl"
+            className="mx-auto max-w-[46rem] text-base leading-relaxed text-muted-foreground sm:text-lg lg:mx-0"
           >
-            Hi, I'm {siteConfig.name}. I specialize in Full Stack Development
-            with Node.js, and React. From optimizing SQL databases to deploying
-            robust enterprise solutions, I build software that drives business
-            value.
+            Hi, I'm {siteConfig.name}. I work on full-stack web applications
+            using Next.js, React, Node.js, PostgreSQL, Prisma, Docker, AWS, and
+            Linux VPS environments. My work includes CMS platforms,
+            authentication, RBAC workflows, REST APIs, database-driven
+            applications, and AI-assisted development workflows.
           </motion.p>
 
           <motion.div
@@ -66,8 +73,8 @@ export default function Hero() {
               className="h-12 w-full px-8 text-base shadow-sm sm:w-auto"
               asChild
             >
-              <Link to="/projects#static">
-                View My Work <ArrowRight className="ml-2 h-4 w-4" />
+              <Link to="/projects#major-projects">
+                View Major Projects <ArrowRight className="ml-2 h-4 w-4" />
               </Link>
             </Button>
             <Button
@@ -76,8 +83,17 @@ export default function Hero() {
               className="h-12 w-full bg-background/50 px-8 text-base backdrop-blur-sm sm:w-auto"
               asChild
             >
-              {/* This links to the new contact section on the homepage */}
-              <Link to="/#contact">Contact Me</Link>
+              <a href="/assets/Resume-Pappu_Kumar.pdf" download>
+                Download Resume <Download className="ml-2 h-4 w-4" />
+              </a>
+            </Button>
+            <Button
+              variant="ghost"
+              size="lg"
+              className="h-12 w-full px-8 text-base sm:w-auto"
+              asChild
+            >
+              <Link to="/contact">Contact Me</Link>
             </Button>
           </motion.div>
         </div>
@@ -131,14 +147,18 @@ export default function Hero() {
                       title="Backend Architecture"
                     >
                       <Server className="h-5 w-5" />
-                      <span className="text-[10px] font-medium">Node.js</span>
+                      <span className="text-[10px] font-medium">
+                        Node.js / APIs
+                      </span>
                     </div>
                     <div
                       className="flex min-w-[4.5rem] cursor-default flex-col items-center gap-1 text-center transition-colors hover:text-primary"
                       title="Frontend Engineering"
                     >
                       <Code2 className="h-5 w-5" />
-                      <span className="text-[10px] font-medium">React.js</span>
+                      <span className="text-[10px] font-medium">
+                        React / Next.js
+                      </span>
                     </div>
                     <div
                       className="flex min-w-[4.5rem] cursor-default flex-col items-center gap-1 text-center transition-colors hover:text-primary"
@@ -146,7 +166,16 @@ export default function Hero() {
                     >
                       <Database className="h-5 w-5" />
                       <span className="text-[10px] font-medium">
-                        PostgreSQL
+                        PostgreSQL / Prisma
+                      </span>
+                    </div>
+                    <div
+                      className="flex min-w-[4.5rem] cursor-default flex-col items-center gap-1 text-center transition-colors hover:text-primary"
+                      title="Deployment Workflows"
+                    >
+                      <Cloud className="h-5 w-5" />
+                      <span className="text-[10px] font-medium">
+                        Docker / AWS
                       </span>
                     </div>
                   </div>

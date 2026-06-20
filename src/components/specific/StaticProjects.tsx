@@ -159,24 +159,25 @@ export default function StaticProjects() {
   return (
     <section className="relative py-16 sm:py-20 lg:py-24">
       <div className="container mx-auto px-4 md:px-6">
-        <div className="mb-10 max-w-3xl space-y-4 sm:mb-12">
+        <div className="mb-10 max-w-3xl space-y-4 sm:mb-12 sm:space-y-6">
           {/* <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3 py-1 text-sm font-medium text-primary backdrop-blur-md">
             <FolderOpen className="h-4 w-4" />
-            Client Websites
+            Static Websites
           </div> */}
 
           <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-5xl">
-            Demo{" "}
+            AI-Augmented Responsive & Static{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-emerald-300">
-              Projects
+              Prototypes
             </span>
           </h2>
 
-          {/* <p className="max-w-2xl text-base md:text-lg text-muted-foreground leading-relaxed">
-            A curated selection of static websites delivered for clients. The
-            main section shows 12 logos in a masonry layout, while the full
-            collection is available inside the modal.
-          </p> */}
+          <p className="max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
+            A collection of static and semi-static business websites delivered
+            using structured content planning, responsive frontend
+            implementation, and AI-assisted development workflows under my
+            current company.
+          </p>
         </div>
 
         {/* Square grid preview */}
@@ -209,7 +210,7 @@ export default function StaticProjects() {
       <AnimatePresence>
         {isAllOpen && (
           <DialogShell
-            title="All client logos"
+            title="All company logos"
             onClose={() => setIsAllOpen(false)}
             className="max-w-7xl"
           >
@@ -217,7 +218,7 @@ export default function StaticProjects() {
               <div className="flex flex-col items-start gap-4 border-b border-white/5 px-5 py-5 sm:flex-row sm:justify-between md:px-6">
                 <div>
                   <p className="text-xs uppercase tracking-[0.3em] text-primary/80">
-                    Client collection
+                    Company collection
                   </p>
                   <h3 className="mt-1 text-2xl font-bold text-foreground">
                     All Static Project Logos
@@ -276,7 +277,7 @@ export default function StaticProjects() {
                       {selectedCompany.companyName}
                     </h3>
                     <p className="max-w-xl text-sm text-muted-foreground md:text-base">
-                      A collection of client websites delivered under the same
+                      A collection of business websites delivered under the same
                       brand.
                     </p>
                   </div>

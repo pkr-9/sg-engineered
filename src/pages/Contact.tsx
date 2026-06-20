@@ -5,12 +5,12 @@ import { applySeo } from "@/lib/seo";
 export default function Contact() {
   useEffect(() => {
     applySeo({
-      title: "Contact | SG Engineered",
+      title: "Contact | Pappu Kumar - Full-Stack Software Engineer",
       description:
-        "Contact Pappu Kumar for full stack development, web application engineering, and AI-enabled software project collaboration.",
+        "Contact Pappu Kumar for full-stack software engineering roles, React/Next.js development opportunities, backend engineering work, and production web application development.",
       path: "/contact",
       keywords:
-        "contact Pappu Kumar, hire full stack developer, software collaboration, SG Engineered contact",
+        "contact Pappu Kumar, hire full stack developer, React developer, Next.js developer, backend engineer, software engineering roles",
     });
   }, []);
 

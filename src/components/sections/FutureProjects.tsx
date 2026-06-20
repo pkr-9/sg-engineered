@@ -46,10 +46,10 @@ export default function FutureProjects() {
       <div className="mb-12 flex flex-col items-center space-y-4 text-center sm:mb-16">
         <div className="inline-flex items-center rounded-full border border-primary/20 px-3 py-1 text-sm font-medium text-primary backdrop-blur-md">
           <Lightbulb className="mr-2 h-4 w-4" />
-          Technical Roadmap
+          Learning Roadmap
         </div>
         <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-5xl">
-          Future <span className="text-primary">Architecture</span>
+          Engineering <span className="text-primary">Practice Areas</span>
         </h2>
         <p className="max-w-2xl text-base text-muted-foreground sm:text-lg">
           Systems and tools currently in the research, design, or prototyping

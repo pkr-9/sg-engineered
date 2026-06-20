@@ -22,17 +22,17 @@ export default function AIWorkflowSection() {
         <div className="mb-12 max-w-3xl space-y-5 sm:mb-16 sm:space-y-6">
           <div className="flex items-center gap-2 text-primary text-sm font-bold uppercase tracking-wider">
             <BrainCircuit className="w-5 h-5" />
-            AI-Augmented Capability
+            AI-Assisted Engineering Workflow
           </div>
           <h2 className="text-3xl font-bold leading-tight tracking-tight text-foreground md:text-5xl">
-            AI-Augmented Development{" "}
+            AI-Assisted Engineering{" "}
             <span className="text-primary">Workflow</span>
           </h2>
           <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
-            I leverage AI-assisted development practices to improve
-            productivity, code quality, and system design. The workflow stays
-            human-led: I define the system, validate the output, and keep design
-            control.
+            I use AI tools as part of a structured engineering workflow for
+            faster planning, prototyping, documentation, refactoring, and
+            implementation support. Final architecture decisions, testing, code
+            review, and deployment remain developer-led.
           </p>
         </div>
 

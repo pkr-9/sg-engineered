@@ -1,27 +1,165 @@
-export const industrialProjects = [
+export type ProjectCategory = "industrial" | "personal";
+
+export type ProjectLinks = {
+    live?: string;
+    demo?: string;
+    repo?: string;
+    caseStudy?: string;
+};
+
+export type MajorProject = {
+    id: string;
+    title: string;
+    type: string;
+    ownership: string;
+    company: string;
+    status: string;
+    description: string;
+    role: string;
+    highlights: string[];
+    techStack: string[];
+    imageUrl: string;
+    caseStudyUrl: string;
+    flag: boolean;
+    category: ProjectCategory;
+};
+
+export type RecentIndustrialProject = {
+    id: string;
+    title: string;
+    company: string;
+    description: string;
+    challenges: string;
+    outcome: string;
+    techStack: string[];
+    imageUrl: string;
+    caseStudyUrl: string;
+    flag: boolean;
+    category: "industrial";
+};
+
+export type RecentPersonalProject = {
+    id: string;
+    title: string;
+    description: string;
+    techStack: string[];
+    repoUrl?: string;
+    demoUrl?: string;
+    imageUrl: string;
+    category: "personal";
+};
+
+export type AIProject = {
+    id: string;
+    title: string;
+    description: string;
+    role: string;
+    impact: string;
+    tools: string[];
+    tags: string[];
+    category: ProjectCategory;
+    links?: {
+        demo?: string;
+        repo?: string;
+    };
+};
+
+// a tag will decide if it is industrial or personal :- this data is original
+export const majorProjects: MajorProject[] = [
     {
-        id: "ind-1",
-        title: "Automated Tender Ingestion Engine",
+        id: "sanjivani-shakti-foundation",
+        title: "Sanjivani Shakti Foundation",
+        type: "Full-Stack Multilingual NGO Platform",
+        ownership: "Company Project",
         company: "Ashwamedh Motors Pvt. Ltd.",
-        description: "A high-throughput ETL pipeline designed to scrape, parse, and normalize unstructred tender data from multiple government portals.",
-        challenges: "Handling CAPTCHA, dynamic IP blocking, and parsing non-standard PDF formats at scale.",
-        outcome: "Reduced manual data entry by 95% and increased tender discovery rate by 3x.",
-        techStack: ["Python", "Selenium", "OCR (Tesseract)", "FastAPI", "PostgreSQL", "Redis"],
+        status: "Deployed",
+        description: "A unified full-stack NGO platform with a multilingual public website, protected CMS, secure authentication, role-based authorization, internal API services, and database-driven content management.",
+        role:
+            "Worked on full-stack implementation, CMS workflows, authentication, authorization, database schema, validation, multilingual content support, and deployment support.",
+        highlights: [
+            "Implemented multilingual support for Marathi, Hindi, and English.",
+            "Built protected CMS workflows and internal API services within a single Next.js application.",
+            "Implemented credential-based authentication and role-based authorization using NextAuth.js.",
+            "Designed PostgreSQL models with Prisma ORM and validation using React Hook Form and Zod.",
+        ],
+        techStack: [
+            "Next.js",
+            "Tailwind CSS",
+            "next-intl",
+            "Node.js",
+            "PostgreSQL",
+            "Prisma ORM",
+            "NextAuth.js",
+            "React Hook Form",
+            "Zod",
+            "Linux VPS",
+        ],
         imageUrl: "https://images.unsplash.com/photo-1644088379091-d574269d422f?q=80&w=1093&auto=format&fit=crop", // Placeholder
         caseStudyUrl: "/industrial/tender-engine",
         flag: true, // 1 - Visible
         category: "industrial",
     },
     {
-        id: "ind-2",
-        title: "Enterprise RBAC & Auth System",
+        id: "celebration-studio",
+        title: "Celebration Studio",
         company: "Ashwamedh Motors Pvt. Ltd.",
-        description: "A centralized identity management microservice implementing hierarchical role-based access control for multi-tenant architecture.",
-        challenges: "Ensuring sub-millisecond latency for permission checks and handling nested role inheritance.",
-        outcome: "Secured 4 internal tools with a unified SSO login and granular permission sets.",
-        techStack: ["Node.js", "NestJS", "MongoDB", "Redis", "JWT", "Docker"],
+        type: "Full-Stack CMS Platform",
+        ownership: "Company Project",
+        status: "Deployed",
+        description:
+            "A backend-driven CMS platform for managing modular content collections, structured content, and media workflows with Docker-based deployment on AWS infrastructure.",
+        role:
+            "Worked on CMS implementation, backend-driven content workflows, media upload/delete flow, AWS S3 integration, Docker containerization, and deployment behind Nginx.",
+        highlights: [
+            "Built modular CMS workflows for structured content management.",
+            "Implemented server-side AWS Signature Version 4 signing for direct S3 media uploads and deletions.",
+            "Containerized the application using Docker and Docker Compose.",
+            "Deployed the application on AWS EC2 with Nginx reverse proxy and AWS-backed infrastructure.",
+        ],
+        techStack: [
+            "React",
+            "Node.js",
+            "PostgreSQL",
+            "Prisma ORM",
+            "Docker",
+            "Docker Compose",
+            "AWS EC2",
+            "AWS RDS",
+            "AWS S3",
+            "Nginx",
+        ],
         imageUrl: "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?q=80&w=1000&auto=format&fit=crop",
         caseStudyUrl: "/industrial/rbac-system",
+        flag: true, // 1 - Visible
+        category: "industrial",
+    },
+];
+
+// use dummy data temporarily
+export const recentindustrialProjects: RecentIndustrialProject[] = [
+    {
+        id: "ind-1",
+        title: "Automated Tender Data Ingestion Pipeline",
+        company: "Ashwamedh Motors Pvt. Ltd.",
+        description: "An automated workflow built to collect, process, and normalize tender-related data from external sources.",
+        challenges: "Keeping external data collection reliable while normalizing inconsistent source data.",
+        outcome: "Reduced repetitive manual collection effort through structured data processing.",
+        techStack: ["Python", "REST APIs", "PostgreSQL", "Data Processing"],
+        imageUrl: "/assets/clientlogo/tenderlink.png",
+        caseStudyUrl: "/projects#major-projects",
+        flag: true, // 1 - Visible
+        category: "industrial",
+    },
+    {
+        id: "ind-2",
+        title: "Role-Based Access Control System",
+        company: "Ashwamedh Motors Pvt. Ltd.",
+        description: "A secure role-based access control workflow with hierarchical permissions for protected application modules.",
+        challenges: "Modeling maintainable permission logic across protected application workflows.",
+        outcome: "Improved maintainability of permission-driven backend modules and authorization checks.",
+        techStack: ["Node.js", "REST APIs", "PostgreSQL", "Authentication", "RBAC"],
+        imageUrl: "/assets/images/loading2.png",
+        caseStudyUrl: "/projects#major-projects",
         flag: true, // 1 - Visible
         category: "industrial",
     },
@@ -53,7 +191,8 @@ export const industrialProjects = [
     // }
 ];
 
-export const personalProjects = [
+// use dummy data temporarily
+export const recentpersonalProjects: RecentPersonalProject[] = [
     {
         id: "pers-1",
         title: "BookNest Marketplace",
@@ -76,7 +215,8 @@ export const personalProjects = [
     },
 ];
 
-export const aiProjects = [
+// a tag will decide if it is industrial or personal :- use dummy data temporarily
+export const aiProjects: AIProject[] = [
     {
         id: "ai-1",
         title: "DocuMind RAG Assistant",
@@ -85,7 +225,7 @@ export const aiProjects = [
         impact: "Reduced manual document search time and improved knowledge access for internal users.",
         tools: ["Next.js", "LangChain", "OpenAI API", "Pinecone", "Tailwind CSS"],
         tags: ["RAG", "Document AI", "Search"],
-        category: "product",
+        category: "personal",
         links: {
             demo: "#",
             repo: "#",
@@ -100,7 +240,7 @@ export const aiProjects = [
         impact: "Enabled proactive performance tuning and early detection of potential issues in API usage.",
         tools: ["React", "FastAPI", "Python", "OpenAI API", "PostgreSQL"],
         tags: ["API Analytics", "Anomaly Detection", "Performance Optimization"],
-        category: "workflow",
+        category: "industrial",
         links: {
             demo: "#",
             repo: "#",
@@ -153,5 +293,49 @@ export const aiWorkflowSkills = [
             "Faster documentation creation",
             "Cleaner handoff across teams",
         ],
+    },
+];
+
+export type EarlierProject = {
+    id: string;
+    title: string;
+    ownership: ProjectCategory;
+    company?: string;
+    description: string;
+    techStack: string[];
+    imageUrl: string;
+    category: ProjectCategory;
+    links?: Pick<ProjectLinks, "live" | "demo" | "repo">;
+};
+
+// a tag will decide if it is industrial or personal :- this data is original
+export const earlierProjects: EarlierProject[] = [
+    {
+        id: "booknest-marketplace",
+        title: "BookNest Marketplace",
+        ownership: "personal",
+        category: "personal",
+        description:
+            "A community-driven book marketplace for buying, selling, and managing books with user authentication, inventory-oriented workflows, and transaction-focused features.",
+        techStack: ["MERN Stack", "Redux", "Razorpay", "JWT"],
+        imageUrl: "/assets/images/booknest-1.png",
+        links: {
+            live: "https://booknest-master.vercel.app/",
+            repo: "https://github.com/pkr-9",
+        },
+    },
+    {
+        id: "personal-finance-tracker",
+        title: "Personal Finance Tracker",
+        ownership: "personal",
+        category: "personal",
+        description:
+            "A finance dashboard for tracking income, expenses, savings goals, and visual analytics using a frontend dashboard and backend-driven data management.",
+        techStack: ["React", "Spring Boot", "MySQL", "Chart.js"],
+        imageUrl: "/assets/images/finance.png",
+        links: {
+            live: "https://finance-tracker-react-omega.vercel.app/",
+            repo: "https://github.com/pkr-9/project-collection",
+        },
     },
 ];

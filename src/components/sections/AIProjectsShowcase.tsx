@@ -1,10 +1,10 @@
 import { motion } from "framer-motion";
 import { Bot, ExternalLink, Github } from "lucide-react";
-import { Link } from "react-router-dom";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { aiProjects } from "@/data/project-data";
+import RequestAccessOverlay from "./RequestAccessOverlay";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -22,7 +22,7 @@ export default function AIProjectsShowcase() {
       <div className="mb-12 flex flex-col items-center space-y-4 text-center sm:mb-16">
         <div className="inline-flex items-center rounded-full border border-primary/20 bg-primary/5 px-3 py-1 text-sm font-medium text-primary backdrop-blur-md">
           <Bot className="mr-2 h-4 w-4" />
-          AI-Assisted Work
+          AI-Assisted Engineering Workflow
         </div>
         <h2 className="text-3xl font-bold tracking-tight md:text-5xl">
           AI-Assisted{" "}
@@ -31,8 +31,9 @@ export default function AIProjectsShowcase() {
           </span>
         </h2>
         <p className="max-w-2xl text-base text-muted-foreground sm:text-lg">
-          Projects where AI was integral to the development workflow or the
-          product concept itself.
+          Workflow examples where AI-assisted planning, prototyping, and
+          implementation support helped accelerate delivery while final review
+          remained developer-led.
         </p>
       </div>
 
@@ -46,26 +47,18 @@ export default function AIProjectsShowcase() {
         {aiProjects.map((project) => (
           <motion.div key={project.id} variants={cardVariants}>
             <Card className="group relative flex h-full flex-col overflow-hidden border border-border bg-card p-5 transition-all duration-300 hover:border-primary/40 sm:p-6">
-              <div className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center bg-gradient-to-br from-slate-900/75 via-slate-600/45 to-zinc-900/75 opacity-0 grayscale transition-opacity duration-300 group-hover:pointer-events-auto group-hover:opacity-100">
-                <Button
-                  size="sm"
-                  className="border border-white/30 bg-white/10 text-white backdrop-blur-md transition hover:bg-white hover:text-black"
-                  asChild
-                >
-                  <Link to="/contact">Request Access</Link>
-                </Button>
-              </div>
+              {project.category === "industrial" && <RequestAccessOverlay />}
 
               <div className="flex items-start justify-between mb-4">
                 <Badge
                   variant={
-                    project.category === "product" ? "default" : "secondary"
+                    project.category === "industrial" ? "secondary" : "default"
                   }
                   className="text-xs"
                 >
-                  {project.category === "product"
-                    ? "AI Product"
-                    : "AI Workflow"}
+                  {project.category === "industrial"
+                    ? "Industrial AI Project"
+                    : "Personal AI Project"}
                 </Badge>
               </div>
 
@@ -114,9 +107,11 @@ export default function AIProjectsShowcase() {
               </div>
 
               {/* Links */}
-              {project.links && (
+              {project.links &&
+                ((project.links.demo && project.links.demo !== "#") ||
+                  (project.links.repo && project.links.repo !== "#")) && (
                 <div className="flex flex-col gap-3 border-t border-border/50 pt-4 sm:flex-row">
-                  {project.links.demo && (
+                  {project.links.demo && project.links.demo !== "#" && (
                     <Button
                       size="sm"
                       className="bg-primary/10 text-primary hover:bg-primary hover:text-primary-foreground transition-all"
@@ -131,7 +126,7 @@ export default function AIProjectsShowcase() {
                       </a>
                     </Button>
                   )}
-                  {project.links.repo && (
+                  {project.links.repo && project.links.repo !== "#" && (
                     <Button
                       size="sm"
                       variant="outline"

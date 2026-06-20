@@ -9,16 +9,16 @@ import {
   Layers,
   ChevronDown,
 } from "lucide-react";
-import { Link } from "react-router-dom";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { industrialProjects } from "@/data/project-data";
+import { recentindustrialProjects } from "@/data/project-data";
+import RequestAccessOverlay from "./RequestAccessOverlay";
 
 function IndustrialCard({
   project,
 }: {
-  project: (typeof industrialProjects)[0];
+  project: (typeof recentindustrialProjects)[0];
 }) {
   const [isExpanded, setIsExpanded] = useState(false);
   const isLocked = !project.flag;
@@ -39,15 +39,7 @@ function IndustrialCard({
             : "hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/10"
         }`}
       >
-        <div className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center bg-gradient-to-br from-slate-900/75 via-slate-600/45 to-zinc-900/75 opacity-0 grayscale transition-opacity duration-300 group-hover:pointer-events-auto group-hover:opacity-100">
-          <Button
-            size="sm"
-            className="border border-white/30 bg-white/10 text-white backdrop-blur-md transition hover:bg-white hover:text-black"
-            asChild
-          >
-            <Link to="/contact">Request Access</Link>
-          </Button>
-        </div>
+        <RequestAccessOverlay />
 
         <div className="relative h-64 w-full overflow-hidden">
           <div className="absolute inset-0 z-10 bg-gradient-to-t from-background via-background/10 to-transparent" />
@@ -181,7 +173,7 @@ export default function IndustrialShowcase() {
           variant="outline"
           className="text-primary border-primary/30 bg-primary/5 px-4 py-1 mb-2"
         >
-          Enterprise Solutions
+          Recent Industrial Projects
         </Badge>
         <h2 className="text-3xl font-bold tracking-tight sm:text-4xl md:text-6xl">
           Industrial{" "}
@@ -190,13 +182,13 @@ export default function IndustrialShowcase() {
           </span>
         </h2>
         <p className="text-base leading-relaxed text-muted-foreground sm:text-lg md:text-xl">
-          High-performance systems built for scale. These projects represent
-          complex problem-solving in real-world production environments.
+          Recent company-side engineering work with protected implementation
+          details available by request.
         </p>
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
-        {industrialProjects.map((project) => (
+        {recentindustrialProjects.map((project) => (
           <IndustrialCard key={project.id} project={project} />
         ))}
       </div>

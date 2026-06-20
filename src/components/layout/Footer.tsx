@@ -21,12 +21,13 @@ export function Footer() {
         <div className="mb-12 grid grid-cols-1 items-center gap-10 lg:mb-16 lg:grid-cols-2 lg:gap-12">
           <div className="space-y-4">
             <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl md:text-5xl">
-              Ready to architect <br />
-              <span className="text-primary">your next system?</span>
+              Open to full-stack <br />
+              <span className="text-primary">engineering roles</span>
             </h2>
             <p className="max-w-md text-base text-muted-foreground sm:text-lg">
-              Open for full-stack engineering roles, enterprise system
-              development, and technical problem-solving.
+              Available for software engineering roles focused on React,
+              Next.js, Node.js, PostgreSQL, CMS platforms, backend workflows,
+              and production deployments.
             </p>
           </div>
 
@@ -36,8 +37,8 @@ export function Footer() {
               className="h-14 w-full px-8 text-base shadow-sm transition-transform hover:scale-[1.02] sm:w-auto"
               asChild
             >
-              <Link to="/#contact">
-                Start a Conversation <ArrowUpRight className="ml-2 h-5 w-5" />
+              <Link to="/contact">
+                Contact Me <ArrowUpRight className="ml-2 h-5 w-5" />
               </Link>
             </Button>
             <Button
@@ -71,8 +72,9 @@ export function Footer() {
               <Logo />
             </div>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
-              Engineering robust, scalable solutions. From optimizing SQL
-              databases to deploying modern React interfaces.
+              Full-stack software engineer building production-ready web
+              applications, CMS workflows, APIs, database-backed systems, and
+              deployment-ready interfaces.
             </p>
           </div>
 

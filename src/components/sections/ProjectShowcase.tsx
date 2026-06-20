@@ -5,10 +5,9 @@ import {
   easeOut,
 } from "framer-motion";
 import { Github, ExternalLink, Code2 } from "lucide-react";
-import { Link } from "react-router-dom";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { personalProjects } from "@/data/project-data";
+import { recentpersonalProjects } from "@/data/project-data";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -20,7 +19,11 @@ const cardVariants = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: easeOut } },
 };
 
-function ProjectCard({ project }: { project: (typeof personalProjects)[0] }) {
+function ProjectCard({
+  project,
+}: {
+  project: (typeof recentpersonalProjects)[0];
+}) {
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
 
@@ -40,16 +43,6 @@ function ProjectCard({ project }: { project: (typeof personalProjects)[0] }) {
       className="group relative overflow-hidden rounded-2xl border border-border bg-transparent backdrop-blur-sm"
       onMouseMove={handleMouseMove}
     >
-      <div className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center bg-gradient-to-br from-slate-900/75 via-slate-600/45 to-zinc-900/75 opacity-0 grayscale transition-opacity duration-300 group-hover:pointer-events-auto group-hover:opacity-100">
-        <Button
-          size="sm"
-          className="border border-white/30 bg-white/10 text-white backdrop-blur-md transition hover:bg-white hover:text-black"
-          asChild
-        >
-          <Link to="/contact">Request Access</Link>
-        </Button>
-      </div>
-
       <motion.div
         className="pointer-events-none absolute -inset-px rounded-2xl opacity-0 transition duration-300 group-hover:opacity-100"
         style={{
@@ -138,7 +131,7 @@ export default function ProjectShowcase() {
       <div className="mb-12 flex flex-col items-center space-y-4 text-center sm:mb-16">
         <div className="inline-flex items-center rounded-full border border-primary/20 bg-primary/5 px-3 py-1 text-sm font-medium text-primary backdrop-blur-md">
           <Code2 className="mr-2 h-4 w-4" />
-          Innovation Lab
+          Recent Personal Projects
         </div>
         <h2 className="text-3xl font-bold tracking-tight md:text-5xl">
           Personal{" "}
@@ -147,8 +140,8 @@ export default function ProjectShowcase() {
           </span>
         </h2>
         <p className="max-w-2xl text-base text-muted-foreground sm:text-lg">
-          A collection of experiments, side-projects, and open-source
-          contributions. Exploring the boundaries of AI, Web, and System Design.
+          Recent personal builds with accessible demos, repositories, and
+          complete application workflows.
         </p>
       </div>
 
@@ -159,7 +152,7 @@ export default function ProjectShowcase() {
         viewport={{ once: true, margin: "-100px" }}
         className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8"
       >
-        {personalProjects.map((project) => (
+        {recentpersonalProjects.map((project) => (
           <ProjectCard key={project.id} project={project} />
         ))}
       </motion.div>

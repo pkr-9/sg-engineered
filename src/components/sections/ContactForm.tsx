@@ -88,15 +88,17 @@ export default function ContactForm() {
         <div className="space-y-4">
           <div className="mx-auto inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-sm font-semibold tracking-wide text-primary md:mx-0">
             <MessageSquare className="h-4 w-4" />
-            <span>Connection Portal</span>
+            <span>Engineering Contact</span>
           </div>
           <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">
-            Let&apos;s build something <br className="hidden lg:block" />
-            <span className="text-primary">exceptional.</span>
+            Contact Me for <br className="hidden lg:block" />
+            <span className="text-primary">Engineering Roles</span>
           </h2>
           <p className="mx-auto max-w-md leading-relaxed text-muted-foreground md:mx-0">
-            Whether you have a question, a project proposal, or just want to
-            connect about software architecture, my inbox is always open.
+            I am open to full-stack software engineering opportunities,
+            production web application development roles, and technical
+            collaboration where React, Next.js, Node.js, PostgreSQL, Docker,
+            AWS, or CMS workflows are relevant.
           </p>
         </div>
 
@@ -106,7 +108,7 @@ export default function ContactForm() {
               <Mail className="h-5 w-5" />
             </div>
             <span className="break-all text-sm font-medium md:text-base">
-              p.kmr.gt@gmail.com
+              kmr.gpt.primary@gmail.com
             </span>
           </div>
           <div className="flex items-center gap-4 text-muted-foreground">
@@ -178,11 +180,11 @@ export default function ContactForm() {
               render={({ field }) => (
                 <FormItem>
                   <FormLabel className="font-semibold text-foreground/80">
-                    Project Details
+                    Message
                   </FormLabel>
                   <FormControl>
                     <Textarea
-                      placeholder="Tell me about your system requirements, timeline, and goals..."
+                      placeholder="Tell me about the role, team, technical requirements, or collaboration context..."
                       className="min-h-[140px] resize-y bg-background text-base focus-visible:ring-primary/50"
                       {...field}
                     />

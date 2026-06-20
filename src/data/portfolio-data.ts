@@ -1,25 +1,25 @@
 import {
-    Trophy,
-    Star,
-    GitPullRequest,
     Briefcase,
     GraduationCap,
     Award,
     Database,
     Server,
+    ShieldCheck,
+    Rocket,
+    BrainCircuit,
+    Cloud,
 } from "lucide-react";
 
 export const siteConfig = {
     name: "Pappu Kumar",
-    title: "Full Stack Developer",
+    title: "Full-Stack Software Engineer",
     tagline:
-        "Building scalable applications with React, Next.js, Node.js, PostgreSQL, and AI-powered integrations.",
-    email: "p.kmr.gt@gmail.com",
+        "Building production-ready web applications with React, Next.js, Node.js, PostgreSQL, Prisma, Docker, AWS, and AI-assisted development workflows.",
+    email: "kmr.gpt.primary@gmail.com",
     socials: {
         github: "https://github.com/pkr-9",
         linkedin: "https://in.linkedin.com/in/p-kr9",
         instagram: "https://www.instagram.com/_p._kumar",
-        // instagram: "https://www.instagram.com/_p._kumar?igsh=MWZuaHVxazNvaGhzdA==",
     },
 };
 
@@ -39,7 +39,7 @@ export const experience = [
     },
     {
         id: 2,
-        role: "SDE-I",
+        role: "Junior Software Engineer",
         company: "Ashwamedh Motors Pvt. Ltd.",
         period: "Apr 2025 - Present",
         description: [
@@ -100,28 +100,46 @@ export const certifications = [
 export const achievements = [
     {
         id: 1,
-        title: "Smart India Hackathon Finalist",
-        issuer: "Govt. of India",
-        date: "2023",
-        description: "Developed an AI-driven traffic management system for smart cities.",
-        icon: Trophy,
+        title: "1.5+ Years Professional Experience",
+        issuer: "Full-Stack Engineering",
+        date: "Current",
+        description: "Hands-on experience building and deploying full-stack web applications across frontend, backend, database, and deployment workflows.",
+        icon: Briefcase,
     },
     {
         id: 2,
-        title: "Top Rated Freelancer",
-        issuer: "Upwork",
-        date: "2024",
+        title: "3 Production Applications Delivered",
+        issuer: "Production Work",
+        date: "Professional",
         description:
-            "Maintained a 100% Job Success Score delivering React & Node.js solutions.",
-        icon: Star,
+            "Developed and deployed responsive static and dynamic applications for corporate use cases and public-facing platforms.",
+        icon: Rocket,
     },
     {
         id: 3,
-        title: "Open Source Contributor",
-        issuer: "LangChain",
-        date: "2024",
+        title: "CMS, Auth & RBAC Experience",
+        issuer: "Backend Workflows",
+        date: "Professional",
         description:
-            "Contributed documentation and bug fixes for AI and LLM tooling ecosystems.",
-        icon: GitPullRequest,
+            "Worked on CMS platforms, secure authentication, role-based authorization, REST APIs, and structured backend workflows.",
+        icon: ShieldCheck,
+    },
+    {
+        id: 4,
+        title: "Docker, AWS & Linux VPS Exposure",
+        issuer: "Deployment",
+        date: "Professional",
+        description:
+            "Managed deployments and maintenance using Docker, AWS services, Nginx, Linux VPS environments, and production hosting workflows.",
+        icon: Cloud,
+    },
+    {
+        id: 5,
+        title: "AI-Assisted Development Workflow",
+        issuer: "Engineering Workflow",
+        date: "Current",
+        description:
+            "Uses structured prompting and AI-assisted workflows for faster prototyping, documentation, refactoring, and modular delivery while reviewing final code quality manually.",
+        icon: BrainCircuit,
     },
 ];

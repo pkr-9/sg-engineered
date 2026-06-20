@@ -4,6 +4,7 @@ import Experience from "@/components/specific/about/Experience";
 import Education from "@/components/specific/about/Education";
 import Certifications from "@/components/specific/about/Certifications";
 import AIWorkflowSection from "@/components/sections/AIWorkflowSection";
+import ProfessionalSummary from "@/components/sections/ProfessionalSummary";
 // import { StickyGearBackground } from "@/components/layout/StickyGearBackground";
 import ContactForm from "@/components/sections/ContactForm";
 import { useEffect } from "react";
@@ -12,12 +13,12 @@ import { applySeo } from "@/lib/seo";
 export default function Home() {
   useEffect(() => {
     applySeo({
-      title: "Pappu Kumar | Full Stack Developer",
+      title: "Pappu Kumar | Full-Stack Software Engineer",
       description:
-        "SG Engineered is the portfolio of Pappu Kumar featuring scalable full stack projects built with Java, Spring Boot, React, and AI workflows.",
+        "Portfolio of Pappu Kumar, a Full-Stack Software Engineer building production-ready web applications with Next.js, React, Node.js, PostgreSQL, Prisma, Docker, AWS, and AI-assisted development workflows.",
       path: "/",
       keywords:
-        "Pappu Kumar, SG Engineered, full stack developer, Java, Spring Boot, React, AI projects, software engineer portfolio",
+        "Pappu Kumar, Full-Stack Software Engineer, React Developer, Next.js Developer, Node.js Developer, PostgreSQL, Prisma, Docker, AWS, Linux VPS, RBAC, CMS, Portfolio",
     });
   }, []);
 
@@ -29,6 +30,8 @@ export default function Home() {
         {/* 1. Professional Hero Section */}
         <Hero />
 
+        <ProfessionalSummary />
+
         {/* 3. Professional History (Timeline) */}
         <section className="relative bg-transparent py-16 sm:py-20 lg:py-24">
           <div className="container max-w-7xl">
@@ -39,7 +42,7 @@ export default function Home() {
         {/* 2. Tech Stack & Competencies */}
         <TechEcosystem />
 
-        {/* 2.5. AI Workflow Section */}
+        {/* 2.5. AI-assisted engineering workflow */}
         <AIWorkflowSection />
 
         {/* 4. Academic Core & Achievements (Split Layout) */}

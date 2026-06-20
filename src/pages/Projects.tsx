@@ -1,16 +1,18 @@
 import { motion } from "framer-motion";
-import IndustrialShowcase from "@/components/sections/IndustrialShowcase";
 import ProjectShowcase from "@/components/sections/ProjectShowcase";
-import AIProjectsShowcase from "@/components/sections/AIProjectsShowcase";
+// import IndustrialShowcase from "@/components/sections/IndustrialShowcase";
+// import AIProjectsShowcase from "@/components/sections/AIProjectsShowcase";
+// import AIWorkflowSection from "@/components/sections/AIWorkflowSection";
+// import EarlierProjectsShowcase from "@/components/sections/EarlierProjectsShowcase";
+import MajorProjectsShowcase from "@/components/sections/MajorProjectsShowcase";
 import StaticProjects from "@/components/specific/StaticProjects";
-import FutureProjects from "@/components/sections/FutureProjects";
 import { useEffect } from "react";
 import { applySeo } from "@/lib/seo";
 import { Button } from "@/components/ui/button";
 import { Download, Printer } from "lucide-react";
 
 export default function Projects() {
-  const resumePath = "/assets/pappu-kumar-resume.pdf";
+  const resumePath = "/assets/Resume-Pappu_Kumar.pdf";
 
   const handlePrintResume = () => {
     const printWindow = window.open(resumePath, "_blank");
@@ -73,24 +75,32 @@ export default function Projects() {
         </section>
 
         <div className="border-b border-border/50 bg-transparent">
-          <IndustrialShowcase />
+          <MajorProjectsShowcase />
         </div>
+
+        <div id="static" className="border-b border-border/50 bg-transparent">
+          <StaticProjects />
+        </div>
+
+        {/* <div className="border-b border-border/50 bg-transparent">
+          <IndustrialShowcase />
+        </div> */}
 
         <div className="border-b border-border/50 bg-transparent">
           <ProjectShowcase />
         </div>
 
-        <div className="border-b border-border/50 bg-transparent">
+        {/* <div className="border-b border-border/50 bg-transparent">
+          <EarlierProjectsShowcase />
+        </div> */}
+
+        {/* <div className="border-b border-border/50 bg-transparent">
           <AIProjectsShowcase />
-        </div>
+        </div> */}
 
-        <div id="static" className="bg-transparent">
-          <StaticProjects />
-        </div>
-
-        <div className="bg-transparent">
-          <FutureProjects />
-        </div>
+        {/* <div className="bg-transparent">
+          <AIWorkflowSection />
+        </div> */}
       </div>
     </div>
   );
