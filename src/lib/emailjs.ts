@@ -12,10 +12,22 @@ type EmailJsConfig = {
     publicKey: string;
 };
 
+const FALLBACK_EMAILJS_CONFIG: EmailJsConfig = {
+    serviceId: "service_5ga16bs",
+    templateId: "template_co30skn",
+    publicKey: "V9AHbaO9rFDMRk7ba",
+};
+
 function getEmailJsConfig(): EmailJsConfig {
-    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID?.trim();
-    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID?.trim();
-    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY?.trim();
+    const serviceId =
+        import.meta.env.VITE_EMAILJS_SERVICE_ID?.trim() ||
+        FALLBACK_EMAILJS_CONFIG.serviceId;
+    const templateId =
+        import.meta.env.VITE_EMAILJS_TEMPLATE_ID?.trim() ||
+        FALLBACK_EMAILJS_CONFIG.templateId;
+    const publicKey =
+        import.meta.env.VITE_EMAILJS_PUBLIC_KEY?.trim() ||
+        FALLBACK_EMAILJS_CONFIG.publicKey;
 
     const missing: string[] = [];
     if (!serviceId) missing.push("VITE_EMAILJS_SERVICE_ID");

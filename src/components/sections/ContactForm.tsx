@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { type FormEvent, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { motion } from "framer-motion";
 import { Mail, MapPin, MessageSquare, Send } from "lucide-react";
@@ -76,6 +76,12 @@ export default function ContactForm() {
     }
   }
 
+  function handleFormSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    event.stopPropagation();
+    void form.handleSubmit(onSubmit)(event);
+  }
+
   return (
     <div className="grid w-full grid-cols-1 gap-10 md:grid-cols-2 md:gap-8 lg:gap-16">
       <motion.div
@@ -129,7 +135,11 @@ export default function ContactForm() {
         transition={{ duration: 0.5, delay: 0.2 }}
       >
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
+          <form
+            onSubmit={handleFormSubmit}
+            className="space-y-5"
+            noValidate
+          >
             <FormField
               control={form.control}
               name="username"
