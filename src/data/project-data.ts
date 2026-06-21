@@ -97,7 +97,7 @@ export const majorProjects: MajorProject[] = [
             "Zod",
             "Linux VPS",
         ],
-        imageUrl: "https://images.unsplash.com/photo-1644088379091-d574269d422f?q=80&w=1093&auto=format&fit=crop", // Placeholder
+        imageUrl: "/assets/images/projects_snapshots/sanjivani-shakti-foundation.png", // Placeholder
         caseStudyUrl: "/industrial/tender-engine",
         flag: true, // 1 - Visible
         category: "industrial",
@@ -131,7 +131,7 @@ export const majorProjects: MajorProject[] = [
             "AWS S3",
             "Nginx",
         ],
-        imageUrl: "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?q=80&w=1000&auto=format&fit=crop",
+        imageUrl: "/assets/images/projects_snapshots/celebration-studio.png", // Placeholder
         caseStudyUrl: "/industrial/rbac-system",
         demoUrl: "https://studio.sgengineered.in/",
         flag: true, // 1 - Visible
