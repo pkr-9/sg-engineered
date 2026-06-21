@@ -20,6 +20,7 @@ export type MajorProject = {
     techStack: string[];
     imageUrl: string;
     caseStudyUrl: string;
+    demoUrl?: string;
     flag: boolean;
     category: ProjectCategory;
 };
@@ -34,6 +35,7 @@ export type RecentIndustrialProject = {
     techStack: string[];
     imageUrl: string;
     caseStudyUrl: string;
+    demoUrl?: string;
     flag: boolean;
     category: "industrial";
 };
@@ -76,6 +78,7 @@ export const majorProjects: MajorProject[] = [
         description: "A unified full-stack NGO platform with a multilingual public website, protected CMS, secure authentication, role-based authorization, internal API services, and database-driven content management.",
         role:
             "Worked on full-stack implementation, CMS workflows, authentication, authorization, database schema, validation, multilingual content support, and deployment support.",
+        demoUrl: "https://deelhub.xyz/en",
         highlights: [
             "Implemented multilingual support for Marathi, Hindi, and English.",
             "Built protected CMS workflows and internal API services within a single Next.js application.",
@@ -104,7 +107,7 @@ export const majorProjects: MajorProject[] = [
         title: "Celebration Studio",
         company: "Ashwamedh Motors Pvt. Ltd.",
         type: "Full-Stack CMS Platform",
-        ownership: "Company Project",
+        ownership: "Personal Project",
         status: "Deployed",
         description:
             "A backend-driven CMS platform for managing modular content collections, structured content, and media workflows with Docker-based deployment on AWS infrastructure.",
@@ -130,6 +133,7 @@ export const majorProjects: MajorProject[] = [
         ],
         imageUrl: "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?q=80&w=1000&auto=format&fit=crop",
         caseStudyUrl: "/industrial/rbac-system",
+        demoUrl: "https://studio.sgengineered.in/",
         flag: true, // 1 - Visible
         category: "industrial",
     },

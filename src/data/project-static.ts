@@ -18,11 +18,11 @@ export const STATIC_PROJECTS: StaticProjectCompany[] = [
         websites: [
             { label: "Main Website", url: "https://etenderlink.com" },
             { label: "Other Page 1", url: "https://etenderlink.in" },
-            { label: "Other Page 3", url: "https://tenderinfo.in/" },
-            { label: "Other Page 6", url: "https://tendernews.in/" },
-            // { label: "Other Page 2", url: "https://tenderlink.top/" },
+            { label: "Other Page 2", url: "https://tenderinfo.in/" },
+            { label: "Other Page 3", url: "https://tendernews.in/" },
             // { label: "Other Page 4", url: "https://tenderlink.online/" },
             // { label: "Other Page 5", url: "https://tenderlink.tech/" },
+            // { label: "Other Page 6", url: "https://tenderlink.top/" },
         ],
     },
     {
@@ -32,6 +32,14 @@ export const STATIC_PROJECTS: StaticProjectCompany[] = [
         websites: [
             { label: "Main Website", url: "https://ashwamedh-group.vercel.app/" },
             { label: "Other Page 1", url: "https://ashvamedh.in/" },
+        ],
+    },
+    {
+        id: "ashwamedh-media",
+        companyName: "Ashwamedh Media",
+        logoSrc: "/assets/clientlogo/ashwamedh-media.png",
+        websites: [
+            { label: "Main Website", url: "https://media.ashvamedh.in/" },
         ],
     },
     {
@@ -49,14 +57,6 @@ export const STATIC_PROJECTS: StaticProjectCompany[] = [
         ],
     },
     {
-        id: "finance-tracker",
-        companyName: "Personal Finance Tracker",
-        logoSrc: "/assets/clientlogo/finance-tracker.svg",
-        websites: [
-            { label: "Main Site", url: "https://finance-tracker-react-omega.vercel.app/" },
-        ],
-    },
-    {
         id: "airpratik-hvac",
         companyName: "AIRPratik HVAC",
         logoSrc: "/assets/clientlogo/airpratik-hvac.png",
@@ -67,12 +67,11 @@ export const STATIC_PROJECTS: StaticProjectCompany[] = [
         ],
     },
     {
-        id: "freerdp",
-        companyName: "FreeRDP",
-        logoSrc: "/assets/clientlogo/freerdp.png",
+        id: "complete-mep-solutions",
+        companyName: "Complete MEP Solutions",
+        logoSrc: "/assets/clientlogo/complete-mep-solution.png",
         websites: [
-            { label: "Main Website", url: "https://info.zwscloud.in/" },
-            { label: "Other Page 1", url: "https://freerdp.in/" },
+            { label: "Main Site", url: "https://completemepsolution.com" },
         ],
     },
     {
@@ -84,6 +83,14 @@ export const STATIC_PROJECTS: StaticProjectCompany[] = [
         ],
     },
     {
+        id: "biz-pe",
+        companyName: "BizPe",
+        logoSrc: "/assets/clientlogo/biz-pe.png",
+        websites: [
+            { label: "Main Site", url: "https://biz-pe.vercel.app/" },
+        ],
+    },
+    {
         id: "voltrun-cables",
         companyName: "Voltrun Cables",
         logoSrc: "/assets/clientlogo/voltrun.png",
@@ -92,19 +99,36 @@ export const STATIC_PROJECTS: StaticProjectCompany[] = [
         ],
     },
     {
-        id: "studio-ck",
-        companyName: "Studio CK",
-        logoSrc: "/assets/clientlogo/studio-ck.png",
-        websites: [
-            { label: "Main Site", url: "https://celebration-studio-stories.vercel.app/" },
-        ],
-    },
-    {
         id: "oronex",
         companyName: "Oronex",
         logoSrc: "/assets/clientlogo/oronex.png",
         websites: [
             { label: "Main Site", url: "https://oronex.in/" },
+        ],
+    },
+    {
+        id: "SG Digital Solutions",
+        companyName: "SG Digital Solutions",
+        logoSrc: "/assets/clientlogo/sg-digital-solutions.png",
+        websites: [
+            { label: "Main Site", url: "https://digital-solutions-gold.vercel.app/" },
+        ],
+    },
+    {
+        id: "sky-desk",
+        companyName: "SkyDesk360",
+        logoSrc: "/assets/clientlogo/sky-desk.png",
+        websites: [
+            { label: "Main Site", url: "https://skydesk-psi.vercel.app/" },
+        ],
+    },
+    {
+        id: "freerdp",
+        companyName: "FreeRDP",
+        logoSrc: "/assets/clientlogo/freerdp.png",
+        websites: [
+            { label: "Main Website", url: "https://info.zwscloud.in/" },
+            { label: "Other Page 1", url: "https://freerdp.in/" },
         ],
     },
     {
@@ -121,38 +145,6 @@ export const STATIC_PROJECTS: StaticProjectCompany[] = [
         logoSrc: "/assets/clientlogo/bhairavnath-skyline.png",
         websites: [
             { label: "Main Site", url: "https://bhairavnath-skyline.vercel.app/" },
-        ],
-    },
-    {
-        id: "sky-desk",
-        companyName: "SkyDesk360",
-        logoSrc: "/assets/clientlogo/sky-desk.png",
-        websites: [
-            { label: "Main Site", url: "https://skydesk-psi.vercel.app/" },
-        ],
-    },
-    {
-        id: "SG Digital Solutions",
-        companyName: "SG Digital Solutions",
-        logoSrc: "/assets/clientlogo/sg-digital-solutions.png",
-        websites: [
-            { label: "Main Site", url: "https://digital-solutions-gold.vercel.app/" },
-        ],
-    },
-    {
-        id: "infra-tech",
-        companyName: "Infra Tech",
-        logoSrc: "/assets/clientlogo/infra-tech.png",
-        websites: [
-            { label: "Main Site", url: "https://infra-tech-three.vercel.app/" },
-        ],
-    },
-    {
-        id: "swpris",
-        companyName: "Swpris",
-        logoSrc: "/assets/clientlogo/swpris.png",
-        websites: [
-            { label: "Main Site", url: "https://swpris.site/" },
         ],
     },
 ];

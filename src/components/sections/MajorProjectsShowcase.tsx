@@ -23,12 +23,14 @@ const cardVariants = {
 };
 
 function MajorProjectCard({ project }: { project: MajorProject }) {
-  const hasCaseStudy = Boolean(project.caseStudyUrl && project.caseStudyUrl !== "#");
+  const hasCaseStudy = Boolean(
+    project.caseStudyUrl && project.caseStudyUrl !== "#",
+  );
 
   return (
     <motion.div variants={cardVariants} className="h-full">
       <Card className="group relative flex h-full flex-col overflow-hidden border border-border bg-card/90 shadow-sm backdrop-blur-sm transition-all duration-300 hover:border-primary/40 hover:shadow-md">
-        <RequestAccessOverlay />
+        {/* <RequestAccessOverlay /> */}
 
         <div className="relative h-56 overflow-hidden border-b border-border/50 bg-secondary/50 sm:h-64">
           <img
@@ -101,11 +103,15 @@ function MajorProjectCard({ project }: { project: MajorProject }) {
             ))}
           </div>
 
-          {hasCaseStudy && (
+          {project.demoUrl && (
             <div className="mt-5 flex flex-col gap-3 sm:flex-row">
               <Button size="sm" variant="outline" className="flex-1" asChild>
-                <a href={project.caseStudyUrl}>
-                  <ArrowUpRight className="mr-2 h-4 w-4" /> Case Study
+                <a
+                  href={project.demoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <ArrowUpRight className="mr-2 h-4 w-4" /> View Demo
                 </a>
               </Button>
             </div>

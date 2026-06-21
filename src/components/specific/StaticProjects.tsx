@@ -160,13 +160,8 @@ export default function StaticProjects() {
     <section className="relative py-16 sm:py-20 lg:py-24">
       <div className="container mx-auto px-4 md:px-6">
         <div className="mb-10 max-w-3xl space-y-4 sm:mb-12 sm:space-y-6">
-          {/* <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3 py-1 text-sm font-medium text-primary backdrop-blur-md">
-            <FolderOpen className="h-4 w-4" />
-            Static Websites
-          </div> */}
-
           <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-5xl">
-            AI-Augmented Responsive & Static{" "}
+            AI-Augmented Responsive{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-emerald-300">
               Prototypes
             </span>
@@ -221,7 +216,7 @@ export default function StaticProjects() {
                     Company collection
                   </p>
                   <h3 className="mt-1 text-2xl font-bold text-foreground">
-                    All Static Project Logos
+                    All Responsive Project Logos
                   </h3>
                   <p className="mt-2 text-sm text-muted-foreground">
                     Click any logo to open its website list.
