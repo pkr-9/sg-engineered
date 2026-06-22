@@ -16,19 +16,19 @@ const cardVariants = {
 
 export default function AIWorkflowSection() {
   return (
-    <section className="relative overflow-hidden bg-transparent py-16 sm:py-20 lg:py-24">
+    <section className="relative overflow-hidden bg-transparent py-12 sm:py-20 lg:py-24">
       <div className="container relative z-10">
         {/* Section Header */}
-        <div className="mb-12 max-w-3xl space-y-5 sm:mb-16 sm:space-y-6">
-          <div className="flex items-center gap-2 text-primary text-sm font-bold uppercase tracking-wider">
+        <div className="mb-10 max-w-3xl space-y-5 sm:mb-16 sm:space-y-6">
+          <div className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-primary">
             <BrainCircuit className="w-5 h-5" />
             AI-Assisted Engineering Workflow
           </div>
-          <h2 className="text-3xl font-bold leading-tight tracking-tight text-foreground md:text-5xl">
+          <h2 className="text-2xl font-bold leading-tight tracking-tight text-foreground sm:text-3xl md:text-5xl">
             AI-Assisted Engineering{" "}
             <span className="text-primary">Workflow</span>
           </h2>
-          <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
+          <p className="text-sm leading-relaxed text-muted-foreground sm:text-lg">
             I use AI tools as part of a structured engineering workflow for
             faster planning, prototyping, documentation, refactoring, and
             implementation support. Final architecture decisions, testing, code
@@ -46,9 +46,9 @@ export default function AIWorkflowSection() {
         >
           {aiWorkflowSkills.map((skill) => (
             <motion.div key={skill.id} variants={cardVariants}>
-              <Card className="group flex h-full flex-col border border-border bg-card p-5 transition-all duration-300 hover:border-primary/40 sm:p-6">
-                <div className="flex items-start justify-between mb-4">
-                  <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+              <Card className="group flex h-full flex-col border border-border bg-card p-4 transition-all duration-300 hover:border-primary/40 sm:p-6">
+                <div className="mb-4 flex items-start justify-between">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary transition-transform group-hover:scale-110">
                     <Zap className="w-5 h-5" />
                   </div>
                   <Badge

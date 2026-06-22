@@ -23,7 +23,7 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="flex flex-col w-full overflow-hidden bg-transparent">
+    <div className="flex w-full flex-col overflow-hidden bg-transparent">
       {/* <StickyGearBackground /> */}
 
       <div className="relative z-10">
@@ -33,7 +33,7 @@ export default function Home() {
         <ProfessionalSummary />
 
         {/* 3. Professional History (Timeline) */}
-        <section className="relative bg-transparent py-16 sm:py-20 lg:py-24">
+        <section className="relative bg-transparent py-12 sm:py-20 lg:py-24">
           <div className="container max-w-7xl">
             <Experience />
           </div>
@@ -46,14 +46,14 @@ export default function Home() {
         <AIWorkflowSection />
 
         {/* 4. Academic Core & Achievements (Split Layout) */}
-        <section className="relative bg-transparent py-16 sm:py-20 lg:py-24">
+        <section className="relative bg-transparent py-12 sm:py-20 lg:py-24">
           <div className="container max-w-6xl">
             <Education />
           </div>
         </section>
 
         {/* 5. Certifications */}
-        <section className="relative bg-transparent py-16 sm:py-20 lg:py-24">
+        <section className="relative bg-transparent py-12 sm:py-20 lg:py-24">
           <div className="container max-w-6xl">
             <Certifications />
           </div>
@@ -62,11 +62,11 @@ export default function Home() {
         {/* 6. Contact Section (Anchored for the Navbar link) */}
         <section
           id="contact"
-          className="relative scroll-mt-24 bg-transparent py-16 sm:py-20 lg:py-24"
+          className="relative scroll-mt-24 bg-transparent py-12 sm:py-20 lg:py-24"
         >
           <div className="container">
             {/* We reuse your existing Contact page component, but wrap it beautifully */}
-            <div className="mx-auto max-w-3xl rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-8 lg:p-12">
+            <div className="mx-auto max-w-3xl rounded-xl border border-border bg-card p-4 shadow-sm sm:rounded-2xl sm:p-8 lg:p-12">
               <ContactForm />
             </div>
           </div>

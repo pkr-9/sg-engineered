@@ -40,7 +40,7 @@ function ProjectCard({
   return (
     <motion.div
       variants={cardVariants}
-      className="group relative overflow-hidden rounded-2xl border border-border bg-transparent backdrop-blur-sm"
+      className="group relative overflow-hidden rounded-xl border border-border bg-transparent backdrop-blur-sm sm:rounded-2xl"
       onMouseMove={handleMouseMove}
     >
       <motion.div
@@ -51,7 +51,7 @@ function ProjectCard({
       />
 
       <div className="flex flex-col h-full relative z-10">
-        <div className="relative h-48 overflow-hidden border-b border-border/50">
+        <div className="relative h-44 overflow-hidden border-b border-border/50 sm:h-48">
           <div className="absolute inset-0 bg-primary/10 group-hover:bg-transparent transition-colors duration-500 z-10 mix-blend-overlay" />
           <img
             src={project.imageUrl}
@@ -68,7 +68,7 @@ function ProjectCard({
           </div>
         </div>
 
-        <div className="flex flex-1 flex-col space-y-4 p-5 sm:p-6">
+        <div className="flex flex-1 flex-col space-y-4 p-4 sm:p-6">
           <div>
             <h3 className="text-xl font-bold tracking-tight text-foreground group-hover:text-primary transition-colors">
               {project.title}
@@ -127,19 +127,19 @@ function ProjectCard({
 
 export default function ProjectShowcase() {
   return (
-    <div className="container py-16 sm:py-20 lg:py-24">
-      <div className="mb-12 flex flex-col items-center space-y-4 text-center sm:mb-16">
+    <div className="container py-12 sm:py-20 lg:py-24">
+      <div className="mb-10 flex flex-col items-center space-y-4 text-center sm:mb-16">
         <div className="inline-flex items-center rounded-full border border-primary/20 bg-primary/5 px-3 py-1 text-sm font-medium text-primary backdrop-blur-md">
           <Code2 className="mr-2 h-4 w-4" />
           Recent Personal Projects
         </div>
-        <h2 className="text-3xl font-bold tracking-tight md:text-5xl">
+        <h2 className="text-2xl font-bold tracking-tight sm:text-3xl md:text-5xl">
           Personal{" "}
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent-foreground">
             Projects
           </span>
         </h2>
-        <p className="max-w-2xl text-base text-muted-foreground sm:text-lg">
+        <p className="max-w-2xl text-sm text-muted-foreground sm:text-lg">
           Recent personal builds with accessible demos, repositories, and
           complete application workflows.
         </p>
@@ -150,7 +150,7 @@ export default function ProjectShowcase() {
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, margin: "-100px" }}
-        className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8"
+        className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-8"
       >
         {recentpersonalProjects.map((project) => (
           <ProjectCard key={project.id} project={project} />

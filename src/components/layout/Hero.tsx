@@ -15,7 +15,7 @@ import { motion } from "framer-motion";
 
 export default function Hero() {
   return (
-    <section className="relative flex min-h-[calc(100vh-3rem)] items-center overflow-hidden bg-transparent pb-12 pt-24 sm:min-h-[90vh] sm:pb-16 sm:pt-28 lg:pt-32">
+    <section className="relative flex min-h-0 items-center overflow-hidden bg-transparent pb-12 pt-24 sm:min-h-[90vh] sm:pb-16 sm:pt-28 lg:pt-32">
       {/* Ambient Spotlight - Highlights the top left text and fades out */}
       {/* <div className="absolute inset-0 z-0 bg-[radial-gradient(ellipse_80%_80%_at_20%_20%,hsl(var(--primary)/0.08),transparent)]" /> */}
       {/* Optional secondary glow behind the profile card */}
@@ -27,19 +27,19 @@ export default function Hero() {
 
       <div className="container relative z-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
         {/* Left Column: Professional Typography & CTA */}
-        <div className="flex flex-col space-y-6 text-center lg:col-span-7 lg:space-y-8 lg:text-left">
+        <div className="flex min-w-0 flex-col space-y-6 text-center lg:col-span-7 lg:space-y-8 lg:text-left">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
             className="space-y-4"
           >
-            <div className="mx-auto inline-flex items-center rounded-md border border-border bg-secondary/50 px-3 py-1 text-sm font-medium text-foreground backdrop-blur-sm lg:mx-0">
+            <div className="mx-auto inline-flex max-w-full items-center rounded-md border border-border bg-secondary/50 px-3 py-1 text-sm font-medium text-foreground backdrop-blur-sm lg:mx-0">
               <Terminal className="mr-2 h-4 w-4 text-primary" />
               Full-Stack Software Engineer
             </div>
 
-            <h1 className="text-4xl font-bold leading-[1.05] tracking-tight text-foreground sm:text-5xl xl:text-7xl">
+            <h1 className="text-balance break-words text-3xl font-bold leading-tight tracking-tight text-foreground sm:text-5xl xl:text-7xl">
               Building Production-Ready{" "}
               <span className="text-primary">
                 Full-Stack
@@ -66,11 +66,11 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="flex flex-col items-stretch justify-center gap-3 pt-2 sm:flex-row sm:items-center sm:gap-4 lg:justify-start"
+            className="mx-auto flex w-full max-w-xs flex-col items-stretch justify-center gap-3 pt-2 sm:max-w-none sm:flex-row sm:items-center sm:gap-4 lg:mx-0 lg:justify-start"
           >
             <Button
               size="lg"
-              className="h-12 w-full px-8 text-base shadow-sm sm:w-auto"
+              className="h-12 w-full px-5 text-base shadow-sm sm:w-auto sm:px-8"
               asChild
             >
               <Link to="/projects#major-projects">
@@ -80,7 +80,7 @@ export default function Hero() {
             <Button
               variant="outline"
               size="lg"
-              className="h-12 w-full bg-background/50 px-8 text-base backdrop-blur-sm sm:w-auto"
+              className="h-12 w-full bg-background/50 px-5 text-base backdrop-blur-sm sm:w-auto sm:px-8"
               asChild
             >
               <a href="/assets/Resume-Pappu_Kumar.pdf" download>
@@ -90,7 +90,7 @@ export default function Hero() {
             <Button
               variant="ghost"
               size="lg"
-              className="h-12 w-full px-8 text-base sm:w-auto"
+              className="h-12 w-full px-5 text-base sm:w-auto sm:px-8"
               asChild
             >
               <Link to="/contact">Contact Me</Link>
@@ -103,7 +103,7 @@ export default function Hero() {
           initial={{ opacity: 0, x: 20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.7, delay: 0.2 }}
-          className="relative mx-auto w-full max-w-sm lg:col-span-5 lg:max-w-md"
+          className="relative mx-auto w-full max-w-[22rem] lg:col-span-5 lg:max-w-md"
         >
           {/* Main Card */}
           <div className="rounded-xl border border-border bg-card shadow-lg overflow-hidden relative z-10">
@@ -141,9 +141,9 @@ export default function Hero() {
                   <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                     Core Competencies
                   </span>
-                  <div className="flex flex-wrap items-start gap-4 text-muted-foreground sm:items-center sm:gap-5">
+                  <div className="grid grid-cols-2 gap-4 text-muted-foreground sm:flex sm:flex-wrap sm:items-center sm:gap-5">
                     <div
-                      className="flex min-w-[4.5rem] cursor-default flex-col items-center gap-1 text-center transition-colors hover:text-primary"
+                      className="flex cursor-default flex-col items-center gap-1 text-center transition-colors hover:text-primary sm:min-w-[4.5rem]"
                       title="Backend Architecture"
                     >
                       <Server className="h-5 w-5" />
@@ -152,7 +152,7 @@ export default function Hero() {
                       </span>
                     </div>
                     <div
-                      className="flex min-w-[4.5rem] cursor-default flex-col items-center gap-1 text-center transition-colors hover:text-primary"
+                      className="flex cursor-default flex-col items-center gap-1 text-center transition-colors hover:text-primary sm:min-w-[4.5rem]"
                       title="Frontend Engineering"
                     >
                       <Code2 className="h-5 w-5" />
@@ -161,7 +161,7 @@ export default function Hero() {
                       </span>
                     </div>
                     <div
-                      className="flex min-w-[4.5rem] cursor-default flex-col items-center gap-1 text-center transition-colors hover:text-primary"
+                      className="flex cursor-default flex-col items-center gap-1 text-center transition-colors hover:text-primary sm:min-w-[4.5rem]"
                       title="Database Management"
                     >
                       <Database className="h-5 w-5" />
@@ -170,7 +170,7 @@ export default function Hero() {
                       </span>
                     </div>
                     <div
-                      className="flex min-w-[4.5rem] cursor-default flex-col items-center gap-1 text-center transition-colors hover:text-primary"
+                      className="flex cursor-default flex-col items-center gap-1 text-center transition-colors hover:text-primary sm:min-w-[4.5rem]"
                       title="Deployment Workflows"
                     >
                       <Cloud className="h-5 w-5" />

@@ -83,24 +83,24 @@ export default function ContactForm() {
   }
 
   return (
-    <div className="grid w-full grid-cols-1 gap-10 md:grid-cols-2 md:gap-8 lg:gap-16">
+    <div className="grid w-full min-w-0 grid-cols-1 gap-8 md:grid-cols-2 md:gap-8 lg:gap-16">
       <motion.div
         initial={{ opacity: 0, x: -20 }}
         whileInView={{ opacity: 1, x: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
-        className="flex flex-col justify-center space-y-6 text-center md:space-y-8 md:text-left"
+        className="flex min-w-0 flex-col justify-center space-y-6 text-center md:space-y-8 md:text-left"
       >
         <div className="space-y-4">
           <div className="mx-auto inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-sm font-semibold tracking-wide text-primary md:mx-0">
-            <MessageSquare className="h-4 w-4" />
+            <MessageSquare className="h-4 w-4 shrink-0" />
             <span>Engineering Contact</span>
           </div>
-          <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">
+          <h2 className="text-balance text-2xl font-bold tracking-tight text-foreground sm:text-3xl md:text-4xl">
             Contact Me for <br className="hidden lg:block" />
             <span className="text-primary">Engineering Roles</span>
           </h2>
-          <p className="mx-auto max-w-md leading-relaxed text-muted-foreground md:mx-0">
+          <p className="mx-auto max-w-md text-sm leading-relaxed text-muted-foreground sm:text-base md:mx-0">
             I am open to full-stack software engineering opportunities,
             production web application development roles, and technical
             collaboration where React, Next.js, Node.js, PostgreSQL, Docker,
@@ -109,7 +109,7 @@ export default function ContactForm() {
         </div>
 
         <div className="space-y-4 pt-2 md:pt-4">
-          <div className="flex items-center gap-4 text-muted-foreground transition-colors hover:text-foreground">
+          <div className="flex min-w-0 items-center gap-3 text-muted-foreground transition-colors hover:text-foreground sm:gap-4">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-secondary text-primary">
               <Mail className="h-5 w-5" />
             </div>
@@ -117,7 +117,7 @@ export default function ContactForm() {
               kmr.gpt.primary@gmail.com
             </span>
           </div>
-          <div className="flex items-center gap-4 text-muted-foreground">
+          <div className="flex min-w-0 items-center gap-3 text-muted-foreground sm:gap-4">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-secondary text-primary">
               <MapPin className="h-5 w-5" />
             </div>
@@ -133,6 +133,7 @@ export default function ContactForm() {
         whileInView={{ opacity: 1, x: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5, delay: 0.2 }}
+        className="min-w-0"
       >
         <Form {...form}>
           <form
@@ -152,7 +153,7 @@ export default function ContactForm() {
                     <Input
                       placeholder="Your name"
                       autoComplete="name"
-                      className="h-12 bg-background text-base focus-visible:ring-primary/50"
+                      className="h-12 min-w-0 bg-background text-base focus-visible:ring-primary/50"
                       {...field}
                     />
                   </FormControl>
@@ -175,7 +176,7 @@ export default function ContactForm() {
                       inputMode="email"
                       autoComplete="email"
                       placeholder="email@company.com"
-                      className="h-12 bg-background text-base focus-visible:ring-primary/50"
+                      className="h-12 min-w-0 bg-background text-base focus-visible:ring-primary/50"
                       {...field}
                     />
                   </FormControl>
@@ -195,7 +196,7 @@ export default function ContactForm() {
                   <FormControl>
                     <Textarea
                       placeholder="Tell me about the role, team, technical requirements, or collaboration context..."
-                      className="min-h-[140px] resize-y bg-background text-base focus-visible:ring-primary/50"
+                      className="min-h-[140px] min-w-0 resize-y bg-background text-base focus-visible:ring-primary/50"
                       {...field}
                     />
                   </FormControl>

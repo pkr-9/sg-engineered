@@ -68,7 +68,7 @@ const cardVariants = {
 
 export default function TechEcosystem() {
   return (
-    <section className="relative overflow-hidden bg-transparent py-16 sm:py-20 lg:py-24">
+    <section className="relative overflow-hidden bg-transparent py-12 sm:py-20 lg:py-24">
       <div className="container relative z-10 grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
         {/* Left Column: Narrative */}
         <div className="space-y-5 lg:col-span-4 lg:space-y-6">
@@ -76,10 +76,10 @@ export default function TechEcosystem() {
             <span className="h-px w-6 bg-primary" />
             Core Competencies
           </div>
-          <h2 className="text-3xl font-bold leading-tight tracking-tight text-foreground md:text-5xl">
+          <h2 className="text-2xl font-bold leading-tight tracking-tight text-foreground sm:text-3xl md:text-5xl">
             Practical Application Over Theory.
           </h2>
-          <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
+          <p className="text-sm leading-relaxed text-muted-foreground sm:text-lg">
             I build production-ready web applications across frontend, backend,
             database, deployment, and AI integration layers. My toolset is
             curated around real-world full-stack work, architecture clarity, and
@@ -109,7 +109,7 @@ export default function TechEcosystem() {
             <motion.div
               key={skill.name}
               variants={cardVariants}
-              className={`group flex flex-col justify-between rounded-xl border border-border bg-card p-5 shadow-sm transition-all duration-300 hover:border-primary/40 hover:shadow-md sm:p-6 ${skill.colSpan}`}
+              className={`group flex flex-col justify-between rounded-xl border border-border bg-card p-4 shadow-sm transition-all duration-300 hover:border-primary/40 hover:shadow-md sm:p-6 ${skill.colSpan}`}
             >
               <div className="space-y-4">
                 <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 text-primary transition-transform duration-300 group-hover:scale-110">

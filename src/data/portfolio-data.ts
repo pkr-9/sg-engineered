@@ -18,7 +18,7 @@ export const siteConfig = {
     email: "kmr.gpt.primary@gmail.com",
     socials: {
         github: "https://github.com/pkr-9",
-        linkedin: "https://in.linkedin.com/in/p-kr9",
+        linkedin: "https://www.linkedin.com/in/kmr-gpt",
         instagram: "https://www.instagram.com/_p._kumar",
     },
 };

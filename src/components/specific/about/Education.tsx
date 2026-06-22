@@ -6,9 +6,9 @@ import { Badge } from "@/components/ui/badge";
 
 export default function Education() {
   return (
-    <section className="space-y-8">
+    <section className="space-y-6 sm:space-y-8">
       <div className="mb-2 flex items-center gap-3">
-        <div className="p-3 rounded-lg bg-transparent text-primary">
+        <div className="rounded-lg bg-transparent p-2 text-primary sm:p-3">
           <GraduationCap className="w-6 h-6" />
         </div>
         <h2 className="text-2xl font-bold sm:text-3xl">Academic Core</h2>
@@ -19,7 +19,7 @@ export default function Education() {
         full stack engineering.
       </p>
 
-      <div className="relative overflow-hidden rounded-2xl border border-border/60 bg-background/20 p-4 sm:p-6">
+      <div className="relative overflow-hidden rounded-xl border border-border/60 bg-background/20 p-3 sm:rounded-2xl sm:p-6">
         <div className="pointer-events-none absolute left-0 right-0 top-16 hidden h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent md:block" />
 
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6">
@@ -30,8 +30,8 @@ export default function Education() {
             >
               <span className="absolute -top-2 left-6 hidden h-3 w-3 rounded-full border border-primary/40 bg-background shadow-[0_0_0_4px_rgba(0,0,0,0.08)] md:block" />
 
-              <CardHeader>
-                <div className="mb-3 flex items-start justify-between gap-4">
+              <CardHeader className="px-4 sm:px-6">
+                <div className="mb-3 flex flex-col items-start gap-3 sm:flex-row sm:justify-between sm:gap-4">
                   <div className="flex items-center gap-3">
                     <div className="rounded-md bg-transparent p-2 text-primary">
                       <edu.icon className="h-5 w-5" />
@@ -53,7 +53,7 @@ export default function Education() {
                 </p>
               </CardHeader>
 
-              <CardContent>
+              <CardContent className="px-4 sm:px-6">
                 <p className="mt-2 border-t border-border/50 pt-4 text-sm leading-relaxed text-foreground/80">
                   {edu.details}
                 </p>

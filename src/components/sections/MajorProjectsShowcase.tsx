@@ -32,7 +32,7 @@ function MajorProjectCard({ project }: { project: MajorProject }) {
       <Card className="group relative flex h-full flex-col overflow-hidden border border-border bg-card/90 shadow-sm backdrop-blur-sm transition-all duration-300 hover:border-primary/40 hover:shadow-md">
         {/* <RequestAccessOverlay /> */}
 
-        <div className="relative h-56 overflow-hidden border-b border-border/50 bg-secondary/50 sm:h-64">
+        <div className="relative h-48 overflow-hidden border-b border-border/50 bg-secondary/50 sm:h-64">
           <img
             src={project.imageUrl}
             alt={`${project.title} snapshot`}
@@ -56,13 +56,13 @@ function MajorProjectCard({ project }: { project: MajorProject }) {
           </div>
         </div>
 
-        <div className="flex flex-1 flex-col p-5 sm:p-6">
+        <div className="flex flex-1 flex-col p-4 sm:p-6">
           <div className="mb-4 space-y-2">
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary">
               <BriefcaseBusiness className="h-3.5 w-3.5" />
               {project.type}
             </div>
-            <h3 className="text-2xl font-bold tracking-tight text-foreground transition-colors group-hover:text-primary">
+            <h3 className="text-xl font-bold tracking-tight text-foreground transition-colors group-hover:text-primary sm:text-2xl">
               {project.title}
             </h3>
             <p className="text-sm leading-relaxed text-muted-foreground">
@@ -70,7 +70,7 @@ function MajorProjectCard({ project }: { project: MajorProject }) {
             </p>
           </div>
 
-          <div className="mb-4 rounded-lg border border-border/70 bg-background/50 p-4">
+          <div className="mb-4 rounded-lg border border-border/70 bg-background/50 p-3 sm:p-4">
             <p className="mb-1 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-foreground/80">
               <Layers className="h-3.5 w-3.5 text-primary" />
               Role / Contribution
@@ -126,22 +126,22 @@ export default function MajorProjectsShowcase() {
   return (
     <section
       id="major-projects"
-      className="container scroll-mt-28 py-16 sm:py-20 lg:py-24"
+      className="container scroll-mt-28 py-12 sm:py-20 lg:py-24"
     >
-      <div className="mb-12 max-w-3xl space-y-4 sm:mb-16">
+      <div className="mb-10 max-w-3xl space-y-4 sm:mb-16">
         <Badge
           variant="outline"
           className="border-primary/30 bg-primary/5 px-4 py-1 text-primary"
         >
           Major Projects
         </Badge>
-        <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl md:text-6xl">
+        <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-4xl md:text-6xl">
           Production-Oriented{" "}
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent-foreground">
             Engineering Work
           </span>
         </h2>
-        <p className="text-base leading-relaxed text-muted-foreground sm:text-lg md:text-xl">
+        <p className="text-sm leading-relaxed text-muted-foreground sm:text-lg md:text-xl">
           Full-stack platforms, backend workflows, CMS systems, authorization
           logic, and deployment-backed projects that best represent my current
           software engineering capability.
