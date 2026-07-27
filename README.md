@@ -20,9 +20,9 @@
   <div style="flex: 1; min-width: 300px; max-width: 600px;">
     <img src="https://github-readme-streak-stats.herokuapp.com/?user=pkr-9&theme=radical&hide_border=true" alt="GitHub Streak" style="width: 100%; height: auto;">
   </div>
-  <div style="flex: 1; min-width: 300px; max-width: 600px;">
+  <!-- <div style="flex: 1; min-width: 300px; max-width: 600px;">
     <img src="https://github-readme-stats-omega-wine-71.vercel.app/api?username=pkr-9&show_icons=true&theme=radical" alt="Pappu's GitHub Stats" style="width: 100%; height: auto;">
-  </div>
+  </div> -->
 </div>
 
 ## ✨ Highlights
@@ -147,5 +147,9 @@ _MMHAPU, Patna | 2019 – 2022_
   </a>
   <a href="https://github.com/pkr-9">
     <img src="https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
+  </a>
+  <!-- portfolio -->
+  <a href="https://www.sgengineered.in/">
+    <img src="https://img.shields.io/badge/Portfolio-2563EB?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio" />
   </a>
 </div>
