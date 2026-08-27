@@ -20,9 +20,9 @@ export const STATIC_PROJECTS: StaticProjectCompany[] = [
             { label: "Other Page 1", url: "https://etenderlink.in" },
             { label: "Other Page 2", url: "https://tenderinfo.in/" },
             { label: "Other Page 3", url: "https://tendernews.in/" },
-            // { label: "Other Page 4", url: "https://tenderlink.online/" },
+            { label: "Other Page 4", url: "https://tenderlink.store/" },
+            { label: "Other Page 6", url: "https://tenderlink.top/" },
             // { label: "Other Page 5", url: "https://tenderlink.tech/" },
-            // { label: "Other Page 6", url: "https://tenderlink.top/" },
         ],
     },
     {

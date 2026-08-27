@@ -100,7 +100,7 @@ export const certifications = [
 export const achievements = [
     {
         id: 1,
-        title: "1.5+ Years Professional Experience",
+        title: "2 Years Professional Experience",
         issuer: "Full-Stack Engineering",
         date: "Current",
         description: "Hands-on experience building and deploying full-stack web applications across frontend, backend, database, and deployment workflows.",
