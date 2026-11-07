@@ -21,6 +21,7 @@ export type MajorProject = {
     imageUrl: string;
     caseStudyUrl: string;
     demoUrl?: string;
+    demoLabel?: string;
     flag: boolean;
     category: ProjectCategory;
 };
@@ -69,6 +70,86 @@ export type AIProject = {
 // a tag will decide if it is industrial or personal :- this data is original
 export const majorProjects: MajorProject[] = [
     {
+        id: "tenderlink-platform",
+        title: "TenderLink",
+        type: "Java & Spring Boot Tender Platform",
+        ownership: "Company Project",
+        company: "Ashwamedh Motors Pvt. Ltd.",
+        status: "Completed",
+        description:
+            "A Java and Spring Boot tender management platform with customer and staff portals, organization onboarding, tender discovery and tracking, secure document workflows, and subscription management.",
+        role:
+            "Built a modular Spring Boot backend, React and Next.js portals, REST API contracts, PostgreSQL schemas, and scoped authorization for tender and administrative workflows.",
+        highlights: [
+            "Built searchable tender discovery with saved searches, comparisons, bookmarks, and retained tender snapshots.",
+            "Implemented organization-scoped access, staff appointments, multi-factor authentication, and independent approval workflows.",
+            "Developed secure document review, human assessments, and shared cases for bid assistance and service delivery.",
+            "Integrated subscription and payment workflows, audit trails, and durable background jobs across customer and staff portals.",
+        ],
+        techStack: [
+            "Java 21",
+            "Spring Boot",
+            "Spring Security",
+            "REST APIs",
+            "PostgreSQL",
+            "Next.js",
+            "React",
+            "TypeScript",
+            "TanStack Query",
+            "Flyway",
+            "Docker",
+            "AWS",
+            "Nginx",
+        ],
+        imageUrl: "/placeholder.svg", // Replace with a TenderLink project screenshot.
+        caseStudyUrl: "#",
+        demoUrl: "/contact",
+        demoLabel: "Request access",
+        flag: true,
+        category: "industrial",
+    },
+    {
+        id: "personal-finance-tracker-platform",
+        title: "Personal Finance Tracker",
+        type: "Java & React Finance Platform",
+        ownership: "Personal Project",
+        company: "Independent Project",
+        status: "Completed",
+        description:
+            "A finance management platform for individuals, households, and freelancers, combining private and shared workspaces, income and expense tracking, monthly budgets, and visual financial reports.",
+        role:
+            "Built a modular Spring Boot backend and independently deployable React frontend, including ledger calculations, idempotent commands, optimistic locking, workspace permissions, and automated tests.",
+        highlights: [
+            "Built personal, household, and freelance workspaces with membership controls and isolated financial data.",
+            "Implemented an exact-decimal ledger for income, expenses, refunds, account transfers, and reconciliation.",
+            "Developed monthly budgets, shared-expense settlements, invoice and TDS tracking, and scoped financial reports.",
+            "Added CSV imports with preview, duplicate detection, and undo, supported by automated tests, Flyway migrations, and application health checks.",
+        ],
+        techStack: [
+            "Java 21",
+            "Spring Boot",
+            "Spring Security",
+            "Spring Data JPA",
+            "PostgreSQL",
+            "React",
+            "TypeScript",
+            "Tailwind CSS",
+            "Redux Toolkit",
+            "RTK Query",
+            "Recharts",
+            "Flyway",
+            "JUnit",
+            "Vitest",
+            "Docker",
+        ],
+        imageUrl: "/placeholder.svg", // Replace with a Personal Finance Tracker project screenshot.
+        caseStudyUrl: "#",
+        demoUrl: "/contact",
+        demoLabel: "Request access",
+        flag: true,
+        category: "personal",
+    },
+    {
         id: "sanjivani-shakti-foundation",
         title: "Sanjivani Shakti Foundation",
         type: "Full-Stack Multilingual NGO Platform",
@@ -81,18 +162,15 @@ export const majorProjects: MajorProject[] = [
         demoUrl: "https://deelhub.xyz/en",
         highlights: [
             "Implemented multilingual support for Marathi, Hindi, and English.",
-            "Built protected CMS workflows and internal API services within a single Next.js application.",
-            "Implemented credential-based authentication and role-based authorization using NextAuth.js.",
-            "Designed PostgreSQL models with Prisma ORM and validation using React Hook Form and Zod.",
+            "Built protected CMS workflows and API integrations for content administration.",
+            "Implemented credential-based authentication and role-based authorization for protected workflows.",
+            "Designed PostgreSQL data models and validated content-management forms.",
         ],
         techStack: [
             "Next.js",
             "Tailwind CSS",
             "next-intl",
-            "Node.js",
             "PostgreSQL",
-            "Prisma ORM",
-            "NextAuth.js",
             "React Hook Form",
             "Zod",
             "Linux VPS",
@@ -121,9 +199,7 @@ export const majorProjects: MajorProject[] = [
         ],
         techStack: [
             "React",
-            "Node.js",
             "PostgreSQL",
-            "Prisma ORM",
             "Docker",
             "Docker Compose",
             "AWS EC2",
@@ -161,7 +237,7 @@ export const recentindustrialProjects: RecentIndustrialProject[] = [
         description: "A secure role-based access control workflow with hierarchical permissions for protected application modules.",
         challenges: "Modeling maintainable permission logic across protected application workflows.",
         outcome: "Improved maintainability of permission-driven backend modules and authorization checks.",
-        techStack: ["Node.js", "REST APIs", "PostgreSQL", "Authentication", "RBAC"],
+        techStack: ["REST APIs", "PostgreSQL", "Authentication", "RBAC"],
         imageUrl: "/assets/images/loading2.png",
         caseStudyUrl: "/projects#major-projects",
         flag: true, // 1 - Visible
@@ -201,7 +277,7 @@ export const recentpersonalProjects: RecentPersonalProject[] = [
         id: "pers-1",
         title: "BookNest Marketplace",
         description: "A specialized community-driven platform for buying, selling, and managing books with real-time inventory tracking.",
-        techStack: ["MERN Stack", "Redux", "Razorpay", "JWT"],
+        techStack: ["React", "Redux", "Razorpay", "JWT"],
         repoUrl: "https://github.com/pkr-9",
         demoUrl: "https://booknest-master.vercel.app/",
         imageUrl: "/assets/images/booknest-1.png",
@@ -321,7 +397,7 @@ export const earlierProjects: EarlierProject[] = [
         category: "personal",
         description:
             "A community-driven book marketplace for buying, selling, and managing books with user authentication, inventory-oriented workflows, and transaction-focused features.",
-        techStack: ["MERN Stack", "Redux", "Razorpay", "JWT"],
+        techStack: ["React", "Redux", "Razorpay", "JWT"],
         imageUrl: "/assets/images/booknest-1.png",
         links: {
             live: "https://booknest-master.vercel.app/",

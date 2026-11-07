@@ -101,10 +101,10 @@ export default function ContactForm() {
             <span className="text-primary">Engineering Roles</span>
           </h2>
           <p className="mx-auto max-w-md text-sm leading-relaxed text-muted-foreground sm:text-base md:mx-0">
-            I am open to full-stack software engineering opportunities,
-            production web application development roles, and technical
-            collaboration where React, Next.js, Node.js, PostgreSQL, Docker,
-            AWS, or CMS workflows are relevant.
+            I am open to Java full-stack and backend engineering opportunities,
+            production web application development, and technical collaboration
+            using Java, Spring Boot, Spring Security, React, PostgreSQL,
+            Docker, and AWS.
           </p>
         </div>
 

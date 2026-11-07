@@ -28,10 +28,10 @@ export default function Projects() {
     applySeo({
       title: "Projects | SG Engineered",
       description:
-        "Explore production deployments, personal engineering builds, AI-assisted applications, and upcoming software architecture concepts by Pappu Kumar.",
+        "Explore Java and Spring Boot projects, TenderLink, Personal Finance Tracker, React applications, and production deployments by Pappu Kumar.",
       path: "/projects",
       keywords:
-        "software projects, portfolio projects, AI projects, web apps, full stack projects, SG Engineered",
+        "Java projects, Spring Boot projects, TenderLink, Personal Finance Tracker, React, PostgreSQL, full stack projects, SG Engineered",
     });
   }, []);
 
@@ -53,9 +53,9 @@ export default function Projects() {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="text-base leading-relaxed text-muted-foreground sm:text-lg"
           >
-            A comprehensive overview of my production deployments, personal
-            laboratory experiments, AI-assisted projects, and upcoming
-            architectural concepts.
+            Java and Spring Boot platforms, React applications, and production
+            deployments, with a focus on secure APIs, dependable data workflows,
+            and practical full-stack engineering.
           </motion.p>
           <motion.div
             initial={{ opacity: 0, y: 20 }}

@@ -27,17 +27,15 @@ export default function Intro() {
         </h1>
         <div className="space-y-4 text-lg leading-relaxed text-muted-foreground">
           <p>
-            I am a <strong>Full-Stack Software Engineer</strong> with 1.5+ years
-            of experience building and deploying production-ready web
-            applications.
+            I am a <strong>Java Full-Stack Software Engineer</strong> with nearly
+            two years of professional experience building applications with
+            Java, Spring Boot, React, TypeScript, and PostgreSQL.
           </p>
           <p>
-            My work includes CMS platforms, multilingual websites, secure
-            authentication systems, RBAC workflows, REST APIs, PostgreSQL
-            schemas, Docker-based deployments, AWS infrastructure, and Linux VPS
-            management. I use AI-assisted development workflows for planning,
-            prototyping, documentation, and implementation support while keeping
-            architecture and quality developer-led.
+            My work includes REST APIs, Spring Security authorization,
+            transactional database workflows, and automated testing with JUnit
+            and Vitest. I manage Docker-based deployments and production support
+            across AWS and Linux environments using Nginx.
           </p>
         </div>
 

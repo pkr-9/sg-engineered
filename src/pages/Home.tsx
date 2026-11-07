@@ -13,12 +13,12 @@ import { applySeo } from "@/lib/seo";
 export default function Home() {
   useEffect(() => {
     applySeo({
-      title: "Pappu Kumar | Full-Stack Software Engineer",
+      title: "Pappu Kumar | Java Full-Stack Software Engineer",
       description:
-        "Portfolio of Pappu Kumar, a Full-Stack Software Engineer building production-ready web applications with Next.js, React, Node.js, PostgreSQL, Prisma, Docker, AWS, and AI-assisted development workflows.",
+        "Portfolio of Pappu Kumar, a Java Full-Stack Software Engineer building web applications with Java, Spring Boot, Spring Security, React, TypeScript, PostgreSQL, Docker, and AWS.",
       path: "/",
       keywords:
-        "Pappu Kumar, Full-Stack Software Engineer, React Developer, Next.js Developer, Node.js Developer, PostgreSQL, Prisma, Docker, AWS, Linux VPS, RBAC, CMS, Portfolio",
+        "Pappu Kumar, Java Full-Stack Software Engineer, Java Developer, Spring Boot, Spring Security, Spring Data JPA, Hibernate, React, TypeScript, PostgreSQL, JUnit, Docker, AWS, Portfolio",
     });
   }, []);
 

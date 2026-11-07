@@ -2,19 +2,18 @@ import {
     Briefcase,
     GraduationCap,
     Award,
-    Database,
     Server,
     ShieldCheck,
     Rocket,
-    BrainCircuit,
+    CheckCircle2,
     Cloud,
 } from "lucide-react";
 
 export const siteConfig = {
     name: "Pappu Kumar",
-    title: "Full-Stack Software Engineer",
+    title: "Java Full-Stack Software Engineer",
     tagline:
-        "Building production-ready web applications with React, Next.js, Node.js, PostgreSQL, Prisma, Docker, AWS, and AI-assisted development workflows.",
+        "Building production-ready web applications with Java, Spring Boot, React, TypeScript, PostgreSQL, Docker, and AWS.",
     email: "kmr.gpt.primary@gmail.com",
     socials: {
         github: "https://github.com/pkr-9",
@@ -26,14 +25,14 @@ export const siteConfig = {
 export const experience = [
     {
         id: 1,
-        role: "Software Developer Intern",
+        role: "Full-Stack Developer Intern",
         company: "Ashwamedh Motors Pvt. Ltd.",
         period: "Dec 2024 - Apr 2025",
         description: [
-            "Automated tender data ingestion pipeline with Python and REST APIs.",
-            "Built secure role-based access control (RBAC) system with hierarchical role enforcement.",
-            "Optimized SQL queries, improved backend reliability, and contributed to automated testing workflows.",
-            "Participated in Agile sprints and collaborated with QA, BA, and product stakeholders.",
+            "Contributed frontend and backend features using React, REST APIs, and PostgreSQL.",
+            "Implemented role-based authorization, document handling, and administrative workflows.",
+            "Supported automated testing, rapid prototyping, and developer tooling.",
+            "Progressed to Junior Software Engineer after contributing across development, testing, deployment, and maintenance.",
         ],
         icon: Briefcase,
     },
@@ -43,10 +42,10 @@ export const experience = [
         company: "Ashwamedh Motors Pvt. Ltd.",
         period: "Apr 2025 - Present",
         description: [
-            "Contributing to scalable web application development across frontend and backend layers.",
-            "Working on API integration, database-driven features, and production issue resolution.",
-            "Improving performance, reliability, and maintainability of shipping features.",
-            "Collaborating with cross-functional teams to deliver iterative releases.",
+            "Built and deployed three production web applications, centralizing recurring content-management workflows.",
+            "Developed full-stack features across React interfaces, REST APIs, PostgreSQL, and role-based authorization.",
+            "Managed Dockerized deployments and production support across AWS and Linux VPS environments using Nginx.",
+            "Accelerated product delivery through rapid prototyping, automated testing, and developer tooling.",
         ],
         icon: Briefcase,
     },
@@ -82,13 +81,6 @@ export const certifications = [
         icon: Award,
     },
     {
-        id: 2,
-        title: "MongoDB Developers Toolkit",
-        issuer: "GeeksforGeeks",
-        date: "2024",
-        icon: Database,
-    },
-    {
         id: 3,
         title: "Cloud Computing",
         issuer: "NPTEL",
@@ -100,10 +92,10 @@ export const certifications = [
 export const achievements = [
     {
         id: 1,
-        title: "2 Years Professional Experience",
+        title: "Nearly Two Years Professional Experience",
         issuer: "Full-Stack Engineering",
         date: "Current",
-        description: "Hands-on experience building and deploying full-stack web applications across frontend, backend, database, and deployment workflows.",
+        description: "Professional experience building web applications with Java, Spring Boot, React, TypeScript, and PostgreSQL.",
         icon: Briefcase,
     },
     {
@@ -135,11 +127,11 @@ export const achievements = [
     },
     {
         id: 5,
-        title: "AI-Assisted Development Workflow",
+        title: "Automated Testing & Developer Tooling",
         issuer: "Engineering Workflow",
         date: "Current",
         description:
-            "Uses structured prompting and AI-assisted workflows for faster prototyping, documentation, refactoring, and modular delivery while reviewing final code quality manually.",
-        icon: BrainCircuit,
+            "Uses JUnit, Vitest, GitHub Actions, and CI/CD workflows to verify application behavior and support reliable delivery.",
+        icon: CheckCircle2,
     },
 ];

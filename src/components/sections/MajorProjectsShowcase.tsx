@@ -1,5 +1,7 @@
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import {
+  ArrowRight,
   ArrowUpRight,
   BriefcaseBusiness,
   CheckCircle2,
@@ -106,13 +108,21 @@ function MajorProjectCard({ project }: { project: MajorProject }) {
           {project.demoUrl && (
             <div className="mt-5 flex flex-col gap-3 sm:flex-row">
               <Button size="sm" variant="outline" className="flex-1" asChild>
-                <a
-                  href={project.demoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <ArrowUpRight className="mr-2 h-4 w-4" /> View Demo
-                </a>
+                {project.demoUrl.startsWith("/") ? (
+                  <Link to={project.demoUrl}>
+                    <ArrowRight className="mr-2 h-4 w-4" />
+                    {project.demoLabel ?? "View Demo"}
+                  </Link>
+                ) : (
+                  <a
+                    href={project.demoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <ArrowUpRight className="mr-2 h-4 w-4" />
+                    {project.demoLabel ?? "View Demo"}
+                  </a>
+                )}
               </Button>
             </div>
           )}
@@ -142,9 +152,8 @@ export default function MajorProjectsShowcase() {
           </span>
         </h2>
         <p className="text-sm leading-relaxed text-muted-foreground sm:text-lg md:text-xl">
-          Full-stack platforms, backend workflows, CMS systems, authorization
-          logic, and deployment-backed projects that best represent my current
-          software engineering capability.
+          Java and Spring Boot platforms, React interfaces, secure APIs, and
+          production CMS systems that represent my full-stack engineering work.
         </p>
       </div>
 

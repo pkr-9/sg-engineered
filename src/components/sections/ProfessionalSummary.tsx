@@ -2,24 +2,29 @@ import { motion } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
 
 const focusAreas = [
-  "Next.js",
+  "Java",
+  "Spring Boot",
+  "Spring MVC",
+  "Spring Security",
+  "Spring Data JPA",
+  "Hibernate",
   "React",
-  "Node.js",
+  "TypeScript",
   "PostgreSQL",
-  "Prisma",
   "Docker",
   "AWS",
   "Linux VPS",
-  "CMS",
+  "JUnit",
+  "Vitest",
   "RBAC",
   "REST APIs",
 ];
 
 const summaryPoints = [
-  "1.5+ years of professional full-stack software development experience",
+  "Nearly two years of professional experience with Java, Spring Boot, React, and TypeScript",
   "3 production applications developed and deployed",
   "Experience with AWS, Docker, Linux VPS, and PostgreSQL",
-  "Familiar with AI-assisted development workflows and prompt engineering",
+  "REST APIs, role-based authorization, automated testing, and production support",
 ];
 
 export default function ProfessionalSummary() {

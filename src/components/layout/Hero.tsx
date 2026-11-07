@@ -36,13 +36,13 @@ export default function Hero() {
           >
             <div className="mx-auto inline-flex max-w-full items-center rounded-md border border-border bg-secondary/50 px-3 py-1 text-sm font-medium text-foreground backdrop-blur-sm lg:mx-0">
               <Terminal className="mr-2 h-4 w-4 text-primary" />
-              Full-Stack Software Engineer
+              {siteConfig.title}
             </div>
 
             <h1 className="text-balance break-words text-3xl font-bold leading-tight tracking-tight text-foreground sm:text-5xl xl:text-7xl">
               Building Production-Ready{" "}
               <span className="text-primary">
-                Full-Stack
+                Java &amp; React
                 <br className="hidden lg:block" />
                 Web Applications.
               </span>
@@ -55,11 +55,11 @@ export default function Hero() {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="mx-auto max-w-[46rem] text-base leading-relaxed text-muted-foreground sm:text-lg lg:mx-0"
           >
-            Hi, I'm {siteConfig.name}. I work on full-stack web applications
-            using Next.js, React, Node.js, PostgreSQL, Prisma, Docker, AWS, and
-            Linux VPS environments. My work includes CMS platforms,
-            authentication, RBAC workflows, REST APIs, database-driven
-            applications, and AI-assisted development workflows.
+            Hi, I'm {siteConfig.name}. I have nearly two years of professional
+            experience building web applications with Java, Spring Boot, React,
+            TypeScript, and PostgreSQL. My work includes REST APIs, role-based
+            authorization, automated testing, and Docker-based deployment and
+            production support across AWS and Linux environments.
           </motion.p>
 
           <motion.div
@@ -148,7 +148,7 @@ export default function Hero() {
                     >
                       <Server className="h-5 w-5" />
                       <span className="text-[10px] font-medium">
-                        Node.js / APIs
+                        Java / Spring Boot
                       </span>
                     </div>
                     <div
@@ -166,7 +166,7 @@ export default function Hero() {
                     >
                       <Database className="h-5 w-5" />
                       <span className="text-[10px] font-medium">
-                        PostgreSQL / Prisma
+                        PostgreSQL / JPA
                       </span>
                     </div>
                     <div

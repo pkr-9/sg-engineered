@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import {
-  BrainCircuit,
+  TestTube2,
   Code2,
   Server,
   Database,
@@ -10,27 +10,27 @@ import {
 
 const COMPETENCIES = [
   {
-    name: "Modern Frontend",
-    icon: <Code2 className="w-6 h-6" />,
+    name: "Java & Spring Backend",
+    icon: <Server className="w-6 h-6" />,
     description:
-      "Building responsive interfaces with React, Next.js, Tailwind CSS, Redux Toolkit, and React Query.",
-    evidence: "Used across portfolio projects and product-style interfaces.",
+      "Building REST APIs and modular backend services with Java, Spring Boot, Spring MVC, and Spring Security.",
+    evidence: "Authentication, role-based authorization, and transactional business workflows.",
     colSpan: "md:col-span-2",
   },
   {
-    name: "Backend Engineering",
-    icon: <Server className="w-6 h-6" />,
+    name: "React & TypeScript",
+    icon: <Code2 className="w-6 h-6" />,
     description:
-      "Designing APIs and server-side workflows with Node.js, Express.js, and NestJS.",
+      "Building responsive interfaces with React, Next.js, TypeScript, Redux Toolkit, and Tailwind CSS.",
     evidence:
-      "Focused on REST APIs, authentication, and scalable service boundaries.",
+      "Customer portals, administrative workflows, and financial dashboards.",
     colSpan: "md:col-span-1",
   },
   {
     name: "Database & ORM",
     icon: <Database className="w-6 h-6" />,
     description:
-      "Modeling relational data with PostgreSQL and Prisma, with attention to indexes and query structure.",
+      "Modeling relational data with PostgreSQL, Spring Data JPA, and Hibernate, with versioned Flyway migrations.",
     evidence: "Built for reliable transactions, reporting, and analytics.",
     colSpan: "md:col-span-1",
   },
@@ -38,17 +38,17 @@ const COMPETENCIES = [
     name: "DevOps & Deployment",
     icon: <Cloud className="w-6 h-6" />,
     description:
-      "Containerizing apps with Docker and automating delivery with GitHub Actions and AWS.",
-    evidence: "Prepared for reproducible builds and production deployment.",
+      "Containerizing applications with Docker and delivering them through GitHub Actions and CI/CD to AWS and Linux environments.",
+    evidence: "Nginx reverse proxies, production support, and reproducible deployments.",
     colSpan: "md:col-span-1",
   },
   {
-    name: "AI, APIs & Architecture",
-    icon: <BrainCircuit className="w-6 h-6" />,
+    name: "Testing & Reliability",
+    icon: <TestTube2 className="w-6 h-6" />,
     description:
-      "Integrating OpenAI APIs, OAuth, webhooks, and clean architecture patterns.",
+      "Verifying backend and frontend behavior with JUnit and Vitest, supported by health checks and application metrics.",
     evidence:
-      "Aligned with AI-assisted features, modular design, and system design practice.",
+      "Automated checks for reliable APIs, financial calculations, and user workflows.",
     colSpan: "md:col-span-1",
   },
 ];
@@ -80,10 +80,9 @@ export default function TechEcosystem() {
             Practical Application Over Theory.
           </h2>
           <p className="text-sm leading-relaxed text-muted-foreground sm:text-lg">
-            I build production-ready web applications across frontend, backend,
-            database, deployment, and AI integration layers. My toolset is
-            curated around real-world full-stack work, architecture clarity, and
-            interview-ready depth.
+            I build Java and Spring Boot services with React interfaces and
+            PostgreSQL data models. My work connects secure APIs, reliable
+            transactions, automated tests, and cloud deployment.
           </p>
           <div className="pt-4 space-y-3">
             <div className="flex items-center gap-3 text-sm font-medium text-foreground/80">
@@ -92,7 +91,7 @@ export default function TechEcosystem() {
             </div>
             <div className="flex items-center gap-3 text-sm font-medium text-foreground/80">
               <CheckCircle2 className="w-4 h-4 text-primary" />
-              Modern Full-Stack Tooling
+              Java, Spring Boot & React
             </div>
           </div>
         </div>
