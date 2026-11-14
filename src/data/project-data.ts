@@ -142,7 +142,7 @@ export const majorProjects: MajorProject[] = [
             "Vitest",
             "Docker",
         ],
-        imageUrl: "/placeholder.svg", // Replace with a Personal Finance Tracker project screenshot.
+        imageUrl: "/assets/images/projects_snapshots/personal-finance.png",
         caseStudyUrl: "#",
         demoUrl: "/contact",
         demoLabel: "Request access",
@@ -283,16 +283,16 @@ export const recentpersonalProjects: RecentPersonalProject[] = [
         imageUrl: "/assets/images/booknest-1.png",
         category: "personal",
     },
-    {
-        id: "pers-2",
-        title: "Personal Finance Tracker",
-        description: "Comprehensive dashboard to track income, expenses, and savings goals with visual analytics and export features.",
-        techStack: ["React", "Spring Boot", "MySQL", "Chart.js"],
-        repoUrl: "https://github.com/pkr-9/project-collection",
-        demoUrl: "https://finance-tracker-react-omega.vercel.app/",
-        imageUrl: "/assets/images/finance.png",
-        category: "personal",
-    },
+    // {
+    //     id: "pers-2",
+    //     title: "Personal Finance Tracker",
+    //     description: "Comprehensive dashboard to track income, expenses, and savings goals with visual analytics and export features.",
+    //     techStack: ["React", "Spring Boot", "MySQL", "Chart.js"],
+    //     repoUrl: "https://github.com/pkr-9/project-collection",
+    //     demoUrl: "https://finance-tracker-react-omega.vercel.app/",
+    //     imageUrl: "/assets/images/finance.png",
+    //     category: "personal",
+    // },
 ];
 
 // a tag will decide if it is industrial or personal :- use dummy data temporarily
@@ -404,18 +404,18 @@ export const earlierProjects: EarlierProject[] = [
             repo: "https://github.com/pkr-9",
         },
     },
-    {
-        id: "personal-finance-tracker",
-        title: "Personal Finance Tracker",
-        ownership: "personal",
-        category: "personal",
-        description:
-            "A finance dashboard for tracking income, expenses, savings goals, and visual analytics using a frontend dashboard and backend-driven data management.",
-        techStack: ["React", "Spring Boot", "MySQL", "Chart.js"],
-        imageUrl: "/assets/images/finance.png",
-        links: {
-            live: "https://finance-tracker-react-omega.vercel.app/",
-            repo: "https://github.com/pkr-9/project-collection",
-        },
-    },
+    // {
+    //     id: "personal-finance-tracker",
+    //     title: "Personal Finance Tracker",
+    //     ownership: "personal",
+    //     category: "personal",
+    //     description:
+    //         "A finance dashboard for tracking income, expenses, savings goals, and visual analytics using a frontend dashboard and backend-driven data management.",
+    //     techStack: ["React", "Spring Boot", "MySQL", "Chart.js"],
+    //     imageUrl: "/assets/images/finance.png",
+    //     links: {
+    //         live: "https://finance-tracker-react-omega.vercel.app/",
+    //         repo: "https://github.com/pkr-9/project-collection",
+    //     },
+    // },
 ];

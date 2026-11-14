@@ -25,9 +25,9 @@ export function Footer() {
               <span className="text-primary">engineering roles</span>
             </h2>
             <p className="max-w-md text-base text-muted-foreground sm:text-lg">
-              Available for software engineering roles focused on Java,
-              Spring Boot, React, PostgreSQL, secure REST APIs, and
-              production deployments.
+              Available for software engineering roles focused on Java, Spring
+              Boot, React, PostgreSQL, secure REST APIs, and production
+              deployments.
             </p>
           </div>
 
@@ -72,9 +72,9 @@ export function Footer() {
               <Logo />
             </div>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
-              Java full-stack software engineer building Spring Boot APIs,
-              React interfaces, PostgreSQL-backed applications, and reliable
-              cloud deployments.
+              Java full-stack software engineer building Spring Boot APIs, React
+              interfaces, PostgreSQL-backed applications, and reliable cloud
+              deployments.
             </p>
           </div>
 
@@ -172,14 +172,14 @@ export function Footer() {
             &copy; {currentYear} {siteConfig.name}. All rights reserved.
           </p>
           <div className="flex flex-wrap items-center gap-3">
-            <a
+            {/* <a
               href="https://casual.sgengineered.in"
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-primary/80 px-3 py-1 text-xs font-medium text-white transition-colors hover:border-primary/60 hover:text-foreground hover:bg-orange-500/80"
             >
               Try Casual Theme <ArrowUpRight className="h-3.5 w-3.5" />
-            </a>
+            </a> */}
             <p className="flex items-center gap-1">
               Engineered with Precision & Clean Code.
             </p>
