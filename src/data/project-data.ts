@@ -101,7 +101,7 @@ export const majorProjects: MajorProject[] = [
             "AWS",
             "Nginx",
         ],
-        imageUrl: "/placeholder.svg", // Replace with a TenderLink project screenshot.
+        imageUrl: "/assets/images/projects_snapshots/tenderlink.png", // Replace with a TenderLink project screenshot.
         caseStudyUrl: "#",
         demoUrl: "/contact",
         demoLabel: "Request access",
