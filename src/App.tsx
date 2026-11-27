@@ -8,10 +8,13 @@ import {
   createRoutesFromElements,
   Outlet,
   Route,
+  useNavigation,
 } from "react-router-dom";
 import { ThemeProvider } from "@/components/ThemeProvider";
 // import { LoadingScreen } from "@/components/LoadingScreen";
 import Projects from "@/pages/Projects";
+import ProjectDetails, { ProjectDetailsError } from "@/pages/ProjectDetails";
+import { loadProjectDetails } from "@/data/project-details";
 // Pages
 import NotFound from "@/pages/NotFound";
 import Home from "@/pages/Home";
@@ -22,9 +25,16 @@ import { StickyGearBackground } from "@/components/layout/StickyGearBackground";
 const queryClient = new QueryClient();
 
 const RootLayout = () => {
+  const navigation = useNavigation();
+
   return (
     <div className="relative min-h-screen font-sans antialiased overflow-x-hidden">
       <StickyGearBackground />
+      {navigation.state === "loading" && (
+        <div role="status" className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-lg border border-border bg-card px-5 py-3 text-sm shadow-lg">
+          Loading project details...
+        </div>
+      )}
       {/* <LoadingScreen durationMs={3000} /> */}
 
       <div className="relative z-10 bg-transparent">
@@ -46,6 +56,12 @@ const router = createBrowserRouter(
         <Route path="/" element={<Home />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/projects" element={<Projects />} />
+        <Route
+          path="/projects/:projectId"
+          loader={({ params }) => loadProjectDetails(params.projectId)}
+          element={<ProjectDetails />}
+          errorElement={<ProjectDetailsError />}
+        />
       </Route>
     </Route>,
   ),
@@ -56,7 +72,10 @@ const App = () => (
     <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
       <TooltipProvider>
         {/* REMOVED 'bg-background' from here to prevent blocking the 3D view */}
-        <RouterProvider router={router} />
+        <RouterProvider
+          router={router}
+          fallbackElement={<div role="status" className="grid min-h-screen place-items-center bg-background text-foreground">Loading project details...</div>}
+        />
       </TooltipProvider>
     </ThemeProvider>
   </QueryClientProvider>

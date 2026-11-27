@@ -116,7 +116,8 @@ export function Navbar() {
                       onClick={() => setIsMenuOpen(false)}
                       className={cn(
                         "flex min-h-12 items-center justify-between rounded-2xl border px-4 py-3 text-base font-medium transition-colors",
-                        location.pathname === item.to
+                        location.pathname === item.to ||
+                        (item.to !== "/" && location.pathname.startsWith(`${item.to}/`))
                           ? "border-primary/30 bg-primary/10 text-primary"
                           : "border-border/60 bg-background/70 text-foreground/85 hover:border-primary/20 hover:bg-primary/5 hover:text-primary",
                       )}
@@ -175,7 +176,7 @@ export function Navbar() {
               to="/projects"
               className={cn(
                 "rounded-full px-4 py-2 text-sm font-semibold tracking-wide transition-all hover:bg-primary/10",
-                location.pathname === "/projects"
+                location.pathname === "/projects" || location.pathname.startsWith("/projects/")
                   ? "bg-primary/5 text-primary"
                   : "text-foreground/80 hover:text-primary",
               )}

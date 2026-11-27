@@ -26,6 +26,12 @@ export type MajorProject = {
     category: ProjectCategory;
 };
 
+export function getProjectCategoryLabel(project: Pick<MajorProject, "category">) {
+    return project.category === "industrial"
+        ? "Developed under Ashwamedh Motors Pvt. Ltd."
+        : "Personal project";
+}
+
 export type RecentIndustrialProject = {
     id: string;
     title: string;
@@ -101,10 +107,10 @@ export const majorProjects: MajorProject[] = [
             "AWS",
             "Nginx",
         ],
-        imageUrl: "/assets/images/projects_snapshots/tenderlink.png", // Replace with a TenderLink project screenshot.
-        caseStudyUrl: "#",
-        demoUrl: "/contact",
-        demoLabel: "Request access",
+        imageUrl: "/assets/images/projects_snapshots/tenderlink.png",
+        caseStudyUrl: "/projects/tenderlink-platform",
+        demoUrl: "https://etenderlink.com/",
+        demoLabel: "get access",
         flag: true,
         category: "industrial",
     },
@@ -143,9 +149,9 @@ export const majorProjects: MajorProject[] = [
             "Docker",
         ],
         imageUrl: "/assets/images/projects_snapshots/personal-finance.png",
-        caseStudyUrl: "#",
+        caseStudyUrl: "/projects/personal-finance-tracker-platform",
         demoUrl: "/contact",
-        demoLabel: "Request access",
+        demoLabel: "get access",
         flag: true,
         category: "personal",
     },

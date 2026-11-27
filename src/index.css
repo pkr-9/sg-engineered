@@ -107,6 +107,40 @@
 }
 
 @layer components {
+  .project-card-actions {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 1rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 200ms ease;
+  }
+
+  .major-project-card:hover .project-card-actions,
+  .major-project-card:focus-within .project-card-actions {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  @media (hover: none) {
+    .project-card-actions {
+      inset: auto 0 0;
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .project-card-actions {
+      transition: none;
+    }
+  }
+
   .gear-bg-grid {
     background-image:
       linear-gradient(
