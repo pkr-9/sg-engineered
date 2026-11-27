@@ -149,70 +149,70 @@ export const majorProjects: MajorProject[] = [
         flag: true,
         category: "personal",
     },
-    {
-        id: "sanjivani-shakti-foundation",
-        title: "Sanjivani Shakti Foundation",
-        type: "Full-Stack Multilingual NGO Platform",
-        ownership: "Company Project",
-        company: "Ashwamedh Motors Pvt. Ltd.",
-        status: "Deployed",
-        description: "A unified full-stack NGO platform with a multilingual public website, protected CMS, secure authentication, role-based authorization, internal API services, and database-driven content management.",
-        role:
-            "Worked on full-stack implementation, CMS workflows, authentication, authorization, database schema, validation, multilingual content support, and deployment support.",
-        demoUrl: "https://deelhub.xyz/en",
-        highlights: [
-            "Implemented multilingual support for Marathi, Hindi, and English.",
-            "Built protected CMS workflows and API integrations for content administration.",
-            "Implemented credential-based authentication and role-based authorization for protected workflows.",
-            "Designed PostgreSQL data models and validated content-management forms.",
-        ],
-        techStack: [
-            "Next.js",
-            "Tailwind CSS",
-            "next-intl",
-            "PostgreSQL",
-            "React Hook Form",
-            "Zod",
-            "Linux VPS",
-        ],
-        imageUrl: "/assets/images/projects_snapshots/sanjivani-shakti-foundation.png", // Placeholder
-        caseStudyUrl: "/industrial/tender-engine",
-        flag: true, // 1 - Visible
-        category: "industrial",
-    },
-    {
-        id: "celebration-studio",
-        title: "Celebration Studio",
-        company: "Ashwamedh Motors Pvt. Ltd.",
-        type: "Full-Stack CMS Platform",
-        ownership: "Personal Project",
-        status: "Deployed",
-        description:
-            "A backend-driven CMS platform for managing modular content collections, structured content, and media workflows with Docker-based deployment on AWS infrastructure.",
-        role:
-            "Worked on CMS implementation, backend-driven content workflows, media upload/delete flow, AWS S3 integration, Docker containerization, and deployment behind Nginx.",
-        highlights: [
-            "Built modular CMS workflows for structured content management.",
-            "Implemented server-side AWS Signature Version 4 signing for direct S3 media uploads and deletions.",
-            "Containerized the application using Docker and Docker Compose.",
-            "Deployed the application on AWS EC2 with Nginx reverse proxy and AWS-backed infrastructure.",
-        ],
-        techStack: [
-            "React",
-            "PostgreSQL",
-            "Docker",
-            "Docker Compose",
-            "AWS EC2",
-            "AWS RDS",
-            "AWS S3",
-            "Nginx",
-        ],
-        imageUrl: "/assets/images/projects_snapshots/celebration-studio.png", // Placeholder
-        caseStudyUrl: "/industrial/rbac-system",
-        demoUrl: "https://studio.sgengineered.in/",
-        flag: true, // 1 - Visible
-        category: "industrial",
-    },
+    // {
+    //     id: "sanjivani-shakti-foundation",
+    //     title: "Sanjivani Shakti Foundation",
+    //     type: "Full-Stack Multilingual NGO Platform",
+    //     ownership: "Company Project",
+    //     company: "Ashwamedh Motors Pvt. Ltd.",
+    //     status: "Deployed",
+    //     description: "A unified full-stack NGO platform with a multilingual public website, protected CMS, secure authentication, role-based authorization, internal API services, and database-driven content management.",
+    //     role:
+    //         "Worked on full-stack implementation, CMS workflows, authentication, authorization, database schema, validation, multilingual content support, and deployment support.",
+    //     demoUrl: "https://deelhub.xyz/en",
+    //     highlights: [
+    //         "Implemented multilingual support for Marathi, Hindi, and English.",
+    //         "Built protected CMS workflows and API integrations for content administration.",
+    //         "Implemented credential-based authentication and role-based authorization for protected workflows.",
+    //         "Designed PostgreSQL data models and validated content-management forms.",
+    //     ],
+    //     techStack: [
+    //         "Next.js",
+    //         "Tailwind CSS",
+    //         "next-intl",
+    //         "PostgreSQL",
+    //         "React Hook Form",
+    //         "Zod",
+    //         "Linux VPS",
+    //     ],
+    //     imageUrl: "/assets/images/projects_snapshots/sanjivani-shakti-foundation.png", // Placeholder
+    //     caseStudyUrl: "/industrial/tender-engine",
+    //     flag: true, // 1 - Visible
+    //     category: "industrial",
+    // },
+    // {
+    //     id: "celebration-studio",
+    //     title: "Celebration Studio",
+    //     company: "Ashwamedh Motors Pvt. Ltd.",
+    //     type: "Full-Stack CMS Platform",
+    //     ownership: "Personal Project",
+    //     status: "Deployed",
+    //     description:
+    //         "A backend-driven CMS platform for managing modular content collections, structured content, and media workflows with Docker-based deployment on AWS infrastructure.",
+    //     role:
+    //         "Worked on CMS implementation, backend-driven content workflows, media upload/delete flow, AWS S3 integration, Docker containerization, and deployment behind Nginx.",
+    //     highlights: [
+    //         "Built modular CMS workflows for structured content management.",
+    //         "Implemented server-side AWS Signature Version 4 signing for direct S3 media uploads and deletions.",
+    //         "Containerized the application using Docker and Docker Compose.",
+    //         "Deployed the application on AWS EC2 with Nginx reverse proxy and AWS-backed infrastructure.",
+    //     ],
+    //     techStack: [
+    //         "React",
+    //         "PostgreSQL",
+    //         "Docker",
+    //         "Docker Compose",
+    //         "AWS EC2",
+    //         "AWS RDS",
+    //         "AWS S3",
+    //         "Nginx",
+    //     ],
+    //     imageUrl: "/assets/images/projects_snapshots/celebration-studio.png", // Placeholder
+    //     caseStudyUrl: "/industrial/rbac-system",
+    //     demoUrl: "https://studio.sgengineered.in/",
+    //     flag: true, // 1 - Visible
+    //     category: "industrial",
+    // },
 ];
 
 // use dummy data temporarily

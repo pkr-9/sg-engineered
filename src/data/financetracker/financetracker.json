@@ -1,0 +1,577 @@
+{
+  "schemaVersion": "1.0",
+  "project": {
+    "name": "Personal Finance Tracker Platform",
+    "slug": "personal-finance-tracker-platform",
+    "category": "Full-stack financial management platform",
+    "tagline": "Personal money, shared expenses, and freelance finances with clear privacy boundaries.",
+    "summary": "A free finance platform for individuals, households, and freelancers, built with React, TypeScript, Java, Spring Boot, and PostgreSQL. It combines everyday money tracking with shared expense settlement, invoice tracking, recoverable CSV imports, and secure data exports.",
+    "description": "I developed this project from a basic expense tracker into a full-stack platform that handles the difficult parts of financial software: keeping balances correct after corrections, separating private and shared information, preventing duplicate writes during retries, and recovering safely from interrupted work. The frontend and backend deploy independently, while a modular backend keeps financial operations transactional and the infrastructure practical for a small free service.",
+    "status": "Completed and deployed",
+    "role": "Full-stack developer",
+    "responsibilities": [
+      "Product requirements and financial workflow design",
+      "System architecture and relational data modeling",
+      "Frontend, backend, and API implementation",
+      "Authorization, privacy, and data security",
+      "Automated testing and release verification",
+      "Deployment, monitoring, backup, and recovery procedures"
+    ],
+    "startedAt": "",
+    "completedAt": "",
+    "image": {
+      "src": "",
+      "alt": "Personal Finance Tracker Platform dashboard",
+      "caption": "",
+      "recommendedContent": "A dashboard screenshot using synthetic data, showing separate account balances, spending, and expected payments."
+    },
+    "links": {
+      "website": "",
+      "sourceCode": "",
+      "demoVideo": "",
+      "caseStudy": ""
+    },
+    "scope": {
+      "release": "First public release",
+      "pricing": "Free",
+      "primaryCurrency": "INR",
+      "language": "English",
+      "primaryMarket": "India",
+      "transactionSources": ["Manual entry", "CSV import"],
+      "futureEnhancements": ["Automatic bank synchronization"],
+      "monthlyOperatingBudget": {
+        "currency": "INR",
+        "plannedEnvelope": 4000,
+        "actualSpend": ""
+      }
+    }
+  },
+  "portfolioCard": {
+    "title": "Personal Finance Tracker",
+    "subtitle": "Full-stack finance platform for individuals, families, and freelancers",
+    "description": "Track accounts, split household expenses, manage freelance receivables, and import statements without losing financial history. Built around exact calculations, private workspaces, reliable background jobs, and independent deployments.",
+    "tags": ["Java", "Spring Boot", "React", "TypeScript", "PostgreSQL", "Docker"],
+    "highlights": [
+      "Exact financial calculations with traceable corrections",
+      "Shared expenses that preserve personal account privacy",
+      "CSV imports with review, retry recovery, and controlled undo",
+      "Contract-tested APIs and independently deployed applications"
+    ],
+    "primaryActionLabel": "Visit project",
+    "secondaryActionLabel": "Explore the engineering"
+  },
+  "users": [
+    {
+      "type": "Individuals",
+      "need": "Understand balances, spending, budgets, and upcoming commitments across personal accounts.",
+      "workflows": [
+        "Record income, expenses, transfers, refunds, and credit-card payoffs",
+        "Reconcile an account against a statement",
+        "Review monthly budgets and recurring payment expectations",
+        "Import statements and export personal records"
+      ]
+    },
+    {
+      "type": "Households",
+      "need": "Share costs fairly while keeping each adult's private finances separate.",
+      "workflows": [
+        "Record multiple payers and consumers for one purchase",
+        "Split expenses equally, by exact amounts, or by percentages",
+        "Track joint funds, dependent responsibility, and member obligations",
+        "Confirm settlements and reversals with both parties"
+      ]
+    },
+    {
+      "type": "Freelancers",
+      "need": "Distinguish cash received from invoice settlement, business spending, and amounts still owed.",
+      "workflows": [
+        "Track clients, invoices, partial receipts, and recorded withholding",
+        "Allocate a receipt across invoices and reimbursement claims",
+        "Classify mixed personal and business costs and track equipment",
+        "Maintain an April-March tax worksheet using entered estimates, recorded credits, and actual payments"
+      ]
+    }
+  ],
+  "techStack": [
+    {
+      "category": "Frontend",
+      "technologies": ["React 19", "TypeScript", "Vite", "React Router", "Tailwind CSS"],
+      "purpose": "A typed, responsive SPA with lazy-loaded feature routes, semantic forms, and accessible navigation."
+    },
+    {
+      "category": "Frontend data and reporting",
+      "technologies": ["Redux Toolkit", "RTK Query", "decimal.js", "Recharts"],
+      "purpose": "Actor- and workspace-scoped API caches, explicit mutation states, exact monetary previews, and charts with table alternatives."
+    },
+    {
+      "category": "Backend",
+      "technologies": ["Java 21", "Spring Boot 4", "Spring MVC", "Bean Validation", "Spring JDBC"],
+      "purpose": "A modular monolith with explicit DTOs, transactional application services, parameterized queries, and domain rules."
+    },
+    {
+      "category": "Identity and security",
+      "technologies": ["Spring Security", "Spring Session JDBC", "Argon2id", "AES-256-GCM"],
+      "purpose": "Revocable sessions, password hashing, request authorization, CSRF protection, and authenticated temporary-file encryption."
+    },
+    {
+      "category": "Database and background work",
+      "technologies": ["PostgreSQL 17", "Flyway", "PostgreSQL-backed jobs and transactional outbox"],
+      "purpose": "Constrained financial records, immutable history, schema migrations, durable command receipts, and leased background processing."
+    },
+    {
+      "category": "API contracts and integrations",
+      "technologies": ["REST", "OpenAPI", "springdoc", "openapi-typescript", "Apache Commons CSV", "AWS SDK for Java", "Resend"],
+      "purpose": "Generated API types, compatibility checks, bounded CSV parsing, private S3-compatible storage, and transactional email."
+    },
+    {
+      "category": "Automated verification",
+      "technologies": ["JUnit", "AssertJ", "Testcontainers", "ArchUnit", "JaCoCo", "Vitest", "React Testing Library", "MSW", "Playwright", "axe-core"],
+      "purpose": "Real PostgreSQL integration tests, financial and authorization regressions, architecture rules, browser workflows, and accessibility checks."
+    },
+    {
+      "category": "Delivery and supply chain",
+      "technologies": ["Maven Wrapper", "npm lockfile", "Docker", "Docker Compose", "GitHub Actions", "GHCR", "Dependabot", "CycloneDX", "Trivy", "OSV"],
+      "purpose": "Reproducible builds, independent pipelines, immutable container artifacts, dependency updates, SBOMs, and security checks."
+    },
+    {
+      "category": "Hosting and recovery",
+      "technologies": ["Cloudflare Pages", "Hetzner Cloud", "Ubuntu", "Caddy", "Cloudflare R2", "restic"],
+      "purpose": "Separate static frontend and API hosting, HTTPS ingress, private storage, and encrypted off-host backups."
+    },
+    {
+      "category": "Observability and qualification",
+      "technologies": ["Spring Boot Actuator", "Micrometer", "Grafana Alloy", "Grafana Cloud", "k6", "OWASP ZAP"],
+      "purpose": "Service and job metrics, external probes, operational alerts, workload checks, and security qualification."
+    }
+  ],
+  "architecture": {
+    "style": "Modular monolith with a separately deployed React SPA",
+    "requestFlow": [
+      "Browser loads static frontend assets and public runtime configuration",
+      "SPA sends authenticated HTTPS requests to the API",
+      "Application service rechecks identity, workspace access, and business rules",
+      "PostgreSQL transaction commits financial effects, command receipt, and outbox records",
+      "Durable workers process asynchronous work through authorized application ports"
+    ],
+    "moduleBoundaries": ["Identity", "Workspaces", "Ledger", "Household", "Freelance", "Budgets", "Recurring plans", "Reporting", "Data exchange", "Notifications", "Privacy", "Platform"],
+    "deployment": {
+      "frontend": "Static SPA on Cloudflare Pages",
+      "backend": "Containerized Spring Boot API on a Hetzner Cloud VPS",
+      "database": "PostgreSQL on a private network",
+      "ingress": "Caddy with HTTPS",
+      "temporaryFilesAndBackups": "Private S3-compatible object storage with separate application and backup encryption",
+      "domainLayout": "Separate app and API subdomains under one owned HTTPS site",
+      "frontendUrl": "",
+      "apiUrl": ""
+    },
+    "keyDecisions": [
+      {
+        "decision": "Keep financial modules in one deployable backend",
+        "reason": "Transfers, allocations, command receipts, and reporting effects can commit atomically in PostgreSQL, with a manageable operating cost.",
+        "tradeoff": "Application modules share a deployment boundary. Explicit interfaces and architecture checks protect separation as the codebase grows."
+      },
+      {
+        "decision": "Deploy the frontend and backend independently",
+        "reason": "Static delivery and API operations have different scaling and release needs. Runtime configuration and compatibility checks support separate rollouts.",
+        "tradeoff": "Independent hosting requires deliberate API-version compatibility, cookie, CORS, and DNS configuration."
+      },
+      {
+        "decision": "Use PostgreSQL for sessions, jobs, and the outbox at launch",
+        "reason": "Durability and transaction coordination are available without introducing a separate queue or cache service into the initial operating budget.",
+        "tradeoff": "Worker concurrency and database load need explicit limits. A separate worker process can be introduced when measured demand justifies it."
+      },
+      {
+        "decision": "Separate actual cash, consumption, obligations, receivables, and expected payments",
+        "reason": "A single transaction amount cannot correctly represent all financial questions. Distinct postings and read models keep each measure meaningful.",
+        "tradeoff": "The data model and UI require more explanation, but transfers, withholding, shared payments, and forecasts remain financially consistent."
+      }
+    ]
+  },
+  "majorFeatures": [
+    {
+      "id": "financial-ledger",
+      "title": "Exact, traceable financial records",
+      "portfolioPriority": 1,
+      "description": "Track accounts, income, expenses, transfers, refunds, and statement reconciliations while preserving the history of corrections.",
+      "implementation": [
+        "Represent money with exact decimals in Java and PostgreSQL, decimal strings in API payloads, and decimal.js for frontend calculations.",
+        "Store financial events, immutable revisions, signed account postings, and distinct reporting effects.",
+        "Correct or void records through reversals and replacement revisions, retaining the original history.",
+        "Use database constraints and transactional checks to enforce ownership, reference validity, and remaining refundable amounts."
+      ],
+      "recruitmentValue": "Shows domain modeling, numerical correctness, relational integrity, and an understanding of why financial software needs more than transaction CRUD.",
+      "impact": {
+        "user": "Balances and spending remain explainable after edits, refunds, transfers, and reconciliation.",
+        "engineering": "One financial foundation supports reports, budgets, imports, shared spending, and freelance workflows."
+      }
+    },
+    {
+      "id": "workspace-isolation",
+      "title": "Private and shared workspaces with resource-level authorization",
+      "portfolioPriority": 2,
+      "description": "Personal, household, and freelance finances coexist without household membership granting access to private records.",
+      "implementation": [
+        "Scope resources to workspace UUIDs and recheck active membership and role on the server.",
+        "Separate shared projections from requester-only private funding and account data.",
+        "Apply the same privacy boundaries to searches, reports, exports, and background work.",
+        "Partition frontend caches by actor and workspace and clear in-flight or cached data when the session or selected workspace changes."
+      ],
+      "recruitmentValue": "Demonstrates authorization beyond login, tenant-style data isolation, and coordinated frontend/backend security.",
+      "impact": {
+        "user": "People can collaborate on household finances without exposing unrelated personal or business information.",
+        "engineering": "Explicit scope checks reduce cross-user disclosure risks across both interactive and asynchronous paths."
+      }
+    },
+    {
+      "id": "household-accounting",
+      "title": "Shared expenses, private funding, and two-party settlements",
+      "portfolioPriority": 3,
+      "description": "Handle purchases with multiple payers and consumers, joint accounts, dependent responsibility, and confirmed settlements.",
+      "implementation": [
+        "Calculate equal, exact, and percentage splits in integer paise; use largest-remainder allocation with deterministic tie-breaking.",
+        "Keep payment responsibility separate from consumption and snapshot dependent responsibility per revision.",
+        "Create member obligations only for the member-funded portion of a shared purchase.",
+        "Require the counterparty to confirm a settlement or reversal and protect private funding bridges with owner-only access."
+      ],
+      "recruitmentValue": "Provides a strong example of mathematical invariants, state machines, concurrency control, and privacy within a collaborative product.",
+      "impact": {
+        "user": "Every paise is allocated consistently, joint spending is not mistaken for personal debt, and neither party can unilaterally confirm a settlement.",
+        "engineering": "Historical responsibility and obligation reversals remain reproducible after membership or allocation changes."
+      }
+    },
+    {
+      "id": "freelance-finances",
+      "title": "Invoice receipts, withholding, and business cost allocation",
+      "portfolioPriority": 5,
+      "description": "Track freelance cash and outstanding amounts separately, including partial payments, recorded withholding, reimbursement claims, equipment, and tax planning.",
+      "implementation": [
+        "Allocate receipt cash and noncash withholding against invoices using immutable allocation revisions.",
+        "Enforce a shared cash ceiling across invoice allocations and reimbursement recovery.",
+        "Classify paid costs by business use without creating another cash movement.",
+        "Apply cumulative refund rounding to mixed-use costs and keep equipment, tax cash, operating costs, and reimbursements as distinct measures.",
+        "Calculate the planning gap from a user-entered liability estimate, dated withholding, and actual linked payments; planned payment dates remain noncash."
+      ],
+      "recruitmentValue": "Shows the ability to translate ambiguous business requirements into explicit rules and preserve correctness across related modules.",
+      "impact": {
+        "user": "Users can see what reached the bank, what settled an invoice, what is still owed, and which costs belong to the business.",
+        "engineering": "Allocations and classifications enrich existing financial events without duplicating income or expenses."
+      }
+    },
+    {
+      "id": "recoverable-csv-imports",
+      "title": "CSV imports with review, recovery, and controlled undo",
+      "portfolioPriority": 4,
+      "description": "Import statements through explicit mapping and row review, with visible progress and recoverable partial results.",
+      "implementation": [
+        "Bound file size, row count, column count, encoding, and cell length before financial processing.",
+        "Require explicit date and amount interpretation and offer IMPORT, SKIP, or LINK decisions instead of silently discarding possible duplicates.",
+        "Build a request-local candidate index from one scoped ledger query to avoid a database lookup for every CSV row.",
+        "Commit each row's financial effects, provenance, and durable result receipt in the same transaction using a deterministic command key.",
+        "Allow cancellation and eligibility-checked undo through normal reversals; preserve completed rows and reject undo when downstream records make it unsafe."
+      ],
+      "recruitmentValue": "Demonstrates real input handling, performance diagnosis, idempotency, partial-failure semantics, and background-job design.",
+      "impact": {
+        "user": "Users can inspect what will change, recover after interruption, and correct an import without losing unrelated financial work.",
+        "engineering": "Retries do not repeat committed row effects, and transfer linking prevents both statements from creating the same transfer twice."
+      }
+    },
+    {
+      "id": "reporting-and-planning",
+      "title": "Consistent reports, budgets, and recurring expectations",
+      "portfolioPriority": 8,
+      "description": "Review actual financial results alongside budgets and upcoming commitments without treating forecasts as money already spent.",
+      "implementation": [
+        "Use canonical SQL projections for report totals and transaction drill-downs, with reversal-aware and classification-aware contributions.",
+        "Keep account positions, period income, consumption, cash movement, outstanding balances, and expected payments separate.",
+        "Recalculate affected budget periods after financial changes, including backdated refund adjustments.",
+        "Materialize recurring occurrences with explicit posted or skipped outcomes and calendar rules that handle month ends and leap years.",
+        "Expose accessible table alternatives to charts and retain exact values outside chart coordinates."
+      ],
+      "recruitmentValue": "Connects data modeling to read-model consistency, date handling, cache invalidation, and accessible presentation.",
+      "impact": {
+        "user": "A dashboard total can be explained through its records, and planned payments do not distort actual balances.",
+        "engineering": "Shared financial definitions reduce drift between reports, budgets, exports, and detail screens."
+      }
+    },
+    {
+      "id": "secure-identity",
+      "title": "Revocable authentication and secure browser/API communication",
+      "portfolioPriority": 6,
+      "description": "Protect account access with server-managed sessions, verification and recovery flows, and additional checks for sensitive actions.",
+      "implementation": [
+        "Hash passwords with Argon2id and store revocable sessions through Spring Session JDBC.",
+        "Use host-only HttpOnly session cookies, explicit allowed origins, CSRF protection, and HTTPS.",
+        "Enforce idle and absolute session expiry; background polling does not extend user activity indefinitely.",
+        "Require recent authentication for sensitive account actions and use rate limits and bounded token lifetimes.",
+        "Recheck confirmed security versions when authorized background jobs execute."
+      ],
+      "recruitmentValue": "Shows practical application security, session lifecycle design, and awareness of the interaction between independent hosting and browser security.",
+      "impact": {
+        "user": "Account access can be revoked, and sensitive operations require a current, authorized session.",
+        "engineering": "Authentication state is controlled centrally and remains enforceable across requests and workers."
+      }
+    },
+    {
+      "id": "durable-async-work",
+      "title": "Reliable commands and durable background processing",
+      "portfolioPriority": 7,
+      "description": "Handle retries, interrupted work, competing updates, and external-provider failures without duplicating financial changes.",
+      "implementation": [
+        "Persist idempotency keys with request fingerprints and resource references; reject reuse with a different command payload.",
+        "Use entity versions and If-Match checks to detect stale edits.",
+        "Write outbox records with business changes and perform external network operations after commit.",
+        "Use durable PostgreSQL jobs with leases, fencing, bounded concurrency, retries, deadlines, and visible terminal failure states.",
+        "Reauthorize each sensitive job stage and rely on durable financial receipts when replaying work."
+      ],
+      "recruitmentValue": "Supports a detailed discussion of transactions, concurrency, at-least-once processing, idempotent effects, and failure recovery.",
+      "impact": {
+        "user": "Retrying an uncertain save or reopening a processing page does not create a second financial record.",
+        "engineering": "Failures have explicit recovery paths; provider delivery is tracked separately from successful financial commits."
+      }
+    },
+    {
+      "id": "exports-and-privacy-lifecycle",
+      "title": "Authorized exports and deletion-aware recovery",
+      "portfolioPriority": 9,
+      "description": "Let users take their data with them while preserving shared/private boundaries and enforcing a defined retention lifecycle.",
+      "implementation": [
+        "Generate selected-period CSVs and complete authorized account archives from consistent database snapshots.",
+        "Include separate scope files, manifests, and data dictionaries; protect spreadsheet-like text without changing validated monetary values.",
+        "Encrypt temporary files with AES-256-GCM and recheck requester identity and the complete included scope at request, execution, and download.",
+        "Expire temporary exports and import sources within 24 hours and keep cleanup retryable.",
+        "Coordinate module-owned purge routines and preserve only the required non-identifying shared financial history.",
+        "Apply an independently stored deletion suppression manifest before reopening a restored backup."
+      ],
+      "recruitmentValue": "Demonstrates that privacy includes data generation, retention, asynchronous access, and recovery, not just hiding fields on a page.",
+      "impact": {
+        "user": "Users can obtain understandable records, control their private data, and lose access to shared exports when their authorization ends.",
+        "engineering": "Backup restoration is designed to preserve deletion decisions and avoid resurrecting revoked sessions or stale deliveries."
+      }
+    },
+    {
+      "id": "delivery-and-operations",
+      "title": "Independent delivery with performance and recovery controls",
+      "portfolioPriority": 10,
+      "description": "Operate a free public service with reproducible releases, visible failures, and a bounded infrastructure budget.",
+      "implementation": [
+        "Build the frontend and backend separately, generate TypeScript API types, and check contract compatibility before release.",
+        "Pin toolchains, dependencies, and container images; scan dependencies and images and generate SBOMs.",
+        "Test business rules against real PostgreSQL containers and exercise desktop/mobile browser workflows and accessibility.",
+        "Measure compressed first-route assets and lazy chunks in CI, with explicit budgets and lazy-loaded heavy routes.",
+        "Monitor API health, latency, jobs, storage, backup age, and retention failures through metrics, probes, and alerts.",
+        "Maintain encrypted off-host backups, restore rehearsals, rollback procedures, and cost/quota monitoring."
+      ],
+      "recruitmentValue": "Shows ownership of the full software lifecycle and the ability to balance correctness, maintainability, operational risk, and cost.",
+      "impact": {
+        "user": "Users benefit from lighter initial downloads, controlled releases, and an explicit recovery process.",
+        "engineering": "Release quality and operating limits are checked through repeatable gates rather than depending on manual confidence."
+      }
+    }
+  ],
+  "complexProblemsSolved": [
+    {
+      "id": "duplicate-effects-after-retry",
+      "title": "A retry must not become a second payment",
+      "risk": "The server can commit a transaction while the response is lost. A worker can also stop after completing a row but before acknowledging the job.",
+      "steps": [
+        "Capture a stable command key and payload fingerprint when the user confirms an action.",
+        "Commit the financial effect and durable command or row receipt atomically.",
+        "Fence worker checkpoints with the current lease and replay completed commands from their saved resource references.",
+        "Retain the original frontend request after an uncertain response and make retry explicit."
+      ],
+      "result": "The same confirmed financial intent can be retried without repeating its committed effect.",
+      "tradeoff": "Durable receipts and cleanup policies add storage and lifecycle work. External email delivery still requires separate delivery tracking.",
+      "interviewAngle": "Explain why idempotent financial effects are a more precise guarantee than claiming universal exactly-once processing."
+    },
+    {
+      "id": "shared-cost-private-funding",
+      "title": "Share a purchase without sharing a private bank account",
+      "risk": "A shared purchase can reveal private account identifiers through detail responses, reports, history, exports, or even different error messages.",
+      "steps": [
+        "Represent the shared purchase and its payer/consumer allocations independently of private funding.",
+        "Store optional private links under their owner's authorization boundary.",
+        "Build shared projections from shared fields only, including during export and notification generation.",
+        "Use consistent correction behavior and test cross-user access across every related surface."
+      ],
+      "result": "Household members can understand costs and obligations while each adult retains control over private funding details.",
+      "tradeoff": "Separate shared and private representations require explicit linking and correction workflows.",
+      "interviewAngle": "Walk through the difference between hiding a label and preventing disclosure through the entire data flow."
+    },
+    {
+      "id": "fractional-money-and-classification",
+      "title": "Keep every paise correct across splits and refunds",
+      "risk": "Independent rounding can make shares miss the original total or make several small refunds reverse more business cost than the original expense.",
+      "steps": [
+        "Use exact decimals and integer-paise allocation rather than binary floating-point money.",
+        "Distribute split remainders deterministically so the sum equals the purchase.",
+        "Snapshot historical responsibility rather than resolving it from today's membership state.",
+        "Calculate refunded business share cumulatively and allocate each refund only the difference from the previous cumulative value."
+      ],
+      "result": "Allocations preserve the original total, and repeated fractional refunds cannot manufacture extra paise.",
+      "tradeoff": "Rounding order and tie-breaking become explicit business rules that require boundary tests.",
+      "interviewAngle": "Use a mixed-use expense or a purchase split among three people to demonstrate the invariant and its tests."
+    },
+    {
+      "id": "csv-preview-performance",
+      "title": "Remove repeated database work from statement preview",
+      "risk": "Looking up candidate transactions separately for every row caused preview work to exceed its transaction timeout on a populated ledger.",
+      "steps": [
+        "Reproduce the issue with a maximum-size synthetic CSV and 10,000 existing ledger events.",
+        "Fetch bounded candidate postings once for the authorized area and relevant dates.",
+        "Build a request-local index for signed amount, date, account direction, and title matching.",
+        "Keep suggestions bounded and require explicit user decisions and later version checks."
+      ],
+      "result": "The recorded local fixture previewed a 5 MiB, 2,000-row CSV against 10,000 ledger events in 1,602 ms, without relaxing the transaction timeout or posting money during preview.",
+      "tradeoff": "The index uses bounded per-request memory. It provides suggestions, so confirmation must still revalidate current records.",
+      "interviewAngle": "Discuss how the workload exposed a query-pattern problem and why raising the timeout would not address it."
+    },
+    {
+      "id": "cash-versus-receivables",
+      "title": "Separate cash received from invoice settlement",
+      "risk": "Treating withholding or invoice allocation as another income entry overstates bank balances and can allow one receipt to settle more than it actually contains.",
+      "steps": [
+        "Record actual cash once and maintain separate cash and withholding allocations.",
+        "Validate invoice outstanding amounts and the receipt's total cash capacity inside one transaction.",
+        "Share that capacity between invoice allocations and reimbursement recoveries.",
+        "Keep allocation revisions and expose cash, withholding, and receivables as distinct report measures."
+      ],
+      "result": "For an invoice of INR 10,000, cash of INR 4,000 and withholding of INR 500 leave INR 5,500 outstanding while only INR 4,000 reaches the bank.",
+      "tradeoff": "Users review allocation details explicitly instead of relying on a single paid/unpaid field.",
+      "interviewAngle": "Explain the difference between a cash event, an allocation, and a derived outstanding balance."
+    },
+    {
+      "id": "deletion-after-restore",
+      "title": "Restore service without restoring deleted access",
+      "risk": "A valid older backup can contain erased private data, active-looking sessions, expired files, and jobs that should no longer run.",
+      "steps": [
+        "Persist deletion suppression records independently of the database backup being restored.",
+        "Verify the suppression record before reporting purge completion.",
+        "Apply suppression, shared-data redaction, session/token revocation, and temporary-file expiry before reopening the restored service.",
+        "Reconcile financial jobs using durable receipts and suppress stale outbound deliveries."
+      ],
+      "result": "Recovery preserves both financial consistency and the user's deletion decisions.",
+      "tradeoff": "Recovery depends on independently recoverable keys and suppression records; a restore remains closed until those checks succeed.",
+      "interviewAngle": "Connect backup architecture, privacy requirements, and failure recovery in one concrete scenario."
+    }
+  ],
+  "impact": {
+    "userOutcomes": [
+      "One product supports private personal records, household collaboration, and freelance finances without mixing their visibility or totals.",
+      "Corrections, imports, and interrupted requests have understandable recovery paths.",
+      "Financial summaries can be traced to the records and allocations that produced them.",
+      "Users can export their records and exercise data controls with a defined retention lifecycle."
+    ],
+    "engineeringOutcomes": [
+      "Reusable financial and authorization boundaries support multiple workflows without bypassing domain rules.",
+      "Durable commands and jobs make retries and partial failures explicit.",
+      "Independent deployment is supported by runtime configuration and API compatibility checks.",
+      "Performance, security, recovery, and operating cost are part of delivery acceptance."
+    ],
+    "recordedEvidence": [
+      {
+        "metric": "CSV validation preview",
+        "value": 1602,
+        "unit": "ms",
+        "context": "One local synthetic measurement using a 5 MiB CSV with 2,000 rows and 10,000 existing ledger events; excludes fixture setup and upload.",
+        "checkpoint": "M15, 26 November 2026",
+        "source": "docs/evidence/m15-verification.md",
+        "portfolioWording": "Validated a maximum-size 2,000-row CSV preview against 10,000 existing events in 1.602 seconds in a local synthetic test."
+      },
+      {
+        "metric": "Backend regression tests",
+        "value": 292,
+        "unit": "distinct passing tests",
+        "context": "108 unit/architecture tests and 184 integration tests, executed in documented batches at the M15 checkpoint; not a count of the final completed release.",
+        "checkpoint": "M15, 26 November 2026",
+        "source": "docs/evidence/m15-verification.md",
+        "portfolioWording": "The M15 verification checkpoint included 292 passing backend unit, architecture, and integration tests."
+      },
+      {
+        "metric": "Initial JavaScript payload",
+        "value": 138644,
+        "unit": "gzip bytes",
+        "context": "Measured production-build asset size at the M15 checkpoint; not the final release's payload or a measured page-load time.",
+        "checkpoint": "M15, 26 November 2026",
+        "source": "docs/evidence/m15-verification.md",
+        "portfolioWording": "Kept the measured initial JavaScript payload to approximately 135.4 KiB gzip at the M15 checkpoint."
+      }
+    ],
+    "designBudgets": {
+      "initialJavaScriptGzipKiB": 250,
+      "initialCssGzipKiB": 50,
+      "maximumLazyJavaScriptChunkGzipKiB": 200,
+      "initialTransferredResourcesKiB": 500,
+      "temporaryFileRetentionHours": 24,
+      "recoveryPointObjectiveHours": 24,
+      "recoveryTimeObjectiveHours": 8,
+      "monthlyOperatingEnvelopeINR": 4000,
+      "interpretation": "Documented engineering budgets and recovery objectives; these values are not production measurements."
+    },
+    "productionMetrics": {
+      "registeredUsers": "",
+      "monthlyActiveUsers": "",
+      "monthlyTransactions": "",
+      "measuredUptime": "",
+      "p95ApiLatencyMs": "",
+      "measuredRestoreTimeMinutes": "",
+      "actualMonthlyInfrastructureCostINR": "",
+      "finalReleaseTestCount": ""
+    }
+  },
+  "resume": {
+    "projectTitle": "Personal Finance Tracker Platform | Java, Spring Boot, React, TypeScript, PostgreSQL",
+    "recommendedBullets": [
+      "Built a full-stack finance platform for individuals, households, and freelancers with independently deployed React and Spring Boot applications and a modular PostgreSQL-backed architecture.",
+      "Designed exact monetary calculations, immutable financial revisions, and workspace-level authorization to support transfers, refunds, private household funding, and invoice allocations without duplicating cash movements.",
+      "Implemented recoverable CSV imports and durable jobs using idempotency keys, transactional row receipts, lease fencing, and version checks; validated a 2,000-row preview against 10,000 events in 1.602 seconds in a local synthetic test.",
+      "Established contract checks, real-database integration tests, browser and accessibility tests, container security scans, performance budgets, monitoring, and encrypted backup recovery workflows."
+    ],
+    "selectionGuidance": "For a one-page resume, use three bullets: the platform summary, the most relevant domain/security bullet, and either import reliability or delivery/operations."
+  },
+  "interview": {
+    "openingPitch": "I built a finance platform for individuals, households, and freelancers. The interesting part was making the same system handle private bank activity, shared consumption, and invoice settlement without mixing visibility or counting money twice. I used a modular Spring Boot backend with PostgreSQL transactions, exact financial records, and a separately deployed React frontend. I can walk through how an interrupted CSV import resumes safely, how a household expense preserves private funding details, or how I keep reports consistent after corrections.",
+    "suggestedDemo": [
+      "Show separate personal, household, and freelance areas and explain their visibility rules.",
+      "Create a shared purchase with member and joint-account funding, then explain the resulting consumption and obligations.",
+      "Import a CSV, review a possible duplicate or transfer, and show durable progress and correction history.",
+      "Allocate cash and withholding to an invoice and reconcile the bank movement with the outstanding amount.",
+      "Trace a report total to its transactions, then show an authorized export and the delivery/recovery evidence."
+    ],
+    "discussionTopics": [
+      "Transaction boundaries and database invariants",
+      "Idempotency versus exactly-once delivery",
+      "Resource authorization and private/shared data projections",
+      "Optimistic versions, worker leases, and concurrency races",
+      "Exact decimal arithmetic and deterministic allocation",
+      "Consistent snapshots and reversal-aware reporting",
+      "API compatibility across independent deployments",
+      "Operational tradeoffs within a small hosting budget"
+    ]
+  },
+  "contentNotes": {
+    "createdAt": "2026-11-27",
+    "completionAssumption": "Prepared at the user's request as if the documented project were fully developed, tested, and deployed, including the remaining release and operations modules. This portfolio scenario does not change the repository's actual module status or establish new test/deployment evidence.",
+    "metricPolicy": "Qualitative impact describes intended product and engineering benefits. Numeric results are identified as recorded historical evidence or documented budgets. Unknown production, adoption, revenue, uptime, and cost results remain blank.",
+    "hostingBasis": "Hosting and operations technologies follow the selected architecture documentation under the completed-project assumption. Actual public URLs, the final release revision, and provider-specific deployment evidence have not been supplied here.",
+    "imagePolicy": "Exactly one image slot is provided. Its source is blank until a real screenshot or approved project image is selected.",
+    "sourceCodeLinkPolicy": "The public source-code link is blank until a repository intended for portfolio visitors is selected.",
+    "sourceDocuments": [
+      "docs/product-requirements.md",
+      "docs/implementation-plan.md",
+      "docs/technical/01-stack-and-architecture.md",
+      "docs/technical/02-domain-and-data.md",
+      "docs/technical/03-api-contract.md",
+      "docs/technical/04-frontend-workflows.md",
+      "docs/technical/05-backend-workflows.md",
+      "docs/technical/06-security-and-privacy.md",
+      "docs/technical/07-delivery-and-operations.md",
+      "docs/technical/08-verification-and-migration.md",
+      "docs/household.md",
+      "docs/settlements.md",
+      "docs/freelance-receivables.md",
+      "docs/freelance-business.md",
+      "docs/imports.md",
+      "docs/evidence/m15-verification.md"
+    ]
+  }
+}

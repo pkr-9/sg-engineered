@@ -1,0 +1,483 @@
+{
+  "schemaVersion": "1.0.0",
+  "slug": "tenderlink",
+  "name": "TenderLink",
+  "tagline": "From tender discovery to accountable business action.",
+  "category": "B2B tender management and assistance platform",
+  "status": "completed",
+  "featured": true,
+  "shortDescription": "A secure platform connecting tender discovery, expert assessments, bid assistance and subscription commerce across customer web, staff administration and native apps.",
+  "description": "TenderLink brings opportunity discovery and professional tender assistance into one connected experience. Businesses can find relevant tenders, preserve selected opportunities, follow reviewed assessments, coordinate assistance and manage their commercial relationship. Behind the customer experience, scoped staff access, immutable records, durable background processing and independently approved financial workflows keep sensitive operations accountable and recoverable.",
+  "image": {
+    "src": "docs/portfolio/tenderlink-cover.svg",
+    "alt": "TenderLink project cover illustrating the connected Discover, Assess and Act workflow, supported by secure access, protected records and reliable processing.",
+    "width": 1600,
+    "height": 900,
+    "type": "illustration",
+    "caption": "A project overview illustration; not an application screenshot."
+  },
+  "links": {
+    "website": {
+      "label": "Visit website",
+      "url": "https://etenderlink.com/",
+      "openInNewTab": true
+    },
+    "repository": null,
+    "demoVideo": null
+  },
+  "overview": {
+    "problem": "Tender opportunities, business evidence, expert advice and commercial decisions are often spread across disconnected portals, messages and documents. Teams need a clear view of relevant opportunities and next actions without exposing confidential information or losing the history behind a decision.",
+    "solution": "Connect discovery, retained tender records, reviewed evidence, assistance cases and commerce through versioned workflows with explicit ownership and authorization at every consequential step.",
+    "audience": [
+      "Contractors and suppliers",
+      "Growing businesses and startups",
+      "NGOs and professional organizations",
+      "Tender operations and support teams",
+      "Case-specific external collaborators"
+    ],
+    "engineeringFocus": [
+      "Multi-organization confidentiality",
+      "Correctness under concurrent operations",
+      "Recovery from uncertain external outcomes",
+      "Traceable human decisions",
+      "Consistent access across web and native clients"
+    ]
+  },
+  "platforms": [
+    { "id": "customer-web", "name": "Customer website and portal" },
+    { "id": "admin-web", "name": "Staff administration portal" },
+    { "id": "android", "name": "Android companion application" },
+    { "id": "ios", "name": "iOS companion application" }
+  ],
+  "languages": [
+    { "code": "en", "name": "English" },
+    { "code": "hi", "name": "Hindi" },
+    { "code": "mr", "name": "Marathi" }
+  ],
+  "scopeHighlights": [
+    {
+      "value": 13,
+      "label": "Backend business domains",
+      "basis": "documented_scope"
+    },
+    { "value": 272, "label": "API operations", "basis": "documented_scope" },
+    {
+      "value": 4,
+      "label": "Customer and staff application surfaces",
+      "basis": "documented_scope"
+    },
+    { "value": 3, "label": "Interface languages", "basis": "documented_scope" }
+  ],
+  "techStack": [
+    {
+      "category": "Customer and staff web",
+      "technologies": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Vite",
+        "TanStack Router",
+        "TanStack Query",
+        "Zod"
+      ],
+      "purpose": "Separate customer and staff applications with typed forms, shared contracts and organization-scoped server state."
+    },
+    {
+      "category": "Native applications",
+      "technologies": [
+        "React Native",
+        "Expo",
+        "React Navigation",
+        "Expo SecureStore"
+      ],
+      "purpose": "Android and iOS experiences with protected session storage, push notifications and server-enforced channel entitlements."
+    },
+    {
+      "category": "Backend",
+      "technologies": [
+        "Java 21",
+        "Spring Boot",
+        "Spring Security",
+        "Spring Data JPA",
+        "JDBC",
+        "Maven"
+      ],
+      "purpose": "Domain services, authoritative authorization, transactional workflows and independently deployed API and worker processes."
+    },
+    {
+      "category": "Data and private assets",
+      "technologies": [
+        "PostgreSQL",
+        "Flyway",
+        "Valkey",
+        "Amazon S3",
+        "AWS KMS"
+      ],
+      "purpose": "Durable business records and jobs, additive schema migrations, ephemeral cache/rate limits and encrypted private file storage."
+    },
+    {
+      "category": "External integrations",
+      "technologies": [
+        "Razorpay",
+        "Amazon SES",
+        "WhatsApp Cloud API",
+        "Expo Push",
+        "Google Calendar API",
+        "ICS"
+      ],
+      "purpose": "Verified website payments, reconciled refunds, consent-aware communications and calendar reminders."
+    },
+    {
+      "category": "Infrastructure and observability",
+      "technologies": [
+        "Docker",
+        "Terraform",
+        "GitHub Actions",
+        "AWS ECS Fargate",
+        "Amazon RDS",
+        "Amazon CloudFront",
+        "Micrometer",
+        "OpenTelemetry"
+      ],
+      "purpose": "Repeatable delivery, private data services, public asset delivery, operational metrics and correlated traces."
+    },
+    {
+      "category": "Contracts and quality",
+      "technologies": [
+        "OpenAPI",
+        "pnpm Workspaces",
+        "JUnit",
+        "Testcontainers",
+        "Playwright",
+        "Maestro",
+        "axe-core",
+        "ESLint",
+        "Prettier"
+      ],
+      "purpose": "Shared API types, real-database integration tests, web/native journeys, accessibility checks and consistent repository quality gates."
+    }
+  ],
+  "architecture": {
+    "style": "Modular monolith with separate API and worker runtimes",
+    "summary": "A PostgreSQL system of record supports explicit business-domain boundaries. Customer, staff and native clients use versioned HTTP APIs. Domain services coordinate consequential changes transactionally; workers execute durable background work and reconcile external outcomes.",
+    "domainModules": [
+      "identity",
+      "access",
+      "organizations",
+      "catalogue",
+      "retention",
+      "documents",
+      "assessments",
+      "cases",
+      "commerce",
+      "content",
+      "communications",
+      "support",
+      "governance"
+    ],
+    "keyDecisions": [
+      {
+        "decision": "Keep related business invariants inside one transactional system.",
+        "reason": "Publication, retention protection, permissions and financial reservations benefit from atomic database boundaries without the initial operational cost of independently deployed business services."
+      },
+      {
+        "decision": "Separate intended actions from provider execution.",
+        "reason": "Transactional outbox records and durable jobs allow external work to continue after process failure while preserving uncertain outcomes for reconciliation."
+      },
+      {
+        "decision": "Treat PostgreSQL as authoritative and Valkey as disposable.",
+        "reason": "Cache loss must not erase subscriptions, sessions, financial state or queued business work."
+      },
+      {
+        "decision": "Share contracts and presentation foundations across clients.",
+        "reason": "Generated types, validation, translations and design tokens reduce drift while allowing web and native interfaces to suit their platforms."
+      }
+    ]
+  },
+  "majorFeatures": [
+    {
+      "id": "tender-discovery",
+      "title": "Relevant tender discovery",
+      "description": "Search released opportunities, apply category and location filters, save preferences and compare selected tenders.",
+      "implementation": "PostgreSQL search, normalized classifications, indexed queries and stable cursor pagination support discovery. Unknown source values remain explicit, and relevance is kept separate from professional eligibility assessment.",
+      "impact": "Gives customers a focused route from a broad catalogue to opportunities worth reviewing."
+    },
+    {
+      "id": "secure-access",
+      "title": "Scoped access for organizations and staff",
+      "description": "Protect company records while supporting narrowly assigned staff duties and approved multi-company memberships.",
+      "implementation": "Complete action/resource/field/purpose/time grants, explicit-denial precedence, current appointment checks and PostgreSQL row-level security enforce access through APIs, projections, files and exports.",
+      "impact": "Supports flexible operations while preserving confidentiality between customers and staff responsibilities."
+    },
+    {
+      "id": "retained-records",
+      "title": "Saved tenders that survive catalogue cleanup",
+      "description": "Preserve selected tender versions, files and personal tracking independently of the live catalogue.",
+      "implementation": "Immutable snapshots, independent holder references and coordinated save/purge locks protect retained material. Unprotected catalogue content becomes eligible for cleanup after its known expiry plus 72 hours.",
+      "impact": "Maintains continuity for customer decisions and active cases while allowing controlled storage cleanup."
+    },
+    {
+      "id": "release-notifications",
+      "title": "Reviewed publication and dependable alerts",
+      "description": "Release reviewed upload sets and notify relevant named recipients through their permitted communication channels.",
+      "implementation": "An exact release manifest and outbox event commit together. Leased workers create deduplicated recipient plans and recheck membership, consent and verified destinations before delivery attempts.",
+      "impact": "Connects publication to recoverable communication without exposing drafts or losing work after a process crash."
+    },
+    {
+      "id": "progressive-onboarding",
+      "title": "Assisted onboarding and trustworthy profiles",
+      "description": "Support proposed and existing organizations without requiring fabricated dates, turnover or identifiers.",
+      "implementation": "Recipient-verified intake, qualified staff ownership, explicit unknown states, scoped duplicate checks, encrypted contacts, masked identifiers and immutable revisions preserve provenance. Protected corrections require review.",
+      "impact": "Allows onboarding to progress with incomplete information while retaining a trustworthy record of what is known."
+    },
+    {
+      "id": "private-evidence",
+      "title": "Private evidence and controlled disclosure",
+      "description": "Receive staff-uploaded evidence, track its review state and share only specifically approved material.",
+      "implementation": "Quarantine, file validation, malware scanning, encrypted private storage and current download authorization protect files. Sharing decisions bind exact recipients, purposes and immutable document versions.",
+      "impact": "Keeps unsafe or unauthorized files inaccessible and makes external disclosure accountable."
+    },
+    {
+      "id": "human-assessments",
+      "title": "Traceable expert assessments",
+      "description": "Publish human-reviewed findings against a customer's facts, tender conditions and evidence.",
+      "implementation": "Draft, reviewed and published states reference exact input versions. Material changes mark affected findings stale and trigger reassessment; only explicitly published conclusions reach customers.",
+      "impact": "Makes professional advice explainable and highlights when an earlier conclusion needs a fresh review."
+    },
+    {
+      "id": "assistance-cases",
+      "title": "Bid assistance and case-specific collaboration",
+      "description": "Coordinate scope, tasks, quotations, deliverables, customer decisions and external collaboration in one case history.",
+      "implementation": "Explicit case transitions, named ownership, versioned deliverables and separate submission mandates govern work. External collaborators receive approved summaries within their assigned case scope.",
+      "impact": "Clarifies responsibilities and outstanding actions across customers, staff and external parties."
+    },
+    {
+      "id": "commerce",
+      "title": "Versioned subscriptions and verified commerce",
+      "description": "Manage accepted terms, website checkout, billing history, renewals and independently approved refunds.",
+      "implementation": "Server-controlled amounts, signature verification, captured-payment checks, unique provider references, refundable-balance reservations and reconciliation protect financial state. Payment, clearance and activation remain separate decisions.",
+      "impact": "Preserves purchased terms and reduces the risk of duplicate financial effects or incorrectly granted access."
+    },
+    {
+      "id": "cross-platform-experience",
+      "title": "Accessible web and native experiences",
+      "description": "Provide customer and staff web applications plus Android and iOS companions in English, Hindi and Marathi.",
+      "implementation": "Shared contracts and translations, responsive interfaces, MFA, protected native token storage and organization-scoped caches support consistent journeys. Current server-side entitlements govern each channel.",
+      "impact": "Extends access across devices and languages while preserving company context and subscription boundaries."
+    }
+  ],
+  "engineeringCaseStudies": [
+    {
+      "id": "authorization-isolation",
+      "title": "Preventing permissions from combining into unintended access",
+      "problem": "A person may hold several staff responsibilities across different organizations. Flattening their roles can accidentally combine access to one company's files with another company's identity data.",
+      "risk": "Cross-company disclosure or indirect access to restricted evidence.",
+      "stepsTaken": [
+        "Model grants as complete tuples of action, resource, fields, purpose and validity interval.",
+        "Require one sufficient grant for the requested operation and apply explicit denials across the authoritative scope.",
+        "Recheck current appointments and permissions on reads, mutations, command retries and file access.",
+        "Add row-level security, organization-bound references and narrow response projections as additional boundaries.",
+        "Exercise combined-role, cross-company, expired-access and forbidden-field scenarios through direct API tests."
+      ],
+      "tradeoff": "More explicit policy evaluation and tests in exchange for predictable access boundaries.",
+      "outcome": "Flexible staff assignments remain compatible with strict company and field confidentiality.",
+      "skillsDemonstrated": [
+        "Authorization design",
+        "Threat modeling",
+        "PostgreSQL RLS",
+        "Negative testing"
+      ]
+    },
+    {
+      "id": "retain-versus-purge",
+      "title": "Making saving and deletion safe under concurrency",
+      "problem": "A customer can save a tender while a cleanup worker is removing the same expired catalogue item and its files.",
+      "risk": "A successful-looking bookmark could point to missing records or deleted attachments.",
+      "stepsTaken": [
+        "Create retained snapshots and file bindings independently of catalogue ownership.",
+        "Use one lock protocol for saving, case attachment and purge, with a consistent lock order.",
+        "Recheck the current deadline version, all remaining holders and the removal undo window before cleanup.",
+        "Track physical object deletion through durable manifests and preserve pending state when storage operations fail.",
+        "Test simultaneous saves and purges, deadline extensions, multiple holders, object-store failures and restore replay."
+      ],
+      "tradeoff": "Retained copies require storage planning, but avoid fragile references to disposable catalogue content.",
+      "outcome": "A successful save protects a complete snapshot; deletion remains limited to material with no remaining protection.",
+      "skillsDemonstrated": [
+        "Concurrency control",
+        "Data lifecycle design",
+        "Object storage",
+        "Recovery testing"
+      ]
+    },
+    {
+      "id": "recoverable-publication",
+      "title": "Recovering publication and notification work after a crash",
+      "problem": "A release can commit successfully while the process fails before any customer notification is sent.",
+      "risk": "Lost announcements, duplicate processing or messages about uncommitted drafts.",
+      "stepsTaken": [
+        "Freeze the reviewed draft revisions in an exact release manifest.",
+        "Publish versions and persist the outbox event in the same database transaction.",
+        "Process events with durable claims, fenced leases, bounded retries and idempotent consumers.",
+        "Record one intended announcement per eligible named recipient and release, with separate provider delivery state.",
+        "Test crashes before and after commit, expired worker leases, repeated events and changed recipient permissions."
+      ],
+      "tradeoff": "At-least-once processing requires deduplication and reconciliation instead of assuming a worker executes only once.",
+      "outcome": "Committed releases retain recoverable work, and provider uncertainty remains visible rather than being treated as success.",
+      "skillsDemonstrated": [
+        "Transactional outbox",
+        "Idempotency",
+        "Worker design",
+        "Fault tolerance"
+      ]
+    },
+    {
+      "id": "financial-uncertainty",
+      "title": "Handling repeated callbacks and uncertain refunds",
+      "problem": "Payment callbacks can repeat or arrive out of order, and a refund response can be lost after the provider has already acted.",
+      "risk": "Duplicate allocations, excessive refunds or incorrect activation after an unverified payment.",
+      "stepsTaken": [
+        "Create payment intents from approved server-side amount, currency, recipient and purpose data.",
+        "Validate signatures and reconcile the provider account, order, captured amount and currency.",
+        "Persist unique inbox and payment references and apply allocations under the relevant database locks.",
+        "Bind refund approval to the exact proposal and a different authorized person, then reserve refundable funds transactionally.",
+        "Keep lost or ambiguous execution results pending and reconcile provider references before retrying or releasing reservations.",
+        "Test forged and repeated events, reordered callbacks, concurrent partial refunds and lost provider responses."
+      ],
+      "tradeoff": "An honest pending state can delay confirmation, but avoids making irreversible decisions from an uncertain response.",
+      "outcome": "Financial records follow verified provider evidence, with controlled execution and explicit recovery paths.",
+      "skillsDemonstrated": [
+        "Payment integration",
+        "State machines",
+        "Transactional invariants",
+        "Reconciliation"
+      ]
+    },
+    {
+      "id": "version-bound-evidence",
+      "title": "Keeping decisions valid when evidence changes",
+      "problem": "Tender amendments, corrected organization facts or replaced documents can invalidate an earlier assessment or sharing decision.",
+      "risk": "Outdated advice appears current, or an approval silently applies to different material.",
+      "stepsTaken": [
+        "Retain immutable versions and source provenance for tender facts, organization records and evidence.",
+        "Bind findings and disclosure decisions to exact input versions and intended purposes.",
+        "Keep scan status, availability, professional review and publication as separate states.",
+        "Mark materially affected findings stale and require review before publishing a replacement conclusion.",
+        "Test evidence replacement, revoked access, changed recipients and contradictory profile corrections."
+      ],
+      "tradeoff": "Versioned history adds storage and workflow steps while preserving the basis of consequential decisions.",
+      "outcome": "Customers and reviewers can trace a conclusion to the evidence it actually used.",
+      "skillsDemonstrated": [
+        "Domain modeling",
+        "Data provenance",
+        "Versioning",
+        "Secure workflows"
+      ]
+    },
+    {
+      "id": "safe-system-recovery",
+      "title": "Restoring service without replaying unsafe side effects",
+      "problem": "A backup may predate access revocations, content deletions or financial actions completed by an external provider.",
+      "risk": "Recovery could restore forbidden access, resurrect removed content or repeat a payment-related action.",
+      "stepsTaken": [
+        "Use encrypted database point-in-time recovery and protect the corresponding object versions.",
+        "Restore into an isolated environment with notifications, financial execution and synchronization disabled.",
+        "Replay independently protected deletion and revocation evidence before allowing normal reads.",
+        "Reconcile retained assets, release events and provider financial references before resuming workers.",
+        "Exercise the recovery runbook and record actual restoration time and recoverable-data loss against the documented objectives."
+      ],
+      "tradeoff": "Recovery requires business reconciliation as well as infrastructure restoration, adding steps before normal traffic resumes.",
+      "outcome": "Operational recovery preserves the meaning of prior security, retention and financial decisions.",
+      "skillsDemonstrated": [
+        "Disaster recovery",
+        "Infrastructure as code",
+        "Observability",
+        "Operational readiness"
+      ]
+    }
+  ],
+  "qualityAndDelivery": {
+    "testingApproach": [
+      "JUnit and Testcontainers tests against real PostgreSQL and Valkey services.",
+      "Direct API denial tests for company, field, purpose and appointment boundaries.",
+      "Concurrency and failure-injection scenarios for retention, worker leases and financial reservations.",
+      "OpenAPI validation and generated-client compatibility checks.",
+      "Playwright web journeys, Maestro native journeys and accessibility checks.",
+      "Provider sandbox checks for signatures, callback ordering and ambiguous outcomes.",
+      "Representative load testing and isolated backup/restore rehearsals."
+    ],
+    "deliveryApproach": "Immutable container artifacts, reviewed Terraform changes, CI quality gates, separate migration/runtime identities and controlled release verification.",
+    "observability": "Correlated requests, commands, jobs and provider references through structured redacted logs, metrics and distributed traces.",
+    "designTargets": [
+      {
+        "name": "Simple read latency",
+        "target": "p95 at or below 500 ms under the defined reference workload",
+        "classification": "design_target"
+      },
+      {
+        "name": "Local command latency",
+        "target": "p95 at or below 800 ms, excluding file transfer and provider completion",
+        "classification": "design_target"
+      },
+      {
+        "name": "Recovery point objective",
+        "target": "15 minutes for ordinary recoverable data",
+        "classification": "design_target"
+      },
+      {
+        "name": "Recovery time objective",
+        "target": "4 hours",
+        "classification": "design_target"
+      }
+    ],
+    "measuredResults": []
+  },
+  "impact": {
+    "customerValue": [
+      "One connected place to discover opportunities and follow assistance work.",
+      "Saved tender context that remains available beyond catalogue expiry.",
+      "Clear visibility into reviewed findings, agreed scope and outstanding actions.",
+      "Consistent company context across permitted devices and channels."
+    ],
+    "operationalValue": [
+      "Named ownership and an attributable history for consequential decisions.",
+      "Recoverable publication, notification and reconciliation workflows.",
+      "Controlled access to private evidence and commercial records.",
+      "Repeatable releases and recovery procedures that account for business state."
+    ],
+    "measurementNote": "These are qualitative outcomes. No customer count, revenue, win rate, uptime percentage or measured performance improvement is claimed."
+  },
+  "portfolioTags": [
+    "Full-stack development",
+    "Java",
+    "Spring Boot",
+    "Next.js",
+    "React",
+    "React Native",
+    "PostgreSQL",
+    "AWS",
+    "System design",
+    "Multi-tenant security",
+    "Payments",
+    "Reliable background processing"
+  ],
+  "editorialMetadata": {
+    "preparedOn": "2026-11-27",
+    "contentBasis": "Prepared under the owner's requested scenario that the complete documented project is developed, tested and deployed, with all external decisions fulfilled. This portfolio narrative does not update or certify the repository's implementation ledger.",
+    "websiteUrlSource": "Supplied by the project owner in this conversation.",
+    "featureSource": "The complete technical document and development master specification take precedence over older documents and public marketing copy.",
+    "imagePathBase": "Repository root. Copy the SVG to the portfolio's public assets or import it through the portfolio build, then update image.src for that deployment.",
+    "renderingGuidance": "Use shortDescription, image, scopeHighlights and links.website for a project card. Use overview, majorFeatures, engineeringCaseStudies and impact for the detailed case-study page. Keep editorialMetadata out of the public presentation and omit null links.",
+    "publicationNotes": [
+      "No personal job title, team size, dates of employment or sole-ownership claim has been invented; add verified contribution details if the portfolio needs them.",
+      "Scope counts describe the documented product, not measured production adoption.",
+      "Design targets must remain labeled as targets until actual measured results are added.",
+      "The cover is an original conceptual illustration and contains no customer data or invented application screen."
+    ],
+    "sourceFiles": [
+      "docs/TenderLink_Complete_Technical_Documentation.docx",
+      "docs/TenderLink_Client_Portal_Project_Documentation.docx",
+      "docs/TenderLink_Admin_Panel_Project_Documentation.docx",
+      "docs/development/modules.md"
+    ]
+  }
+}

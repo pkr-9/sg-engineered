@@ -12,7 +12,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { majorProjects, type MajorProject } from "@/data/project-data";
-import RequestAccessOverlay from "./RequestAccessOverlay";
+// import RequestAccessOverlay from "./RequestAccessOverlay";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -32,7 +32,7 @@ function MajorProjectCard({ project }: { project: MajorProject }) {
   return (
     <motion.div variants={cardVariants} className="h-full">
       <Card className="group relative flex h-full flex-col overflow-hidden border border-border bg-card/90 shadow-sm backdrop-blur-sm transition-all duration-300 hover:border-primary/40 hover:shadow-md">
-        <RequestAccessOverlay />
+        {/* <RequestAccessOverlay /> */}
 
         <div className="relative h-48 overflow-hidden border-b border-border/50 bg-secondary/50 sm:h-64">
           <img

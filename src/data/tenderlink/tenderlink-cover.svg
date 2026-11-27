@@ -1,0 +1,201 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="1600"
+  height="900"
+  viewBox="0 0 1600 900"
+  role="img"
+  aria-labelledby="title description"
+>
+  <title id="title">TenderLink — from discovery to accountable action</title>
+  <desc id="description">
+    A conceptual project cover connecting tender discovery, expert assessment
+    and assistance workflows, supported by secure access, protected records and
+    reliable processing.
+  </desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1729" />
+      <stop offset="1" stop-color="#102b3c" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#67e8f9" />
+      <stop offset="1" stop-color="#5eead4" />
+    </linearGradient>
+    <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M64 0H0V64" fill="none" stroke="#7dd3fc" stroke-opacity=".055" />
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" fill="url(#background)" />
+  <rect width="1600" height="900" fill="url(#grid)" />
+  <circle
+    cx="1460"
+    cy="55"
+    r="310"
+    fill="none"
+    stroke="#5eead4"
+    stroke-opacity=".08"
+    stroke-width="76"
+  />
+  <circle
+    cx="1460"
+    cy="55"
+    r="210"
+    fill="none"
+    stroke="#67e8f9"
+    stroke-opacity=".09"
+    stroke-width="2"
+  />
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="96" y="82" width="64" height="64" rx="18" fill="url(#accent)" />
+    <path d="M113 101h30v7h-11v23h-8v-23h-11z" fill="#0b1729" />
+    <text
+      x="180"
+      y="127"
+      fill="#f1f5f9"
+      font-size="39"
+      font-weight="700"
+      letter-spacing="-.8"
+    >
+      TenderLink
+    </text>
+    <text
+      x="1504"
+      y="119"
+      fill="#a5bacb"
+      font-size="17"
+      text-anchor="end"
+      letter-spacing="2"
+    >
+      PROJECT CASE STUDY
+    </text>
+    <rect x="96" y="204" width="292" height="34" rx="17" fill="#173c4b" />
+    <text
+      x="242"
+      y="227"
+      text-anchor="middle"
+      fill="#8ce9e1"
+      font-size="14"
+      font-weight="600"
+      letter-spacing="1.5"
+    >
+      B2B TENDER PLATFORM
+    </text>
+    <text
+      x="92"
+      y="326"
+      fill="#f8fafc"
+      font-size="76"
+      font-weight="700"
+      letter-spacing="-2.6"
+    >
+      Discover opportunities.
+    </text>
+    <text
+      x="92"
+      y="412"
+      fill="url(#accent)"
+      font-size="76"
+      font-weight="700"
+      letter-spacing="-2.6"
+    >
+      Act with confidence.
+    </text>
+    <text x="96" y="466" fill="#bbccdb" font-size="23">
+      Tender discovery, expert review and accountable assistance.
+    </text>
+    <path
+      d="M514 616h76m424 0h76"
+      fill="none"
+      stroke="#5eead4"
+      stroke-width="2"
+    />
+    <path
+      d="m579 610 11 6-11 6m500-12 11 6-11 6"
+      fill="none"
+      stroke="#5eead4"
+      stroke-width="2"
+    />
+    <rect
+      x="96"
+      y="538"
+      width="418"
+      height="176"
+      rx="22"
+      fill="#142d40"
+      stroke="#335168"
+    />
+    <rect
+      x="590"
+      y="538"
+      width="424"
+      height="176"
+      rx="22"
+      fill="#142d40"
+      stroke="#335168"
+    />
+    <rect
+      x="1090"
+      y="538"
+      width="414"
+      height="176"
+      rx="22"
+      fill="#142d40"
+      stroke="#335168"
+    />
+    <g
+      fill="none"
+      stroke="#79e3e1"
+      stroke-width="2.6"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <circle cx="139" cy="582" r="12" />
+      <path d="m148 591 10 10" />
+      <rect x="621" y="569" width="26" height="33" rx="4" />
+      <path d="m628 586 5 5 9-11" />
+      <path d="m1134 570 15 6v12c0 10-15 17-15 17s-15-7-15-17v-12z" />
+      <path d="m1127 586 5 5 9-10" />
+    </g>
+    <text x="477" y="588" fill="#7892a8" font-size="15" text-anchor="end">
+      01
+    </text>
+    <text x="976" y="588" fill="#7892a8" font-size="15" text-anchor="end">
+      02
+    </text>
+    <text x="1466" y="588" fill="#7892a8" font-size="15" text-anchor="end">
+      03
+    </text>
+    <text x="128" y="643" fill="#f1f5f9" font-size="28" font-weight="600">
+      Discover
+    </text>
+    <text x="128" y="679" fill="#b4c7d7" font-size="19">
+      Search. Match. Preserve.
+    </text>
+    <text x="622" y="643" fill="#f1f5f9" font-size="28" font-weight="600">
+      Assess
+    </text>
+    <text x="622" y="679" fill="#b4c7d7" font-size="19">
+      Evidence. Experts. Context.
+    </text>
+    <text x="1122" y="643" fill="#f1f5f9" font-size="28" font-weight="600">
+      Act
+    </text>
+    <text x="1122" y="679" fill="#b4c7d7" font-size="19">
+      Scope. Collaborate. Deliver.
+    </text>
+    <path d="M96 765h1408" stroke="#335168" />
+    <g fill="#62dfd3">
+      <circle cx="103" cy="814" r="4" />
+      <circle cx="337" cy="814" r="4" />
+      <circle cx="594" cy="814" r="4" />
+    </g>
+    <text x="119" y="821" fill="#bdcfdd" font-size="18">Secure access</text>
+    <text x="353" y="821" fill="#bdcfdd" font-size="18">Protected records</text>
+    <text x="610" y="821" fill="#bdcfdd" font-size="18">
+      Reliable processing
+    </text>
+    <text x="1504" y="821" fill="#79e3e1" font-size="20" text-anchor="end">
+      etenderlink.com
+    </text>
+  </g>
+</svg>
