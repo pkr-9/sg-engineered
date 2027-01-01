@@ -1,36 +1,30 @@
-import { useLocation } from "react-router-dom";
-import { useEffect } from "react";
-import { applySeo } from "@/lib/seo";
+import { missingPage } from "@/data/pages";
+import { usePageSeo } from "@/lib/seo";
+
+export function PageUnavailable() {
+  return (
+    <section className="shell-width flex min-h-screen flex-col items-center justify-center gap-5">
+      <h1 className="text-3xl font-semibold">This page couldn’t load</h1>
+      <p>Reload to open the page directly.</p>
+      <button type="button" className="font-semibold text-primary underline" onClick={() => location.reload()}>
+        Reload page
+      </button>
+    </section>
+  );
+}
 
 const NotFound = () => {
-  const location = useLocation();
-
-  useEffect(() => {
-    applySeo({
-      title: "Page Not Found | SG Engineered",
-      description:
-        "The page you requested could not be found on SG Engineered.",
-      path: location.pathname || "/404",
-      robots: "noindex, nofollow",
-    });
-    console.error(
-      "404 Error: User attempted to access non-existent route:",
-      location.pathname,
-    );
-  }, [location.pathname]);
-
+  usePageSeo(missingPage);
   return (
-    <div className="flex min-h-screen items-center justify-center bg-muted">
+    <section className="flex min-h-[75vh] items-center justify-center px-5 pt-24">
       <div className="text-center">
         <h1 className="mb-4 text-4xl font-bold">404</h1>
-        <p className="mb-4 text-xl text-muted-foreground">
-          Oops! Page not found
-        </p>
+        <p className="mb-4 text-xl text-muted-foreground">Page not found</p>
         <a href="/" className="text-primary underline hover:text-primary/90">
           Return to Home
         </a>
       </div>
-    </div>
+    </section>
   );
 };
 

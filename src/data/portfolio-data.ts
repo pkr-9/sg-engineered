@@ -15,6 +15,7 @@ export const siteConfig = {
     tagline:
         "Building production-ready web applications with Java, Spring Boot, React, TypeScript, PostgreSQL, Docker, and AWS.",
     email: "kmr.gpt.primary@gmail.com",
+    resume: "/assets/Resume-Pappu_Kumar.pdf",
     socials: {
         github: "https://github.com/pkr-9",
         linkedin: "https://www.linkedin.com/in/kmr-gpt",

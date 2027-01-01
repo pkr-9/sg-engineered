@@ -1,0 +1,152 @@
+[
+  {
+    "width": 1440,
+    "fps": 51,
+    "bytes": 1636885,
+    "tier": "svg",
+    "cls": 0.0020984934865692514,
+    "events": [
+      104,
+      152,
+      392,
+      368
+    ],
+    "lcp": 2832,
+    "build": "warmup"
+  },
+  {
+    "width": 390,
+    "fps": 62,
+    "bytes": 1668217,
+    "tier": "high",
+    "cls": 0,
+    "events": [
+      56,
+      112,
+      16,
+      24
+    ],
+    "lcp": 420,
+    "build": "warmup"
+  },
+  {
+    "width": 1440,
+    "fps": 62,
+    "bytes": 1668217,
+    "tier": "high",
+    "cls": 0.032573584478349515,
+    "events": [
+      48,
+      32,
+      32,
+      48
+    ],
+    "lcp": 632,
+    "build": "current"
+  },
+  {
+    "width": 390,
+    "fps": 62,
+    "bytes": 1668217,
+    "tier": "high",
+    "cls": 0,
+    "events": [
+      56,
+      40,
+      16,
+      24
+    ],
+    "lcp": 488,
+    "build": "current"
+  },
+  {
+    "width": 1440,
+    "fps": 62,
+    "bytes": 709045,
+    "tier": "high",
+    "cls": 0.00042300686306423615,
+    "events": [
+      40,
+      24,
+      16,
+      24
+    ],
+    "lcp": 432,
+    "build": "baseline"
+  },
+  {
+    "width": 390,
+    "fps": 61,
+    "bytes": 709045,
+    "tier": "high",
+    "cls": 0,
+    "events": [
+      40,
+      24,
+      40,
+      48
+    ],
+    "lcp": 388,
+    "build": "baseline"
+  },
+  {
+    "width": 1440,
+    "fps": 62,
+    "bytes": 709045,
+    "tier": "high",
+    "cls": 0.00042300686306423615,
+    "events": [
+      56,
+      32,
+      40,
+      48
+    ],
+    "lcp": 492,
+    "build": "baseline"
+  },
+  {
+    "width": 390,
+    "fps": 62,
+    "bytes": 709045,
+    "tier": "high",
+    "cls": 0,
+    "events": [
+      40,
+      32,
+      16,
+      24
+    ],
+    "lcp": 460,
+    "build": "baseline"
+  },
+  {
+    "width": 1440,
+    "fps": 61,
+    "bytes": 1668217,
+    "tier": "high",
+    "cls": 0.032306639394249936,
+    "events": [
+      56,
+      40,
+      16,
+      24
+    ],
+    "lcp": 412,
+    "build": "current"
+  },
+  {
+    "width": 390,
+    "fps": 62,
+    "bytes": 1668217,
+    "tier": "high",
+    "cls": 0,
+    "events": [
+      40,
+      32,
+      16,
+      32
+    ],
+    "lcp": 352,
+    "build": "current"
+  }
+]

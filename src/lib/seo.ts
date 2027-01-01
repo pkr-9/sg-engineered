@@ -1,72 +1,57 @@
-type SeoOptions = {
-    title: string;
-    description: string;
-    path?: string;
-    keywords?: string;
-    type?: "website" | "article";
-    robots?: string;
-};
+import { useEffect } from "react";
+import { canonicalPath, type Page, siteUrl } from "@/data/pages";
 
-const BASE_URL = "https://www.sgengineered.in";
+type Metadata = Omit<Page, "environment">;
 
-const setMetaByName = (name: string, content: string) => {
-    let tag = document.querySelector(`meta[name="${name}"]`);
-    if (!tag) {
-        tag = document.createElement("meta");
-        tag.setAttribute("name", name);
-        document.head.appendChild(tag);
-    }
-    tag.setAttribute("content", content);
-};
-
-const setMetaByProperty = (property: string, content: string) => {
-    let tag = document.querySelector(`meta[property="${property}"]`);
-    if (!tag) {
-        tag = document.createElement("meta");
-        tag.setAttribute("property", property);
-        document.head.appendChild(tag);
-    }
-    tag.setAttribute("content", content);
-};
-
-const setCanonical = (url: string) => {
-    let canonical = document.querySelector('link[rel="canonical"]');
-    if (!canonical) {
-        canonical = document.createElement("link");
-        canonical.setAttribute("rel", "canonical");
-        document.head.appendChild(canonical);
-    }
-    canonical.setAttribute("href", url);
-};
-
-export const applySeo = ({
+export function pageTags({ title, description, path, keywords, type, robots }: Metadata) {
+  const canonical = siteUrl + canonicalPath(path);
+  return {
     title,
-    description,
-    path = "/",
-    keywords,
-    type = "website",
-    robots = "index, follow",
-}: SeoOptions) => {
-    const normalizedPath = path.startsWith("/") ? path : `/${path}`;
-    const fullUrl = `${BASE_URL}${normalizedPath}`;
+    canonical,
+    names: {
+      description,
+      keywords: keywords ?? `${title}, Java, Spring Boot, React, PostgreSQL, Pappu Kumar`,
+      robots: robots ?? "index, follow",
+      "twitter:card": "summary",
+      "twitter:title": title,
+      "twitter:description": description,
+    },
+    properties: {
+      "og:site_name": "SG Engineered",
+      "og:title": title,
+      "og:description": description,
+      "og:type": type ?? "website",
+      "og:url": canonical,
+    },
+  };
+}
 
-    document.title = title;
-
-    setMetaByName("description", description);
-    setMetaByName("robots", robots);
-    setMetaByName("twitter:card", "summary");
-    setMetaByName("twitter:title", title);
-    setMetaByName("twitter:description", description);
-
-    if (keywords) {
-        setMetaByName("keywords", keywords);
+function setMeta(attribute: "name" | "property", tags: Record<string, string>) {
+  for (const [name, content] of Object.entries(tags)) {
+    let tag = document.head.querySelector<HTMLMetaElement>(`meta[${attribute}="${name}"]`);
+    if (!tag) {
+      tag = document.createElement("meta");
+      tag.setAttribute(attribute, name);
+      document.head.appendChild(tag);
     }
+    tag.content = content;
+  }
+}
 
-    setMetaByProperty("og:site_name", "SG Engineered");
-    setMetaByProperty("og:title", title);
-    setMetaByProperty("og:description", description);
-    setMetaByProperty("og:type", type);
-    setMetaByProperty("og:url", fullUrl);
+export function applySeo(page: Metadata) {
+  const { title, canonical, names, properties } = pageTags(page);
+  document.title = title;
+  setMeta("name", names);
+  setMeta("property", properties);
+  let link = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+  if (!link) {
+    link = document.createElement("link");
+    link.rel = "canonical";
+    document.head.appendChild(link);
+  }
+  link.href = canonical;
+}
 
-    setCanonical(fullUrl);
-};
+export function usePageSeo(page: Page) {
+  useEffect(() => applySeo(page), [page]);
+}

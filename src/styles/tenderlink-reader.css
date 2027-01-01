@@ -1,0 +1,62 @@
+.tl-article {counter-reset:chapter;--line:hsl(var(--ink)/.24);--blue:hsl(var(--ink))}
+.tl-article .project-section {counter-increment:chapter}
+.tl-article .project-section h2::before {
+  content:counter(chapter,decimal-leading-zero) " / 07";display:block;
+  width:auto;height:auto;border:0;box-shadow:none;color:var(--blue);
+  font:500 .83rem/1.4 var(--font-code);letter-spacing:.07em;margin-bottom:.65rem;
+}
+.tl-article .project-section h2 {font:600 clamp(1.8rem,3.3vw,3.1rem)/1.09 var(--font-display);letter-spacing:-.05em}
+.tl-article :is(h2,h3,summary,dt) {text-wrap:balance}
+.tl-article nav > a {border-left:2px solid transparent;padding-inline:.6rem}
+.tl-article nav > a span,.tl-article summary span {font:500 .8rem var(--font-code);color:var(--blue)}
+.tl-article nav > a[aria-current] {color:var(--blue);background:hsl(var(--ink)/.095);border-color:currentColor}
+.tl-article .project-section :is(p,dd,li) {max-width:67ch;line-height:1.72;text-wrap:pretty}
+.tl-article .project-section .project-list li::marker {color:var(--blue)}
+.tl-article .tl-scope {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(8.8rem,46%),1fr));gap:1.5rem 1rem;padding-block:1.1rem;border-block:1px solid var(--line)}
+.tl-scope div {display:flex;flex-direction:column-reverse;justify-content:end;gap:.38rem}
+.tl-scope dt {font-size:.86rem}
+.tl-article .tl-scope dd {font:600 clamp(1.9rem,3vw,3.2rem)/1 var(--font-display);color:var(--blue);letter-spacing:-.055em}
+.tl-article .tl-analysis, .tl-analysis dl {display:grid;gap:1.5rem}
+.tl-analysis > p:first-child {font-size:1.1em;color:hsl(var(--foreground))}
+.tl-analysis :is(h3,dt), .tl-article .tl-stack h3 {color:var(--blue);font:600 .81rem/1.45 var(--font-code);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.35rem}
+.tl-analysis :is(.tl-risk,.tl-result) {border-left:3px solid var(--blue);padding:1rem 1.15rem;background:hsl(var(--ink)/.065)}
+.tl-analysis .tl-risk {border-color:#ca8b46;background:rgb(201 134 45/.09)}
+.tl-analysis .tl-risk h3 {color:hsl(var(--foreground))}
+.tl-article :is(#features,#engineering) .project-panel {border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:0}
+.tl-article summary {
+  display:grid;align-items:baseline;grid-template-columns:auto 1fr auto;gap:clamp(.6rem,1.6vw,1.35rem);
+  font-size:clamp(1.04rem,1.6vw,1.3rem);letter-spacing:-.025em;list-style:none;
+}
+.tl-article summary::-webkit-details-marker {display:none}
+.tl-article summary::after {content:"+";color:var(--blue);font:400 1.3rem var(--font-code)}
+.tl-article details[open] summary::after {content:"−"}
+.tl-article details[open] summary,.tl-article summary:hover {color:var(--blue)}
+.tl-article details .tl-analysis {padding-bottom:2rem}
+.tl-steps,.tl-decisions {counter-reset:step;list-style:none}
+.tl-steps {margin-top:-1rem}
+.tl-steps li,.tl-decisions>div {position:relative;counter-increment:step;padding:.65rem 0 .65rem 2.6rem;border:0}
+.tl-steps li::before,.tl-decisions>div::before {
+  position:absolute;left:0;top:.79rem;content:counter(step,decimal-leading-zero);color:var(--blue);
+  font:500 .8rem/1.5 var(--font-code);border-bottom:1px solid var(--blue)
+}
+.tl-stack {border-top:1px solid var(--line);padding-top:1.2rem;display:grid;gap:.45rem}
+.tl-stack .project-label {text-transform:none;letter-spacing:0;font-size:.96rem;line-height:1.5;color:hsl(var(--foreground))}
+.tl-article #delivery dl div {border-top:1px solid var(--line);padding-top:.8rem}
+.tl-article #delivery dl dd {color:var(--blue)}
+@media screen and (min-width:50rem) {
+  .tl-article details .tl-analysis {padding-left:3rem}
+  .tl-stack {grid-template-columns:26% 1fr}
+  .tl-stack h3 {grid-row:span 2}
+  .tl-article .tl-article-intro h2 {font-size:clamp(2.4rem,4vw,4.5rem);line-height:1.04;letter-spacing:-.055em}
+}
+@media screen and (min-width:64rem) {
+  .tl-article .project-section {padding-block:4.5rem;font-size:1.052rem}
+  .tl-article nav {max-height:calc(100svh - var(--header-height) - 3rem);overflow:auto}
+}
+@media print {
+  .tl-article .project-section h2 {font-size:18pt}
+  .tl-article .tl-analysis,.tl-article .tl-analysis dl {gap:.7rem}
+  .tl-article :is(summary,h2,h3,dt) {break-after:avoid}
+  .tl-article summary::after {content:none}
+  .tl-article :is(dd,li,.tl-risk,.tl-result) {break-inside:avoid}
+}

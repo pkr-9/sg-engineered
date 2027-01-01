@@ -1,0 +1,83 @@
+.project-page {
+  @apply mx-auto w-full max-w-6xl px-5 pb-16 pt-28 sm:px-8 sm:pt-32 lg:pb-24;
+  overflow-wrap: anywhere;
+}
+
+.project-page h1 {
+  @apply text-balance text-display font-bold;
+}
+
+.project-page h2, .project-page .project-name {
+  @apply text-balance text-2xl font-semibold tracking-tight sm:text-3xl;
+}
+
+.project-page h3 {
+  @apply text-lg font-semibold leading-snug;
+}
+
+.project-page p, .project-page dd {
+  @apply leading-relaxed text-muted-foreground;
+}
+
+.project-page .project-label {
+  @apply font-mono text-label font-semibold text-primary;
+}
+
+.project-page .project-link {
+  @apply inline-flex items-center gap-2 font-medium underline decoration-primary/60 underline-offset-4 hover:decoration-current;
+}
+
+.project-page .project-section {
+  @apply space-y-6 border-t border-border py-9 sm:py-12;
+}
+
+.project-page .project-section.grid {
+  @apply space-y-0 gap-y-6;
+}
+
+.project-page .project-panel {
+  @apply rounded-panel border border-border bg-card/95 p-panel;
+}
+
+.project-page .project-list {
+  @apply list-disc space-y-2 pl-5 leading-relaxed text-muted-foreground marker:text-primary;
+}
+
+.project-page details {
+  @apply border-b border-border last:border-b-0;
+}
+
+.project-page summary {
+  @apply cursor-pointer py-5 font-semibold leading-snug marker:text-primary;
+}
+
+.project-page details[open] > summary {
+  @apply mb-2 text-primary;
+}
+
+/* Direct workflow links also identify their disclosure before scripts load. */
+[data-environment="professional"] :is(#features, #engineering) details:target > summary {
+  @apply text-primary underline underline-offset-4;
+}
+
+.project-page :target {
+  scroll-margin-top: 1.5rem;
+}
+
+.project-page article:target {
+  @apply ring-2 ring-ring ring-offset-4 ring-offset-background;
+}
+
+@media print {
+  .project-page nav, .project-page .project-actions {
+    display: none;
+  }
+
+  .project-page {
+    padding: 0;
+  }
+
+  .project-page details::details-content {
+    content-visibility: visible;
+  }
+}

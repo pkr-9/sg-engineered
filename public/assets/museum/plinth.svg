@@ -1,0 +1,44 @@
+<svg viewBox="0 0 440 340" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="base">
+      <stop stop-color="#080907"/>
+      <stop offset=".14" stop-color="#363630"/>
+      <stop offset=".22" stop-color="#292823"/>
+      <stop offset=".54" stop-color="#171815"/>
+      <stop offset=".76" stop-color="#24231d"/>
+      <stop offset=".95" stop-color="#12120f"/>
+      <stop offset="1" stop-color="#060706"/>
+    </linearGradient>
+    <linearGradient id="gold">
+      <stop stop-color="#5c4833"/><stop offset=".13" stop-color="#deac71"/>
+      <stop offset=".22" stop-color="#ffecc4"/><stop offset=".36" stop-color="#a07440"/>
+      <stop offset=".64" stop-color="#715033"/><stop offset=".83" stop-color="#d7a05e"/>
+      <stop offset="1" stop-color="#4f351c"/>
+    </linearGradient>
+    <linearGradient id="stone" x2="0" y2="1">
+      <stop stop-color="#252620"/><stop offset=".25" stop-color="#44443c"/>
+      <stop offset=".72" stop-color="#36352e"/><stop offset="1" stop-color="#55524a"/>
+    </linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#090804" stop-opacity=".95"/>
+      <stop offset=".65" stop-color="#0b0906" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#0b0906" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="fluting" width="3" height="4" patternUnits="userSpaceOnUse">
+      <path stroke="#dfd6b7" stroke-opacity=".12" d="M1 0v4"/>
+      <path stroke="#020302" stroke-opacity=".5" d="M2 0v4"/>
+    </pattern>
+  </defs>
+  <ellipse cx="220" cy="295" rx="203" ry="43" fill="url(#shadow)"/>
+  <path d="M75 277h290v11a145 28 0 0 1-290 0Z" fill="url(#base)"/>
+  <path d="M69 272h302v11a151 29 0 0 1-302 0Z" fill="url(#gold)"/>
+  <path d="M69 250h302v31a151 29 0 0 1-302 0Z" fill="url(#base)"/>
+  <path d="M70 259a150 29 0 0 0 300 0v19a150 29 0 0 1-300 0Z" fill="url(#fluting)"/>
+  <path d="M69 250a151 29 0 0 0 302 0v5a151 29 0 0 1-302 0Z" fill="url(#gold)"/>
+  <ellipse cx="220" cy="250" rx="151" ry="29" fill="url(#stone)" stroke="#d2b182"/>
+  <ellipse cx="220" cy="250" rx="139" ry="25" fill="none" stroke="#f6d9a3" stroke-opacity=".55"/>
+  <ellipse cx="220" cy="248" rx="125" ry="21" fill="url(#shadow)"/>
+  <rect x="193" y="283" width="54" height="26" rx="2" fill="#161612"/>
+  <rect x="195" y="285" width="50" height="22" rx="1" fill="none" stroke="#bc9361"/>
+  <path d="M199 296h3m36 0h3" stroke="#ebc48f" stroke-width="2"/>
+</svg>

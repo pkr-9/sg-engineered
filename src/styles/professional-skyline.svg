@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 176" fill="none" stroke="white" stroke-linejoin="round">
+  <defs>
+    <pattern id="floors" width="6" height="7" patternUnits="userSpaceOnUse">
+      <path d="M0 0H6M1 0V7" stroke-width=".7"/>
+    </pattern>
+    <pattern id="glass" width="4.5" height="15" patternUnits="userSpaceOnUse">
+      <path d="M0 0H5M1 0V15" stroke-width=".8"/>
+    </pattern>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(42)">
+      <path d="M0 0V5"/>
+    </pattern>
+    <pattern id="lattice" width="11" height="11" patternUnits="userSpaceOnUse" x="502" y="42">
+      <path d="M0 0H11L0 11H11Z"/>
+    </pattern>
+    <g id="cross">
+      <path d="M-5 0H5M0-5V5"/>
+      <circle r="2"/>
+    </g>
+    <g id="deck">
+      <path d="M0 0l18-7 50 8-17 7zM0 0v3l51 8 17-7V1M51 8v3"/>
+    </g>
+    <path id="pillar" d="M0 0v22m1.5-22v22"/>
+    <g id="pier">
+      <path d="M-6 0h12l-2-24h-8zM-10 0h20"/>
+    </g>
+  </defs>
+
+  <!-- Elevation guides -->
+  <g opacity=".48" stroke-width=".8">
+    <path d="M45 88H612M184 42h407M76 115h554M137 12v164M287 12v164M372 20v156M590 18v158" stroke-dasharray="4 6"/>
+    <path d="M70 164h529M247 125H608M196 64h344M193 28h153M556 24h40M588 43h17"/>
+    <path d="M569 74V43m0-7v-9m0 54v63m-5-97 5-5 5 5m-10 93 5 5 5-5"/>
+    <use href="#cross" x="137" y="88"/><use href="#cross" x="590" y="88"/>
+    <use href="#cross" x="372" y="42"/><use href="#cross" x="287" y="28"/>
+    <use href="#cross" x="569" y="115"/>
+  </g>
+  <path d="M2 175H638M33 169H95M571 169h45m-380 0h22M149 166h30"/>
+  <!-- Cable-stayed bridge -->
+  <g stroke-width="1.25">
+    <path d="M0 148h232m-222 4h222m-200 3h200"/>
+    <path d="M120 175l13-96 3-7 3 7 13 96M126 175l10-71 10 71m-15-52h10m-11 6h12M136 72V58"/>
+    <path d="M55 148l6-44h3l5 44m-10 0 3-33 4 33"/>
+    <use href="#pier" x="63" y="175"/><use href="#pier" x="196" y="175"/>
+  </g>
+  <g stroke-width=".85" opacity=".76">
+    <path d="M4 148l57-43m-44 43 43-36m-30 36 29-29m-16 29 15-22M64 105l39 43m-38-35 26 35m-25-27 13 27"/>
+    <path d="M34 148l99-69m-85 69 84-61m-70 61 69-53m-55 53 54-45m-40 45 39-37m-25 37 24-29"/>
+    <path d="M139 79l96 69m-95-61 81 61m-80-53 66 53m-65-45 51 45m-50-37 36 37m-35-29 21 29"/>
+    <path d="M19 143h14v5m40-5h18m93 0h44m-109-1v6m34-6v6"/>
+  </g>
+
+  <!-- Glass towers and the stepped edge of the site -->
+  <path d="M186 127v-14l15-4 13 4v31m-13-35v27m14-19h9V94l19-6 18 6v70" opacity=".7"/>
+  <path d="M224 139V94l19-6v76m-35-53v-9m7 15v14m39-39v-8m-2 8V73" opacity=".7"/>
+  <path d="M224 137V94l19-6v60zM244 91l16 4v67h-16z" fill="url(#glass)" stroke="none" opacity=".5"/>
+  <path d="M233 175v-27l29-5M262 175V53l25-20 39 12v130M262 53l25 7 39-15M287 33v142m-20-125V36l17-8 23 5v6M284 28V6m-7 25V18M321 43V24"/>
+  <path d="M265 56l19 6v105h-19z" fill="url(#hatch)" opacity=".66"/>
+  <path d="M291 64l31-13v116h-31z" fill="url(#glass)" opacity=".82"/>
+  <path d="M300 56v116m14-122v122M262 76l25 7 39-16m-64 52 25 8 39-16"/>
+  <path d="M326 103l22-11 19 6v77M348 92v83m-17-74V76l7-3 17 4v17M337 73V60"/>
+  <path d="M329 106l16-8v71h-16zm21-9 13 4v68h-13z" opacity=".75" fill="url(#floors)"/>
+  <path d="M367 127l12-5 13 4v49m-13-53v53m-8-47v42m4-44v44m9-44v44m4-44v44M392 138h10v37m-5-37v37"/>
+  <path d="M520 175v-57l16-5 12 4v58M536 113v60m12-41h9v43m0-34 17-4 20 3v35m-20-38v38m20-19h21v19m-9-19v-10" opacity=".8"/>
+  <path d="M520 175v-57l16-5v62zm38 0v-34l16-4v38zm19-35 15 2v33h-15z" fill="url(#floors)" opacity=".55"/>
+
+  <!-- Crane and floor slabs -->
+  <path d="M502 175V53h11v122" fill="url(#lattice)" stroke-width=".85"/>
+  <path d="M496 175V146l6-15m17 44v-29l-6-15M497 57h21V42h-21zm-13-3V42h12v12zM489 54V42M501 42l6-37 7 37zM507 5l-129 37m129-37-63 37m63-37 60 37M501 36l11-12m-10 0 11 12"/>
+  <path d="M366 42h217v-8H401zM370 41l31-7 8 8 9-8 9 8 9-8 9 8 9-8 9 8 9-8 9 8 9-8 9 8 9-8 9 8 9-8 9 8 9-8 9 8 9-8 9 8 9-8"/>
+  <path d="M544 42v11h36V42z" fill="url(#hatch)"/>
+  <path d="M400 43v4h12v-4m-8 4v29l2 4 2-4V47m-2 33v3q4 6-2 6l-2-2M405 89l-11 10m11-10 12 10m-25 0h28v4h-28z"/>
+  <g stroke-width=".9">
+    <use href="#deck" x="425" y="91"/><use href="#deck" x="425" y="113"/>
+    <use href="#deck" x="425" y="135"/><use href="#deck" x="425" y="157"/>
+    <path d="M425 91V76m5 13V78m13 6V65m14 21V69m14 21V74m20 18V78m-2 15V77"/>
+    <path d="M425 93v82m18-88v88m16-76v76m17-73v73m17-81v81m-58-79v79m51-78v78"/>
+    <use href="#pillar" x="473" y="102"/><use href="#pillar" x="473" y="124"/>
+    <use href="#pillar" x="473" y="146"/>
+  </g>
+</svg>

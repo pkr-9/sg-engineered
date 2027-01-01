@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Engineering Universe · renderer validation</title>
+<style>
+body{margin:0;color:white;background:#0a1111;font:20px system-ui}
+#test{position:fixed;inset:0;pointer-events:none}
+section{position:relative;height:100vh;box-sizing:border-box;padding:4vw}
+span{background:#081112cf;padding:.6rem;border-left:3px solid #35d69b}
+</style>
+<div id="test"></div>
+<main>
+<section id="bay0"><span>01 / Hexagonal assembly</span> <button id="inspect" onclick="this.textContent='Selected'">Inspect</button></section>
+<section id="bay1"><span>02 / Bronze assembly</span></section>
+<section id="bay2"><span>03 / Octagonal assembly</span></section>
+</main>
+<script type="module">
+import { createRoot } from "react-dom/client";
+import {createElement} from "react";
+import Engine from "/src/graphics/Engine.tsx";
+import {build} from "/src/graphics/probe.ts";
+createRoot(document.getElementById("test")).render(createElement(Engine,{build,id:"facility",light:false,ready:()=>{}}));
+</script>
+</html>

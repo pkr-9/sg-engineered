@@ -1,0 +1,36 @@
+@import "./atlas.css";
+@import "./studio.css";
+#universe {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  visibility: hidden;
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  html[data-world] #universe { visibility: visible; }
+  html[data-world] .environment-art { visibility: hidden; }
+  #universe::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg,hsl(var(--background) / .995) 0%,hsl(var(--background) / .925) 34%,hsl(var(--background) / .65) 46%,transparent 66%),
+      linear-gradient(to top,hsl(var(--background) / .6),transparent 20%);
+  }
+  [data-world] body:has([data-ray]) { cursor: pointer; }
+  [data-world] footer { background-color:hsl(var(--background)); }
+  [data-world] #universe {contain:strict}
+}
+@media (max-width: 919px) {
+  [data-world] :is(.tl-page,.personal-index,.ft-page) > nav[aria-label=Breadcrumb] {background:hsl(var(--background)/.9);padding:.4rem}
+  #universe::after {
+    background: linear-gradient(to bottom,hsl(var(--background) / .25),transparent 18% 38%,hsl(var(--background) / .94) 62%,hsl(var(--background)));
+  }
+}
+@media screen and (max-width:919px) and (min-aspect-ratio: 122/100) {
+  :root {--phone-stage:60svh}
+  html[data-world] .museum .museum-heading,html[data-world] .contact-page .contact-intro,
+  html[data-world] :is(.ft-intro,.professional-heading,.sgos-heading) {margin-top:var(--phone-stage)}
+  html[data-world] .tl-page > nav[aria-label=Breadcrumb] {margin-bottom:var(--phone-stage)}
+  html[data-world] #universe::after {background:linear-gradient(transparent 60%,hsl(var(--background)) 90%)}
+}

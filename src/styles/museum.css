@@ -1,0 +1,308 @@
+.museum {
+  --wall: #dbcfbb;
+  --stage-edge: rgb(79 51 22 / .28);
+  --lamp: rgb(255 250 227 / .92);
+  --light-pool: rgb(255 239 193 / .76);
+  --floor: #b9a688;
+  --trim: hsl(var(--border));
+  --bronze: hsl(var(--ink));
+  --caption-inset: clamp(1.125rem, 1.8vw, 1.65rem);
+  padding-top: var(--header-height);
+  padding-bottom: 1rem;
+}
+.dark .museum {
+  --wall: #23221e;
+  --stage-edge: rgb(0 0 0 / .68);
+  --lamp: rgb(255 217 151 / .46);
+  --light-pool: rgb(251 202 133 / .32);
+  --floor: #40372a;
+}
+
+.museum-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  padding-top: clamp(2rem, 4vw, 3.75rem);
+}
+.museum-heading h1 {
+  font-family: var(--font-editorial);
+  font-size: clamp(2.65rem, 4.65vw, 4.25rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -.048em;
+  text-wrap: balance;
+}
+.museum-heading h1 span { color: var(--bronze); }
+.resume-actions, .museum-index, .exhibit .project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.resume-actions {
+  gap: .5rem 1.25rem;
+  position: relative;
+}
+.resume-actions a, .museum-index a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-height: 2.75rem;
+  font-size: .875rem;
+  font-weight: 550;
+  transition: color var(--duration-fast);
+}
+.resume-actions a:hover, .museum-index a:hover {
+  color: var(--bronze);
+  text-decoration: underline;
+  text-underline-offset: .35rem;
+}
+.resume-actions svg, .museum-index svg {
+  width: 1rem;
+  height: 1rem;
+  color: var(--bronze);
+}
+.resume-actions p { flex-basis: 100%; }
+.museum-index {
+  counter-reset: room;
+  margin-block: 1.1rem 1.55rem;
+  gap: .5rem clamp(1rem, 3vw, 3rem);
+  color: hsl(var(--muted-foreground));
+}
+.museum-index a::before {
+  counter-increment: room;
+  content: counter(room, decimal-leading-zero);
+  font: 500 .75rem var(--font-code);
+  color: var(--bronze);
+  margin-right: .15rem;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  row-gap: 2.75rem;
+  counter-reset: exhibit;
+}
+.exhibit {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  counter-increment: exhibit;
+}
+.exhibit > :not(.gallery-stage) { margin-inline: var(--caption-inset); }
+.exhibit + .exhibit { box-shadow: inset 1px 0 var(--trim); }
+
+/* Each bay shares its neighbours' floor line and the same projection
+   for the display base and the three separate sculpture drawings. */
+.gallery-stage {
+  display: block;
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 440 / 340;
+  overflow: hidden;
+  background-color: var(--wall);
+  background-image:
+    linear-gradient(90deg, var(--stage-edge), transparent 2%, transparent 98%, var(--stage-edge)),
+    repeating-linear-gradient(90deg, transparent 0 5px, rgb(16 12 5 / .06) 5px 6px, rgb(255 247 221 / .03) 6px 7px),
+    linear-gradient(180deg, var(--stage-edge), transparent 24%, transparent 58%, var(--stage-edge) 74%);
+}
+.gallery-stage:focus-visible { z-index: 1; outline-offset: -4px; }
+.gallery-lettering {
+  position: absolute;
+  inset: 0 12% 16%;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font: 600 clamp(1.2rem, 2vw, 2rem)/1.2 var(--font-editorial);
+}
+.gallery-stage::before {
+  content: "";
+  position: absolute;
+  inset: 69% 0 0;
+  border-top: 1px solid var(--stage-edge);
+  background:
+    radial-gradient(ellipse 70% 84% at 50% 4%, var(--light-pool), transparent),
+    linear-gradient(to top, hsl(var(--background)), transparent 95%),
+    var(--floor);
+}
+.gallery-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2.5%;
+  box-shadow: 0 4px 14px rgb(0 0 0 / .45);
+  background: linear-gradient(#4c4538, #15140f 50%, #594830 75%, #12120e);
+}
+.gallery-light {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 16% 27% at 50% 0, var(--lamp), transparent),
+    radial-gradient(ellipse 52% 67% at 50% 49%, var(--light-pool), transparent),
+    conic-gradient(from 123deg at 50% 0%, transparent, var(--lamp) 56deg, transparent 114deg);
+  opacity: .7;
+  transition: opacity var(--duration-normal) var(--ease-standard);
+}
+.gallery-light::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 2.3%;
+  left: 45%;
+  width: 10%;
+  height: 1%;
+  border-radius: 50%;
+  background: #fff8dc;
+  box-shadow: 0 0 4px #ffc973, 0 6px 18px 4px #ffc973;
+}
+.gallery-stage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  object-fit: contain;
+}
+.sculpture {
+  filter: drop-shadow(0 7px 6px rgb(15 10 3 / .36));
+  transform-origin: 50% 74%;
+  transition: transform .45s var(--ease-standard);
+}
+.plaque {
+  position: absolute;
+  left: 50%;
+  top: 87.06%;
+  transform: translate(-50%, -50%);
+  color: #f4cd94;
+  font: 500 clamp(.6rem, .83vw, .8rem)/1 var(--font-code);
+  letter-spacing: .06em;
+}
+.plaque::after { content: counter(exhibit, decimal-leading-zero); }
+.exhibit:focus-within .gallery-light { opacity: 1; }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .gallery-stage .spatial-scene[data-ready] { filter: drop-shadow(0 8px 8px rgb(15 10 3 / .39)); }
+  .gallery-stage .spatial-scene[data-ready] ~ :is(img, .gallery-lettering) { opacity: 0; }
+  .gallery-stage .spatial-scene[data-ready] ~ .plaque { top: 87.5%; }
+}
+@media (hover: hover) {
+  .exhibit:hover .gallery-light { opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .exhibit:focus-within .sculpture { transform: translateY(-2.5%) scale(1.025); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .exhibit:hover .sculpture { transform: translateY(-2.5%) scale(1.025); }
+}
+
+.exhibit-credit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem .65rem;
+  align-items: center;
+  margin-top: 1.1rem;
+  color: var(--bronze);
+  font: 500 .75rem/1.6 var(--font-code);
+}
+.exhibit-credit span + span {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  color: hsl(var(--muted-foreground));
+}
+.exhibit-credit span + span::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--bronze);
+}
+.exhibit h2 {
+  margin-block: .5rem .8rem;
+  font: 650 clamp(1.35rem, 1.9vw, 1.72rem)/1.2 var(--font-display);
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+.exhibit-description {
+  font-size: .95rem;
+  line-height: 1.7;
+  color: hsl(var(--muted-foreground));
+}
+.exhibit .project-actions { gap: .65rem; padding-block: 1.55rem; }
+.exhibit .project-actions a { min-height: 2.75rem; padding-inline: .95rem; }
+.exhibit-notes { align-self: start; width: calc(100% - var(--caption-inset) * 2); border-top: 1px solid var(--trim); }
+.exhibit-notes summary {
+  display: flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  font-size: .875rem;
+  font-weight: 500;
+}
+.exhibit-notes summary::-webkit-details-marker { display: none; }
+.exhibit-notes summary:hover { color: var(--bronze); }
+.exhibit-notes summary svg { width: 1rem; height: 1rem; color: var(--bronze); }
+.exhibit-notes[open] summary svg { transform: rotate(45deg); }
+.exhibit-notes h3 { margin-top: .5rem; font: 600 1.15rem/1.35 var(--font-display); }
+.exhibit-notes p, .exhibit-notes ul { margin-top: .65rem; color: hsl(var(--muted-foreground)); font-size: .9rem; line-height: 1.7; }
+.exhibit-notes figure { margin-top: 1rem; }
+.exhibit-notes li { padding-block: .25rem; border-bottom: 1px solid var(--trim); }
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 64rem) {
+    .gallery { row-gap: 0; }
+    .exhibit { display: grid; grid-row: span 6; grid-template-rows: subgrid; }
+    .exhibit .project-actions { align-self: start; }
+  }
+}
+
+@media (max-width: 77rem) {
+  .museum-heading h1 { font-size: clamp(2.4rem, 4.25vw, 3.375rem); }
+  .exhibit .project-actions a { font-size: .8125rem; padding-inline: .75rem; }
+}
+@media (min-width: 64rem) and (max-width: 72rem) {
+  .museum { --caption-inset: 1rem; }
+}
+@media (max-width: 63.999rem) {
+  .museum-heading { flex-direction: column; text-align: center; gap: .75rem; }
+  .museum-index, .resume-actions { justify-content: center; }
+  .museum-index { gap: .25rem 1.5rem; margin-block: .85rem 1.35rem; }
+  .museum-index a { font-size: .8125rem; }
+  .gallery { grid-template-columns: 1fr; max-width: 46rem; }
+  .exhibit + .exhibit { box-shadow: none; }
+  .exhibit > :not(.gallery-stage) { margin-inline: 0; }
+  .exhibit h2 { font-size: clamp(1.5rem, 4.65vw, 2rem); }
+  .exhibit .project-actions a { font-size: .875rem; }
+  .exhibit-notes { width: 100%; }
+  .plaque { font-size: clamp(.65rem, 2.8vw, 1rem); }
+}
+@media (min-width: 42rem) and (max-width: 63.999rem) {
+  .exhibit { display: grid; grid-template-columns: 44% 1fr; column-gap: 1.75rem; align-content: start; }
+  .gallery-stage { grid-column: 1; grid-row: 1 / span 4; align-self: start; }
+  .exhibit > :not(.gallery-stage) { grid-column: 2; }
+  .exhibit-credit { margin-top: 0; }
+  .exhibit h2 { font-size: 1.5rem; }
+  .plaque { font-size: .625rem; }
+  .exhibit .project-actions { padding-block: 1rem; }
+}
+@media (max-width: 41.999rem) {
+  .museum-heading h1 { font-size: clamp(2.125rem, 8.9vw, 3.25rem); }
+  .museum-index {
+    display: grid;
+    grid-template-columns: 1fr;
+    margin-block: .5rem 1.375rem;
+    gap: 0;
+    border-top: 1px solid var(--trim);
+  }
+  .museum-index a { justify-content: flex-start; border-bottom: 1px solid var(--trim); }
+  .museum-index svg { margin-left: auto; }
+  .resume-actions { gap: .125rem 1rem; }
+  .resume-actions a { font-size: .8125rem; gap: .375rem; }
+  .exhibit .project-actions { gap: .5rem; }
+  .exhibit .project-actions a { font-size: .8125rem; padding-inline: .7rem; }
+}
+@media (max-width: 21rem), (min-width: 64rem) and (max-width: 72rem) {
+  .exhibit .project-actions { gap: .5rem; }
+  .exhibit .project-actions a { padding-inline: .5rem; gap: .375rem; }
+}

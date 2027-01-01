@@ -1,0 +1,24 @@
+@media screen {
+  [data-world=museum] .museum-heading {display:grid;gap:2rem}
+  [data-world=museum] .museum-heading h1 {font-size:clamp(2.7rem,5.5vw,5.7rem)}
+  [data-world=museum] .museum-index {margin-block:1.75rem 12svh}
+  [data-world=museum] .gallery {display:block}
+  [data-world=museum] .exhibit {display:flex;justify-content:center;min-height:98svh;box-shadow:none;--caption-inset:0px}
+  [data-world=museum] .exhibit h2 {font:600 clamp(2rem,3.7vw,4rem)/1.08 var(--font-editorial);letter-spacing:-.04em}
+  [data-world=museum] .gallery-stage {width:fit-content;aspect-ratio:auto;background:none;color:var(--bronze);margin-bottom:1.4rem;overflow:visible}
+  [data-world=museum] .gallery-stage > * {display:none}
+  [data-world=museum] .gallery-stage::before {display:none}
+  [data-world=museum] .gallery-stage::after {content:"EXHIBIT  /  " counter(exhibit,decimal-leading-zero) "  ↗";position:static;background:none;font:500 .86rem/2.9rem var(--font-code);letter-spacing:.14em}
+  [data-world=museum] .collection {position:relative;background:hsl(var(--background));padding-block:4rem}
+}
+@media screen and (min-width:920px) {
+  [data-world=museum] :is(.museum-heading,.museum-index) {padding-right:min(48%,40rem)}
+  [data-world=museum] .museum-heading {padding-top:15svh}
+  [data-world=museum] .exhibit {width:44%}
+}
+@media screen and (max-width:919px) {
+  [data-world=museum] .museum-heading {margin-top:39svh}
+  [data-world=museum] .exhibit {padding:1.4rem;margin-block:48svh 20svh;min-height:0;scroll-margin-top:48svh;background:hsl(var(--background)/.96)}
+  [data-world=museum] .museum :is(.resume-actions,.museum-index) {justify-content:center}
+  [data-world=museum] .museum-heading {text-align:center}
+}

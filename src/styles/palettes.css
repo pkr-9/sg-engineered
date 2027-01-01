@@ -1,0 +1,140 @@
+/* HSL channels support Tailwind opacity utilities. Ink is the text-safe accent. */
+/* cinematic · #F2F6F3 / #087F5B */
+:root {
+  --background: 135 18.18% 95.69%;
+  --primary: 161.85 88.15% 26.47%;
+  --foreground: 160.8 42.37% 11.57%;
+  --ambient: 150 39.53% 83.14%;
+  --ink: 161.36 83.74% 24.12%;
+  --card: 120 20% 99.02%;
+  --secondary: 146.25 34.78% 90.98%;
+  --muted-foreground: 159 12.35% 31.76%;
+  --border: 145.71 7.07% 80.59%;
+  --input: 157.5 6.35% 49.41%;
+}
+
+/* cinematic · #0A1111 / #35D69B */
+:root.dark {
+  --background: 180 25.93% 5.29%;
+  --primary: 158.01 66.26% 52.35%;
+  --foreground: 165 13.33% 94.12%;
+  --ambient: 157.5 43.24% 14.51%;
+  --ink: 158.01 66.26% 52.35%;
+  --card: 164 34.88% 8.43%;
+  --secondary: 162 38.46% 10.2%;
+  --muted-foreground: 180 2.7% 70.98%;
+  --border: 180 7.07% 19.41%;
+  --input: 170 2.5% 47.06%;
+}
+
+/* museum · #F5EFE5 / #8B5E34 */
+:root[data-environment="museum"] {
+  --background: 37.5 44.44% 92.94%;
+  --primary: 28.97 45.55% 37.45%;
+  --foreground: 28.7 31.51% 14.31%;
+  --ambient: 34.29 52.83% 79.22%;
+  --ink: 28.83 45.03% 33.53%;
+  --card: 30 50% 98.43%;
+  --secondary: 34.84 49.21% 87.65%;
+  --muted-foreground: 31.43 12.43% 33.14%;
+  --border: 33.33 16.67% 78.82%;
+  --input: 30 7.87% 49.8%;
+}
+
+/* museum · #161714 / #E8B77B */
+:root[data-environment="museum"].dark {
+  --background: 80 6.98% 8.43%;
+  --primary: 33.03 70.32% 69.61%;
+  --foreground: 39.13 48.94% 90.78%;
+  --ambient: 44.21 15.97% 23.33%;
+  --ink: 33.03 70.32% 69.61%;
+  --card: 51.43 10.45% 13.14%;
+  --secondary: 49.09 13.25% 16.27%;
+  --muted-foreground: 40 11.54% 69.41%;
+  --border: 60 4.59% 21.37%;
+  --input: 45 5% 47.06%;
+}
+
+/* professional · #EEF4FC / #1764A5 */
+:root[data-environment="professional"] {
+  --background: 214.29 70% 96.08%;
+  --primary: 207.46 75.53% 36.86%;
+  --foreground: 210.59 58.62% 17.06%;
+  --ambient: 208.09 66.2% 86.08%;
+  --ink: 207.87 74.27% 33.53%;
+  --card: 200 60% 99.02%;
+  --secondary: 211.11 69.23% 92.35%;
+  --muted-foreground: 211.43 22.83% 36.08%;
+  --border: 211.43 22.58% 81.76%;
+  --input: 211.76 14.05% 52.55%;
+}
+
+/* professional · #0B1320 / #77C9FF */
+:root[data-environment="professional"].dark {
+  --background: 217.14 48.84% 8.43%;
+  --primary: 203.82 100% 73.33%;
+  --foreground: 218.18 100% 95.69%;
+  --ambient: 210 53.06% 19.22%;
+  --ink: 203.82 100% 73.33%;
+  --card: 212.9 50.82% 11.96%;
+  --secondary: 211.58 52.78% 14.12%;
+  --muted-foreground: 218.18 15.94% 72.94%;
+  --border: 217.14 18.26% 22.55%;
+  --input: 218.18 8.73% 49.41%;
+}
+
+/* personal · #F0F1FA / #5145B5 */
+:root[data-environment="personal"] {
+  --background: 234 50% 96.08%;
+  --primary: 246.43 44.8% 49.02%;
+  --foreground: 248.28 31.18% 18.24%;
+  --ambient: 246.67 66.67% 89.41%;
+  --ink: 246.12 43.75% 43.92%;
+  --card: 240 50% 99.22%;
+  --secondary: 243.16 57.58% 93.53%;
+  --muted-foreground: 247.5 12.77% 36.86%;
+  --border: 240 14.29% 82.16%;
+  --input: 246 8.4% 53.33%;
+}
+
+/* personal · #101322 / #A9BAFF */
+:root[data-environment="personal"].dark {
+  --background: 230 36% 9.8%;
+  --primary: 228.14 100% 83.14%;
+  --foreground: 222.35 73.91% 95.49%;
+  --ambient: 236.25 33.33% 28.24%;
+  --ink: 228.14 100% 83.14%;
+  --card: 233.57 35% 15.69%;
+  --secondary: 234.71 34% 19.61%;
+  --muted-foreground: 222.35 12.41% 73.14%;
+  --border: 230 15% 23.53%;
+  --input: 225.88 6.67% 50%;
+}
+
+/* contact · #FBF1EA / #A04D2D */
+:root[data-environment="contact"] {
+  --background: 24.71 68% 95.1%;
+  --primary: 16.7 56.1% 40.2%;
+  --foreground: 11.11 31.03% 17.06%;
+  --ambient: 22.22 75% 85.88%;
+  --ink: 16.8 54.35% 36.08%;
+  --card: 30 66.67% 98.82%;
+  --secondary: 23.23 72.09% 91.57%;
+  --muted-foreground: 12 13.66% 35.88%;
+  --border: 22.11 19.59% 80.98%;
+  --input: 16.36 9.02% 52.16%;
+}
+
+/* contact · #191419 / #FFB276 */
+:root[data-environment="contact"].dark {
+  --background: 300 11.11% 8.82%;
+  --primary: 26.28 100% 73.14%;
+  --foreground: 38.18 35.48% 93.92%;
+  --ambient: 330 26.87% 26.27%;
+  --ink: 26.28 100% 73.14%;
+  --card: 324 20.55% 14.31%;
+  --secondary: 327.27 23.91% 18.04%;
+  --muted-foreground: 30 5.63% 72.16%;
+  --border: 324 4.35% 22.55%;
+  --input: 12 1.99% 49.22%;
+}

@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState } from "react";
+import { syncBrowserColor } from "@/hooks/use-environment";
 
 type Theme = "dark" | "light" | "system";
 
@@ -13,43 +14,53 @@ type ThemeProviderState = {
   setTheme: (theme: Theme) => void;
 };
 
-const initialState: ThemeProviderState = {
-  theme: "light", // Default set to light
-  setTheme: () => null,
-};
-
-const ThemeProviderContext = createContext<ThemeProviderState>(initialState);
+const ThemeProviderContext = createContext<ThemeProviderState | undefined>(undefined);
 
 export function ThemeProvider({
   children,
-  defaultTheme = "light",
+  defaultTheme = "dark",
   storageKey = "vite-ui-theme",
 }: ThemeProviderProps) {
-  const [theme, setTheme] = useState<Theme>(
-    () => (localStorage.getItem(storageKey) as Theme) || defaultTheme
-  );
+  const [theme, setTheme] = useState<Theme | null>(null);
 
   useEffect(() => {
-    const root = window.document.documentElement;
-    root.classList.remove("light", "dark");
-
-    if (theme === "system") {
-      const systemTheme = window.matchMedia("(prefers-color-scheme: dark)")
-        .matches
-        ? "dark"
-        : "light";
-      root.classList.add(systemTheme);
-      return;
+    try {
+      const stored = localStorage.getItem(storageKey);
+      if (stored === "light" || stored === "dark" || stored === "system") {
+        setTheme(stored);
+        return;
+      }
+    } catch {
+      // Storage may be disabled. The preference still works for this visit.
     }
+    setTheme(defaultTheme);
+  }, [storageKey, defaultTheme]);
 
-    root.classList.add(theme);
+  useEffect(() => {
+    if (!theme) return;
+    const preference = window.matchMedia("(prefers-color-scheme: dark)");
+    const update = () => {
+      const dark = theme === "system" ? preference.matches : theme === "dark";
+      document.documentElement.classList.toggle("dark", dark);
+      document.documentElement.classList.toggle("light", !dark);
+      syncBrowserColor();
+    };
+    update();
+    if (theme === "system") {
+      preference.addEventListener("change", update);
+      return () => preference.removeEventListener("change", update);
+    }
   }, [theme]);
 
   const value = {
-    theme,
+    theme: theme ?? defaultTheme,
     setTheme: (theme: Theme) => {
-      localStorage.setItem(storageKey, theme);
       setTheme(theme);
+      try {
+        localStorage.setItem(storageKey, theme);
+      } catch {
+        // Browsing with storage blocked.
+      }
     },
   };
 

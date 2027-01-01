@@ -1,4 +1,4 @@
-export type ProjectCategory = "industrial" | "personal";
+export type LegacyProjectCategory = "industrial" | "personal";
 
 export type ProjectLinks = {
     live?: string;
@@ -6,31 +6,6 @@ export type ProjectLinks = {
     repo?: string;
     caseStudy?: string;
 };
-
-export type MajorProject = {
-    id: string;
-    title: string;
-    type: string;
-    ownership: string;
-    company: string;
-    status: string;
-    description: string;
-    role: string;
-    highlights: string[];
-    techStack: string[];
-    imageUrl: string;
-    caseStudyUrl: string;
-    demoUrl?: string;
-    demoLabel?: string;
-    flag: boolean;
-    category: ProjectCategory;
-};
-
-export function getProjectCategoryLabel(project: Pick<MajorProject, "category">) {
-    return project.category === "industrial"
-        ? "Developed under Ashwamedh Motors Pvt. Ltd."
-        : "Personal project";
-}
 
 export type RecentIndustrialProject = {
     id: string;
@@ -66,160 +41,12 @@ export type AIProject = {
     impact: string;
     tools: string[];
     tags: string[];
-    category: ProjectCategory;
+    category: LegacyProjectCategory;
     links?: {
         demo?: string;
         repo?: string;
     };
 };
-
-// a tag will decide if it is industrial or personal :- this data is original
-export const majorProjects: MajorProject[] = [
-    {
-        id: "tenderlink-platform",
-        title: "TenderLink",
-        type: "Java & Spring Boot Tender Platform",
-        ownership: "Company Project",
-        company: "Ashwamedh Motors Pvt. Ltd.",
-        status: "Completed",
-        description:
-            "A Java and Spring Boot tender management platform with customer and staff portals, organization onboarding, tender discovery and tracking, secure document workflows, and subscription management.",
-        role:
-            "Built a modular Spring Boot backend, React and Next.js portals, REST API contracts, PostgreSQL schemas, and scoped authorization for tender and administrative workflows.",
-        highlights: [
-            "Built searchable tender discovery with saved searches, comparisons, bookmarks, and retained tender snapshots.",
-            "Implemented organization-scoped access, staff appointments, multi-factor authentication, and independent approval workflows.",
-            "Developed secure document review, human assessments, and shared cases for bid assistance and service delivery.",
-            "Integrated subscription and payment workflows, audit trails, and durable background jobs across customer and staff portals.",
-        ],
-        techStack: [
-            "Java 21",
-            "Spring Boot",
-            "Spring Security",
-            "REST APIs",
-            "PostgreSQL",
-            "Next.js",
-            "React",
-            "TypeScript",
-            "TanStack Query",
-            "Flyway",
-            "Docker",
-            "AWS",
-            "Nginx",
-        ],
-        imageUrl: "/assets/images/projects_snapshots/tenderlink.png",
-        caseStudyUrl: "/projects/tenderlink-platform",
-        demoUrl: "https://etenderlink.com/",
-        demoLabel: "get access",
-        flag: true,
-        category: "industrial",
-    },
-    {
-        id: "personal-finance-tracker-platform",
-        title: "Personal Finance Tracker",
-        type: "Java & React Finance Platform",
-        ownership: "Personal Project",
-        company: "Independent Project",
-        status: "Completed",
-        description:
-            "A finance management platform for individuals, households, and freelancers, combining private and shared workspaces, income and expense tracking, monthly budgets, and visual financial reports.",
-        role:
-            "Built a modular Spring Boot backend and independently deployable React frontend, including ledger calculations, idempotent commands, optimistic locking, workspace permissions, and automated tests.",
-        highlights: [
-            "Built personal, household, and freelance workspaces with membership controls and isolated financial data.",
-            "Implemented an exact-decimal ledger for income, expenses, refunds, account transfers, and reconciliation.",
-            "Developed monthly budgets, shared-expense settlements, invoice and TDS tracking, and scoped financial reports.",
-            "Added CSV imports with preview, duplicate detection, and undo, supported by automated tests, Flyway migrations, and application health checks.",
-        ],
-        techStack: [
-            "Java 21",
-            "Spring Boot",
-            "Spring Security",
-            "Spring Data JPA",
-            "PostgreSQL",
-            "React",
-            "TypeScript",
-            "Tailwind CSS",
-            "Redux Toolkit",
-            "RTK Query",
-            "Recharts",
-            "Flyway",
-            "JUnit",
-            "Vitest",
-            "Docker",
-        ],
-        imageUrl: "/assets/images/projects_snapshots/personal-finance.png",
-        caseStudyUrl: "/projects/personal-finance-tracker-platform",
-        demoUrl: "/contact",
-        demoLabel: "get access",
-        flag: true,
-        category: "personal",
-    },
-    // {
-    //     id: "sanjivani-shakti-foundation",
-    //     title: "Sanjivani Shakti Foundation",
-    //     type: "Full-Stack Multilingual NGO Platform",
-    //     ownership: "Company Project",
-    //     company: "Ashwamedh Motors Pvt. Ltd.",
-    //     status: "Deployed",
-    //     description: "A unified full-stack NGO platform with a multilingual public website, protected CMS, secure authentication, role-based authorization, internal API services, and database-driven content management.",
-    //     role:
-    //         "Worked on full-stack implementation, CMS workflows, authentication, authorization, database schema, validation, multilingual content support, and deployment support.",
-    //     demoUrl: "https://deelhub.xyz/en",
-    //     highlights: [
-    //         "Implemented multilingual support for Marathi, Hindi, and English.",
-    //         "Built protected CMS workflows and API integrations for content administration.",
-    //         "Implemented credential-based authentication and role-based authorization for protected workflows.",
-    //         "Designed PostgreSQL data models and validated content-management forms.",
-    //     ],
-    //     techStack: [
-    //         "Next.js",
-    //         "Tailwind CSS",
-    //         "next-intl",
-    //         "PostgreSQL",
-    //         "React Hook Form",
-    //         "Zod",
-    //         "Linux VPS",
-    //     ],
-    //     imageUrl: "/assets/images/projects_snapshots/sanjivani-shakti-foundation.png", // Placeholder
-    //     caseStudyUrl: "/industrial/tender-engine",
-    //     flag: true, // 1 - Visible
-    //     category: "industrial",
-    // },
-    // {
-    //     id: "celebration-studio",
-    //     title: "Celebration Studio",
-    //     company: "Ashwamedh Motors Pvt. Ltd.",
-    //     type: "Full-Stack CMS Platform",
-    //     ownership: "Personal Project",
-    //     status: "Deployed",
-    //     description:
-    //         "A backend-driven CMS platform for managing modular content collections, structured content, and media workflows with Docker-based deployment on AWS infrastructure.",
-    //     role:
-    //         "Worked on CMS implementation, backend-driven content workflows, media upload/delete flow, AWS S3 integration, Docker containerization, and deployment behind Nginx.",
-    //     highlights: [
-    //         "Built modular CMS workflows for structured content management.",
-    //         "Implemented server-side AWS Signature Version 4 signing for direct S3 media uploads and deletions.",
-    //         "Containerized the application using Docker and Docker Compose.",
-    //         "Deployed the application on AWS EC2 with Nginx reverse proxy and AWS-backed infrastructure.",
-    //     ],
-    //     techStack: [
-    //         "React",
-    //         "PostgreSQL",
-    //         "Docker",
-    //         "Docker Compose",
-    //         "AWS EC2",
-    //         "AWS RDS",
-    //         "AWS S3",
-    //         "Nginx",
-    //     ],
-    //     imageUrl: "/assets/images/projects_snapshots/celebration-studio.png", // Placeholder
-    //     caseStudyUrl: "/industrial/rbac-system",
-    //     demoUrl: "https://studio.sgengineered.in/",
-    //     flag: true, // 1 - Visible
-    //     category: "industrial",
-    // },
-];
 
 // use dummy data temporarily
 export const recentindustrialProjects: RecentIndustrialProject[] = [
@@ -385,12 +212,12 @@ export const aiWorkflowSkills = [
 export type EarlierProject = {
     id: string;
     title: string;
-    ownership: ProjectCategory;
+    ownership: LegacyProjectCategory;
     company?: string;
     description: string;
     techStack: string[];
     imageUrl: string;
-    category: ProjectCategory;
+    category: LegacyProjectCategory;
     links?: Pick<ProjectLinks, "live" | "demo" | "repo">;
 };
 

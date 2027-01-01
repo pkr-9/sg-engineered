@@ -1,0 +1,296 @@
+{
+  "localLab": {
+    "unit": "ms, fps and encoded resource bytes excluding HTML",
+    "metrics": [
+      {
+        "width": 1440,
+        "fps": 22,
+        "bytes": 709042,
+        "tier": "high",
+        "cls": 0.0006276200659481096,
+        "events": [
+          72,
+          184,
+          24,
+          32
+        ],
+        "lcp": 4420,
+        "build": "warmup"
+      },
+      {
+        "width": 390,
+        "fps": 61,
+        "bytes": 709042,
+        "tier": "high",
+        "cls": 0,
+        "events": [
+          56,
+          144,
+          24
+        ],
+        "lcp": 612,
+        "build": "warmup"
+      },
+      {
+        "width": 1440,
+        "fps": 62,
+        "bytes": 709042,
+        "tier": "high",
+        "cls": 0.00042300686306423615,
+        "events": [
+          56,
+          40,
+          16,
+          24
+        ],
+        "lcp": 392,
+        "build": "current"
+      },
+      {
+        "width": 390,
+        "fps": 62,
+        "bytes": 709042,
+        "tier": "high",
+        "cls": 0,
+        "events": [
+          56,
+          40,
+          24,
+          32
+        ],
+        "lcp": 560,
+        "build": "current"
+      },
+      {
+        "width": 1440,
+        "fps": 62,
+        "bytes": 681459,
+        "tier": "svg",
+        "cls": 0.0006276200659481096,
+        "events": [
+          40,
+          24,
+          16,
+          24
+        ],
+        "lcp": 588,
+        "build": "baseline"
+      },
+      {
+        "width": 390,
+        "fps": 62,
+        "bytes": 681459,
+        "tier": "svg",
+        "cls": 0,
+        "events": [
+          56,
+          24,
+          24,
+          32
+        ],
+        "lcp": 336,
+        "build": "baseline"
+      },
+      {
+        "width": 1440,
+        "fps": 62,
+        "bytes": 681459,
+        "tier": "svg",
+        "cls": 0.00042300686306423615,
+        "events": [
+          48,
+          32,
+          24,
+          32
+        ],
+        "lcp": 464,
+        "build": "baseline"
+      },
+      {
+        "width": 390,
+        "fps": 62,
+        "bytes": 681459,
+        "tier": "svg",
+        "cls": 0,
+        "events": [
+          40,
+          24,
+          24,
+          32
+        ],
+        "lcp": 520,
+        "build": "baseline"
+      },
+      {
+        "width": 1440,
+        "fps": 61,
+        "bytes": 709042,
+        "tier": "high",
+        "cls": 0.00042300686306423615,
+        "events": [
+          72,
+          56,
+          16,
+          24
+        ],
+        "lcp": 444,
+        "build": "current"
+      },
+      {
+        "width": 390,
+        "fps": 62,
+        "bytes": 709042,
+        "tier": "high",
+        "cls": 0,
+        "events": [
+          40,
+          32,
+          24,
+          32
+        ],
+        "lcp": 348,
+        "build": "current"
+      }
+    ]
+  },
+  "engines": [
+    {
+      "engine": "chrome",
+      "version": "160.0.8195.45",
+      "motion": true,
+      "routes": [
+        "/",
+        "/contact/",
+        "/projects/",
+        "/projects/personal-finance-tracker-platform/",
+        "/projects/personal/",
+        "/projects/professional/",
+        "/projects/tenderlink-platform/"
+      ],
+      "widths": [
+        320,
+        375,
+        390,
+        430,
+        768,
+        1024,
+        1280,
+        1440,
+        1920
+      ],
+      "themes": [
+        "dark",
+        "light"
+      ],
+      "rows": 126,
+      "layoutOrRuntimeFlags": 0,
+      "axeScans": 28,
+      "axeVersion": "4.14.1",
+      "axeReview": {
+        "color-contrast": 28,
+        "aria-valid-attr-value": 16
+      },
+      "axeViolations": 0
+    },
+    {
+      "engine": "firefox",
+      "version": "146.0.1",
+      "motion": false,
+      "routes": [
+        "/",
+        "/contact/",
+        "/projects/",
+        "/projects/personal-finance-tracker-platform/",
+        "/projects/personal/",
+        "/projects/professional/",
+        "/projects/tenderlink-platform/"
+      ],
+      "widths": [
+        320,
+        375,
+        390,
+        430,
+        768,
+        1024,
+        1280,
+        1440,
+        1920
+      ],
+      "themes": [
+        "dark",
+        "light"
+      ],
+      "rows": 126,
+      "layoutOrRuntimeFlags": 0,
+      "axeScans": 0,
+      "axeVersion": null,
+      "axeReview": {},
+      "axeViolations": 0
+    },
+    {
+      "engine": "webkit",
+      "version": "26.0",
+      "motion": false,
+      "routes": [
+        "/",
+        "/contact/",
+        "/projects/",
+        "/projects/personal-finance-tracker-platform/",
+        "/projects/personal/",
+        "/projects/professional/",
+        "/projects/tenderlink-platform/"
+      ],
+      "widths": [
+        320,
+        375,
+        390,
+        430,
+        768,
+        1024,
+        1280,
+        1440,
+        1920
+      ],
+      "themes": [
+        "dark",
+        "light"
+      ],
+      "rows": 126,
+      "layoutOrRuntimeFlags": 0,
+      "axeScans": 0,
+      "axeVersion": null,
+      "axeReview": {},
+      "axeViolations": 0
+    }
+  ],
+  "dataInputs": {
+    "src/data/financetracker/financetracker.json": "20ff42b0b7678ebb944ffe3d594ea9e6793abcdbe959a6881af5057d7b1248cb",
+    "src/data/tenderlink/tenderlink.json": "4fa7daed2f7afb6caa2cb8063305654681ea10b980060e53e0077aecd298f86e"
+  },
+  "output": {
+    "files": 111,
+    "bytes": 2544628,
+    "html": [
+      "404.html",
+      "contact/index.html",
+      "index.html",
+      "projects/index.html",
+      "projects/personal/index.html",
+      "projects/personal-finance-tracker-platform/index.html",
+      "projects/professional/index.html",
+      "projects/tenderlink-platform/index.html"
+    ]
+  },
+  "contrastSamples": {
+    "3": {
+      "lines": 252,
+      "lowest": 4.946,
+      "flags": 0
+    },
+    "4.5": {
+      "lines": 1074,
+      "lowest": 4.708,
+      "flags": 0
+    }
+  }
+}

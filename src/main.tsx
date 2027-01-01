@@ -1,22 +1,42 @@
-import { createRoot } from "react-dom/client";
-import App from "./App.tsx";
+import { createRoot, hydrateRoot } from "react-dom/client";
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import App from "./App";
+import { routes } from "./routes";
 import "./index.css";
 
-if (import.meta.env.PROD) {
-  console.log(
-    "%cHey there 👋",
-    "font-size: 28px; font-weight: 800; color: #6366f1; letter-spacing: 0.4px;",
-  );
+const root = document.getElementById("root")!;
 
-  console.log(
-    "%cThis is a personal portfolio built with modern web technologies.\nIf you're interested in the code or collaboration, feel free to connect!",
-    "font-size: 14px; color: #94a3b8; line-height: 1.5;",
-  );
-
-  console.log(
-    "%c⚡ Built with React, TypeScript, Tailwind, and a lot of curiosity.",
-    "font-size: 13px; font-weight: 600; color: #10b981;",
-  );
+// A shared host may also serve a direct request for a literal index.html.
+if (location.pathname.endsWith("/index.html")) {
+  const directory = location.pathname.replace(/index\.html$/, "");
+  history.replaceState(history.state, "", directory + location.search + location.hash);
 }
 
-createRoot(document.getElementById("root")!).render(<App />);
+const router = createBrowserRouter(routes);
+const app = (
+  <App>
+    <RouterProvider router={router} fallbackElement={<div role="status">Loading page…</div>} />
+  </App>
+);
+
+if (!root.hasChildNodes()) {
+  createRoot(root).render(app);
+} else if (router.state.initialized) {
+  hydrateRoot(root, app);
+} else {
+  // Leave the static page intact until the matching lazy route is ready.
+  const unsubscribe = router.subscribe(state => {
+    if (!state.initialized) return;
+    unsubscribe();
+    if (state.errors) {
+      // Keep the readable version if the initial route chunk is unavailable.
+      const retry = document.createElement("button");
+      retry.className = "fixed bottom-4 left-1/2 z-50 -translate-x-1/2 rounded-md border bg-background px-4 py-3 shadow-lg";
+      retry.textContent = "Interactive features unavailable. Try again";
+      retry.onclick = () => location.reload();
+      document.body.appendChild(retry);
+    } else {
+      hydrateRoot(root, app);
+    }
+  });
+}

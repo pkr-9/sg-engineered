@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 200" fill="none" stroke="#e8b77b" stroke-linejoin="round">
+  <defs>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+      <path d="M0 0V5" opacity=".55"/>
+    </pattern>
+    <pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse">
+      <circle r=".85" cx="2" cy="2" fill="#e8b77b" stroke="none"/>
+    </pattern>
+    <path id="cross" d="M-5 0H5M0-5V5"/>
+    <mask id="devices">
+      <rect width="480" height="200" fill="white" stroke="none"/>
+      <rect width="223" height="133" rx="6" transform="translate(103 55) skewY(-9)" fill="black" stroke="none"/>
+      <rect width="65" height="123" rx="9" transform="translate(295 73) skewY(-9)" fill="black" stroke="none"/>
+    </mask>
+    <mask id="phone">
+      <rect width="480" height="200" fill="white" stroke="none"/>
+      <rect width="65" height="123" rx="9" transform="translate(295 73) skewY(-9)" fill="black" stroke="none"/>
+    </mask>
+  </defs>
+  <g mask="url(#devices)">
+    <path d="M35 60h398v81H35z" fill="url(#dots)" stroke="none" opacity=".44"/>
+    <path d="M11 70L448 1M25 200l440-70M103 18v180M326 4v195M360 21v174M31 154h409" opacity=".45" stroke-dasharray="5 5"/>
+    <path d="M71 111V42q0-6 6-7L248 8M86 140V52q0-6 6-7L280 15" opacity=".72"/>
+    <path d="M85 109l-14 2V42q0-6 6-7L248 8v11L92 45q-6 1-6 7z" fill="url(#hatch)" stroke="none" opacity=".6"/>
+    <use href="#cross" x="34" y="154"/><use href="#cross" x="103" y="31"/>
+    <use href="#cross" x="360" y="25"/><use href="#cross" x="448" y="132"/>
+  </g>
+  <g mask="url(#phone)">
+    <g transform="translate(103 55) skewY(-9)">
+      <rect width="223" height="133" rx="6" stroke-width="1.6"/>
+      <path d="M0 17h223M14 35h40M14 59h67m-67 6h56m-56 6h61M14 96h194" opacity=".8"/>
+      <path d="M14 44h59M14 49h48" stroke-width="2.7"/>
+      <path d="M133 47h68m-68 8h57M139 0v17" opacity=".5"/>
+      <rect x="14" y="79" width="29" height="7" rx="1" fill="#e8b77b" fill-opacity=".5"/>
+      <circle cx="10" cy="8" r="1.8"/><circle cx="17" cy="8" r="1.8"/><circle cx="24" cy="8" r="1.8"/>
+      <rect x="98" y="30" width="110" height="56" rx="2"/>
+      <circle cx="176" cy="46" r="8"/>
+      <path d="M98 78l34-32 33 30 16-15 27 25H98z" fill="url(#hatch)"/>
+      <path d="M14 106h56v16H14zm68 0h56v16H82zm68 0h56v16h-56z" fill="url(#hatch)"/>
+    </g>
+  </g>
+  <g transform="translate(295 73) skewY(-9)">
+    <rect width="65" height="123" rx="9" stroke-width="1.8"/>
+    <path d="M25 6h15m-15 111h15M9 66h48M9 72h42M9 78h45" stroke-linecap="round"/>
+    <path d="M9 45l17-17 16 15 6-7 8 9v5H9zM9 88h47v16H9z" fill="url(#hatch)"/>
+    <path d="M9 55h31" stroke-width="2"/>
+    <circle cx="45" cy="25" r="5"/>
+  </g>
+  <g transform="translate(384 79) rotate(-10)">
+    <path d="M0 0l41 27-19 3 11 21-9 5-11-22L0 47z" stroke-width="1.8" fill="url(#hatch)"/>
+    <path d="M-8 0h-9m10-7-9-9M0-8v-10m8 10 6-6" stroke-width="1.6"/>
+  </g>
+</svg>

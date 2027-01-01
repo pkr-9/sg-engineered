@@ -1,0 +1,46 @@
+.spatial-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  visibility: hidden;
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .spatial-scene[data-ready] { visibility: visible; }
+  .model .spatial-scene { left: -10%; }
+  .model .spatial-scene[data-ready] + svg [data-board] { display: none; }
+}
+[data-plane] {
+  --near-plane: perspective(70rem) translateY(var(--drift, 0px)) rotateX(var(--pitch, 0deg)) rotateY(var(--yaw, 0deg));
+  --far-plane: translateY(calc(-.45 * var(--drift, 0px)));
+  --spot: radial-gradient(ellipse at var(--beam, 50%) 42%, hsl(var(--primary) / .19), transparent 64%);
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .professional-drawing[data-plane] img, .sgos-launcher[data-plane] .sgos-art {
+    transform: var(--near-plane);
+    transition: transform var(--duration-fast) ease-out;
+  }
+  .professional-drawing[data-plane] figure::before {
+    transform: var(--far-plane);
+    background-color: hsl(var(--primary) / .055);
+  }
+  .professional-drawing[data-plane]:is([data-lit], :focus-within) img {
+    box-shadow: 0 14px 22px -12px hsl(var(--primary) / .36);
+  }
+  .sgos-launcher[data-plane] .sgos-art { position: relative; }
+  .sgos-launcher[data-plane] .sgos-art::before {
+    content: "";
+    position: absolute;
+    inset: 9% 10%;
+    border-radius: 50%;
+    border: 1px solid hsl(var(--primary) / .28);
+    background: var(--spot);
+    transform: var(--far-plane) rotate(-13deg) scaleY(.65);
+    z-index: -1;
+  }
+  .sgos-launcher[data-lit] .sgos-art::before { scale: 1.08; }
+  .sgos-art::before { transition: scale var(--duration-normal) var(--ease-standard); }
+  [data-plane] a:active svg, .hero-actions a:active svg { scale: .88; }
+  [data-plane] a:focus-visible svg { translate: 2px -2px; }
+}

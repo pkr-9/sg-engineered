@@ -148,3 +148,15 @@ export const STATIC_PROJECTS: StaticProjectCompany[] = [
         ],
     },
 ];
+
+export const PREVIEW_COMPANIES = STATIC_PROJECTS.slice(0, 12);
+export const WEBSITE_COUNT = STATIC_PROJECTS.reduce((total, company) => total + company.websites.length, 0);
+
+export function findCompanies(query: string) {
+    const term = query.trim().toLowerCase();
+    if (!term) return STATIC_PROJECTS;
+    return STATIC_PROJECTS.filter(company =>
+        company.companyName.toLowerCase().includes(term) ||
+        company.websites.some(site => new URL(site.url).hostname.includes(term))
+    );
+}

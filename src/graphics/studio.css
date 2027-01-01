@@ -1,0 +1,29 @@
+@media screen {
+  [data-world=studio] :is(.ft-intro,.sgos-heading) {display:grid;grid-template-columns:1fr;align-content:center;gap:1.6rem;min-height:78svh}
+  [data-world=studio] .ft-intro h1 {font-size:clamp(2.25rem,4.35vw,4.75rem)}
+  [data-world=studio] .ft-intro dl {border:0;border-top:1px solid hsl(var(--border));padding:1rem 0 0}
+  [data-world=studio] :is(.sgos-launcher,.sgos-audiences,.ft-workspace[data-mode=article],.ft-page > [data-mode=article]) {
+    background:hsl(var(--background));box-shadow:0 0 0 100vmax hsl(var(--background));clip-path:inset(0 -100vmax);
+  }
+  [data-world=studio] .ft-workspace:not([data-mode=article]) {background:hsl(var(--card)/.95)}
+  [data-world=studio] .ft-workspace .ft-glass {display:none}
+  [data-world=studio] .ft-workspace .ft-window {transform:none}
+}
+@media screen and (min-width:920px){
+  [data-world=studio] :is(.ft-intro,.sgos-heading,.ft-end,.ft-workspace:not([data-mode=article])[data-expanded=false]) {width:48%;margin-inline:0}
+  [data-world=studio] [data-expanded=false] .ft-desktop {grid-template-columns:minmax(0,1fr);padding:.7rem;gap:.75rem}
+  [data-world=studio] [data-expanded=false][data-mode=app] .ft-apps {display:flex;flex-wrap:wrap;gap:.18rem}
+  [data-world=studio] [data-expanded=false][data-mode=app] .ft-apps a {padding:.3rem .57rem;min-height:2.35rem;gap:.3rem;font-size:.83rem}
+  [data-world=studio] [data-expanded=false][data-mode=app] .sgos-icon {display:none}
+  [data-world=studio] [data-expanded=false][data-mode=app] .ft-window {height:clamp(21rem,calc(100dvh - 22rem),40rem);--ft-pad:1.25rem}
+  [data-world=studio] [data-expanded=false][data-mode=app] :is(.ft-window .grid,.ft-group>div) {grid-template-columns:minmax(0,1fr)}
+  [data-world=studio] [data-expanded=false][data-mode=app] :is(.ft-story,.ft-list,.ft-audiences,.ft-gallery,#screenshots) {grid-template-columns:minmax(0,1fr)}
+  [data-world=studio] [data-expanded=false] .ft-split header {flex-wrap:wrap}
+  [data-world=studio] [data-expanded=false] .ft-window {container-type:inline-size}
+  [data-world=studio] [data-mode=launcher] .ft-apps {grid-template-columns:repeat(2,minmax(0,1fr))}
+  [data-world=studio] [data-mode=launcher] .ft-apps a {padding:.62rem}
+}
+@media screen and (max-width:919px) {
+  [data-world=studio] :is(.ft-intro,.sgos-heading) {min-height:0;margin-top:39svh;padding:1.1rem;background:hsl(var(--background)/.96)}
+  [data-world=studio] .ft-workspace:not([data-mode=article]) {margin-top:42svh;scroll-margin-top:43svh}
+}

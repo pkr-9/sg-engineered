@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 440 340">
+  <defs>
+    <linearGradient id="alloy" x1="0" y1="0" x2=".95" y2=".32">
+      <stop stop-color="#875230"/><stop offset=".09" stop-color="#eed6a6"/>
+      <stop offset=".19" stop-color="#b67842"/><stop offset=".38" stop-color="#8a4d2b"/>
+      <stop offset=".54" stop-color="#d69759"/><stop offset=".71" stop-color="#fff0bf"/>
+      <stop offset=".85" stop-color="#cd8a4a"/><stop offset="1" stop-color="#754325"/>
+    </linearGradient>
+    <linearGradient id="depth">
+      <stop stop-color="#241911"/><stop offset=".18" stop-color="#93582b"/>
+      <stop offset=".38" stop-color="#55311a"/><stop offset=".7" stop-color="#1d1612"/>
+      <stop offset=".86" stop-color="#89532c"/><stop offset="1" stop-color="#271910"/>
+    </linearGradient>
+    <linearGradient id="rail" x1=".2" y1=".2" x2=".8" y2="1">
+      <stop stop-color="#fff4c8"/><stop offset=".28" stop-color="#ca945d"/>
+      <stop offset=".46" stop-color="#88572d"/><stop offset=".7" stop-color="#fece82"/>
+      <stop offset="1" stop-color="#7f5333"/>
+    </linearGradient>
+    <radialGradient id="bolt" cx=".28" cy=".18" r=".84">
+      <stop stop-color="#fff5d9"/><stop offset=".54" stop-color="#d9ab66"/><stop offset="1" stop-color="#402815"/>
+    </radialGradient>
+    <path id="face" fill-rule="evenodd" d="M-58-66H58L96-28V28L58 66H-58L-96 28V-28ZM-45-35H45L65-15V15L45 35H-45L-65 15V-15Z"/>
+    <g id="stud">
+      <circle r="4.2" fill="#482e19" stroke="#ffdd98" stroke-width=".8"/>
+      <circle r="3" fill="url(#bolt)"/>
+      <path d="M-1.5 0h3" stroke="#523720"/>
+    </g>
+    <g id="member">
+      <use xlink:href="#face" y="13" x="-7" fill="url(#depth)" stroke="#452611" stroke-width="1.5"/>
+      <path d="M-96-28l-7 13v56l38 38 7-13-38-38zm154 94-7 13 38-38 7-13z" fill="#a76732"/>
+      <path d="M-65 15v-30l20-20h90l20 20v16L38-22H-52l-13 13z" fill="#382015"/>
+      <use xlink:href="#face" y="7" x="-4" fill="url(#depth)" stroke="#c48e50" stroke-width=".8"/>
+      <use xlink:href="#face" fill="url(#alloy)" stroke="url(#rail)" stroke-width="2"/>
+      <path d="M-55-60H55L90-25V25L55 60H-55L-90 25V-25ZM-48-41H48L71-18V18L48 41H-48L-71 18V-18Z" fill="none" stroke="#583316" stroke-width="1.5"/>
+      <path d="M-55-58H55L88-25M-88 25L-55 58H55M-48-42H48L72-18M-72 17L-48 42H48" fill="none" stroke="#ffe6ad"/>
+      <path d="M-42-50H42M-42 50H42" stroke="#774627" stroke-width="7" stroke-linecap="round"/>
+      <path d="M-41-50H41M-41 50H41" stroke="#ffdf8e" stroke-width="2.3" stroke-linecap="round"/>
+      <path d="M-80-20v40M80-20v40" stroke="#58331e" stroke-dasharray="2 3" stroke-width="8"/>
+      <use xlink:href="#stud" x="-52" y="-50"/><use xlink:href="#stud" x="52" y="-50"/>
+      <use xlink:href="#stud" x="-52" y="50"/><use xlink:href="#stud" x="52" y="50"/>
+      <use xlink:href="#stud" x="-80" y="25"/><use xlink:href="#stud" x="80" y="-25"/>
+      <use xlink:href="#stud" x="-80" y="-25"/><use xlink:href="#stud" x="80" y="25"/>
+    </g>
+    <clipPath id="crossing"><rect x="-200" y="3" width="400" height="140"/></clipPath>
+  </defs>
+  <g fill="url(#alloy)">
+    <path d="M280 248v-8h26v8z"/>
+    <path d="M288 242V194h10v48z"/>
+    <path d="M276 251v-5h34v5z" fill="url(#depth)" stroke="#bb8f54"/>
+  </g>
+  <g transform="translate(220 138) rotate(-43)">
+    <use xlink:href="#member" x="-57" y="-23"/>
+    <use xlink:href="#member" x="57" y="23"/>
+    <g clip-path="url(#crossing)"><use xlink:href="#member" x="-57" y="-23"/></g>
+  </g>
+</svg>

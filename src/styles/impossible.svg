@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 412" fill="none">
+  <defs>
+    <!-- Each strip changes from an exterior face to the next interior face. -->
+    <linearGradient id="sun" gradientUnits="userSpaceOnUse" x1="300" y1="8" x2="140" y2="285">
+      <stop stop-color="#f5946d"/><stop offset=".13" stop-color="#ffddad"/>
+      <stop offset=".24" stop-color="#fff7dd"/><stop offset=".29" stop-color="#ffdfb2"/>
+      <stop offset=".48" stop-color="#f29768"/><stop offset=".68" stop-color="#aa4c36"/>
+      <stop offset=".84" stop-color="#723340"/><stop offset="1" stop-color="#e68b68"/>
+    </linearGradient>
+    <linearGradient id="shade" gradientUnits="userSpaceOnUse" x1="340" y1="8" x2="500" y2="285">
+      <stop stop-color="#fff1c9"/><stop offset=".035" stop-color="#f98c5b"/>
+      <stop offset=".17" stop-color="#823540"/><stop offset=".35" stop-color="#401f36"/>
+      <stop offset=".54" stop-color="#54243a"/><stop offset=".71" stop-color="#d26c4e"/>
+      <stop offset=".77" stop-color="#ffb178"/><stop offset=".92" stop-color="#823841"/>
+      <stop offset="1" stop-color="#301b2a"/>
+    </linearGradient>
+    <linearGradient id="base" gradientUnits="userSpaceOnUse" x1="160" y1="320" x2="480" y2="320">
+      <stop stop-color="#90383b"/><stop offset=".04" stop-color="#f29867"/>
+      <stop offset=".11" stop-color="#ffdcaa"/><stop offset=".26" stop-color="#f6a877"/>
+      <stop offset=".42" stop-color="#9f4746"/><stop offset=".61" stop-color="#572438"/>
+      <stop offset=".75" stop-color="#bd5e48"/><stop offset=".89" stop-color="#ffe0af"/>
+      <stop offset="1" stop-color="#d66e41"/>
+    </linearGradient>
+    <linearGradient id="rim" x2=".92" y2=".45">
+      <stop stop-color="#ffb683"/><stop offset=".35" stop-color="#ffffeb"/>
+      <stop offset=".58" stop-color="#dc865d"/><stop offset=".85" stop-color="#ffdab0"/>
+      <stop offset="1" stop-color="#ffa46e"/>
+    </linearGradient>
+    <radialGradient id="metal" cx=".32" cy=".19" r=".83">
+      <stop stop-color="#fff5dc"/><stop offset=".14" stop-color="#ffcf98"/>
+      <stop offset=".35" stop-color="#e38056"/><stop offset=".62" stop-color="#7e3439"/>
+      <stop offset=".81" stop-color="#2b1527"/><stop offset=".92" stop-color="#472139"/>
+      <stop offset="1" stop-color="#f99666"/>
+    </radialGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#ff9c60" stop-opacity=".55"/><stop offset=".36" stop-color="#ff6e36" stop-opacity=".17"/>
+      <stop offset="1" stop-color="#fd672a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ink">
+      <stop stop-color="#2a0d22" stop-opacity=".83"/><stop offset="1" stop-color="#301029" stop-opacity="0"/>
+    </radialGradient>
+    <path id="star" d="M0-15Q1-1 13 0Q1 1 0 15Q-1 1-13 0Q-1-1 0-15Z" fill="#ffcd95"/>
+    <path id="ribs" d="M-5 0H5M-5 4H5M-5 8H5M-5 12H5M-5 16H5M-5 20H5" stroke-width="1"/>
+  </defs>
+  <ellipse cx="280" cy="379" rx="200" ry="14" fill="url(#ink)" opacity=".62"/>
+  <ellipse cx="251" cy="381" rx="144" ry="5" fill="url(#halo)" opacity=".5"/>
+  <circle cx="318" cy="213" r="201" fill="url(#halo)" opacity=".42"/>
+  <g stroke="#dd915e" stroke-width=".85">
+    <circle cx="320" cy="205" r="169" stroke-dasharray="1 6" opacity=".65"/>
+    <circle cx="320" cy="205" r="146" opacity=".35"/>
+    <path d="M46 205H594M320 26V380" stroke-dasharray="10 6 2 6" opacity=".4"/>
+    <path d="M69 197V213M571 197V213M126 200V210M514 200V210"/>
+    <ellipse transform="rotate(-22 320 205)" cx="320" cy="205" rx="264" ry="70" opacity=".68"/>
+    <ellipse transform="rotate(25 320 205)" cx="320" cy="205" rx="228" ry="89" opacity=".4"/>
+  </g>
+  <g transform="translate(0 19) rotate(-10 320 200)">
+    <ellipse cx="320" cy="210" rx="72" ry="80" fill="url(#halo)"/>
+    <g stroke="url(#rim)" stroke-linejoin="round" stroke-width="1.6">
+      <path fill="url(#base)" d="M160 320H480L340 77.51L320 112.15L420 285.36H140Z"/>
+      <path fill="url(#sun)" d="M140 285.36L300 8.23H340L200 250.72H400L420 285.36Z"/>
+      <path fill="url(#shade)" d="M340 8.23L500 285.36L480 320L340 77.51L240 250.72H200Z"/>
+    </g>
+    <!-- Chamfers, reflections and fine machining marks follow the three folds. -->
+    <g stroke="#45162b" stroke-opacity=".68" stroke-linejoin="round">
+      <path d="M146 281.9L302 11.7H334L194 254.2H398L414 281.9Z"/>
+      <path d="M146 288.82H426L324 112.15L340 84.44L474 316.54H162Z"/>
+      <path d="M340 15.16L496 285.36L480 313.07L340 70.58L238 247.25H206Z"/>
+    </g>
+    <g stroke="#ffebc6" stroke-linejoin="round">
+      <path d="M148 280.75L302.67 12.85H332L192 255.34H397.33L412 280.75Z" opacity=".65"/>
+      <path d="M148 289.98H428L325.33 112.15L340 86.75L472 315.38H162.67Z" opacity=".5"/>
+      <path d="M340 17.47L494.67 285.36L480 310.74L340 68.27L237.33 246.1H208Z" opacity=".56"/>
+      <path d="M200 250.72H400M140 285.36H420M340 77.51L480 320M300 8.23L140 285.36" stroke-width="2"/>
+      <use href="#ribs" transform="translate(223 176) rotate(30) scale(2 1)" opacity=".85"/>
+      <use href="#ribs" transform="translate(440 216) rotate(-30) scale(2 1)" opacity=".72"/>
+      <use href="#ribs" transform="translate(290 303) rotate(90) scale(2 1)" opacity=".8"/>
+    </g>
+    <ellipse cx="316" cy="250" rx="66" ry="9" fill="url(#ink)"/>
+    <circle cx="320" cy="203" r="29" fill="url(#metal)" stroke="#ffa672" stroke-width=".7"/>
+    <circle cx="266" cy="68" r="58" fill="url(#halo)"/>
+    <use href="#star" transform="translate(266 68) scale(1.25)"/>
+    <use href="#star" x="449" y="266"/>
+  </g>
+  <path d="M75.2 304C89.7 339.9 211.2 324.7 346.22 269.9S579.2 141.96 564.8 106" stroke="url(#rim)" opacity=".9"/>
+  <circle cx="119" cy="154" r="11" fill="url(#metal)"/>
+  <circle cx="526" cy="177" r="8" fill="url(#metal)"/>
+  <circle cx="498" cy="324" r="4" fill="url(#metal)"/>
+  <use href="#star" transform="translate(185 93) scale(.7)"/>
+  <use href="#star" transform="translate(536 250) scale(.62)"/>
+</svg>

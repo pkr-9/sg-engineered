@@ -1,0 +1,173 @@
+/* The hero's circuitry continues through the six descriptions. */
+.portrait-plane {
+  width: 7rem;
+  position: relative;
+  margin: 0 0 2.25rem .7rem;
+  isolation: isolate;
+}
+.portrait-plane img { border-radius: .25rem 50% 50%; background: hsl(var(--primary) / .15); }
+.portrait-plane::before, .portrait-plane::after {
+  content: "";
+  position: absolute;
+  inset: -.6rem;
+  border: 1px solid hsl(var(--primary) / .44);
+  border-radius: .25rem 50% 50%;
+  z-index: -1;
+}
+.portrait-plane::after { inset: .7rem -1.3rem -1.3rem .7rem; border-style: dashed; }
+.capability-intro { position: relative; }
+.capability-intro::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 50%;
+  background: repeating-radial-gradient(ellipse at 0% 98%, transparent 0 15px, hsl(var(--primary) / .13) 16px, transparent 17px);
+  mask-image: linear-gradient(110deg, #000, transparent);
+  z-index: -1;
+}
+.layer-notes { margin-left: 1.3rem; border-left: 1px solid hsl(var(--primary) / .4); }
+.layer-notes li { position: relative; padding-inline: clamp(2.3rem,4vw,4rem) .5rem; }
+.skill-port {
+  position: absolute;
+  top: 1.65rem;
+  left: -1.3rem;
+  border: 1px solid var(--edge);
+  border-radius: .7rem;
+  width: 2.6rem;
+  aspect-ratio: 1;
+  background: hsl(var(--card));
+  display: grid;
+  place-items: center;
+  box-shadow: 0 5px 0 hsl(var(--background)), 0 6px 0 hsl(var(--primary) / .6);
+  color: var(--signal);
+}
+.layer-notes li:is([data-lit],[data-current],:target) .skill-port {
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  box-shadow: 0 0 1.75rem hsl(var(--primary) / .35);
+}
+.layer-notes li:is([data-lit],[data-current],:target) { background: linear-gradient(102deg,hsl(var(--primary) / .065),transparent 65%); }
+
+/* Two openings into different destinations. Captions and links stay flat. */
+.project-pair { grid-template-columns: minmax(0,1fr); gap: var(--story-space); }
+.project-pair article {
+  --portal: 201 100% 73%;
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  align-content: center;
+  position: relative;
+}
+.project-pair article + article { --portal: 233 94% 78%; }
+.portal-view {
+  padding: clamp(1.1rem,4vw,3.8rem) clamp(.85rem,3vw,3rem) 0;
+  isolation: isolate;
+  position: relative;
+  background: radial-gradient(ellipse at var(--beam,50%) 42%, hsl(var(--portal) / .36), transparent 73%);
+}
+.portal-view::before, .portal-view::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 20%;
+  background: linear-gradient(115deg,hsl(var(--portal) / .14),transparent),
+    repeating-linear-gradient(90deg,hsl(var(--portal) / .14) 0 1px,transparent 1px 2rem);
+  border: 1px solid hsl(var(--portal) / .55);
+  mask-image: linear-gradient(#000, transparent);
+  z-index: -1;
+}
+.portal-view::after { inset: 4% 3% 16%; border-width: 2px; background: transparent; }
+.project-pair article + article .portal-view::before {
+  border-radius: 50% 50% 0 0;
+  background: repeating-radial-gradient(ellipse at 50% 80%, transparent 0 1rem, hsl(var(--portal) / .32) calc(1rem + 1px) calc(1rem + 2px));
+}
+.project-pair article + article .portal-view::after { border-radius: 2rem; }
+.portal-view figure > :first-child { box-shadow: 0 12px 28px -16px hsl(var(--portal) / .6); }
+.project-pair figcaption { margin-top: 1.25rem; }
+.project-pair .text-action { justify-self: start; min-height: 2.75rem; }
+.field-drawing { max-width: 24rem; width: 95%; margin: 1.75rem auto 0; color: var(--signal); overflow: visible; }
+.career-list > li, .credentials section {
+  padding: clamp(1rem,2.5vw,2.2rem);
+  isolation: isolate;
+  position: relative;
+}
+.career-list > li::after, .credentials section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-top: 1px solid hsl(var(--primary) / .52);
+  background: linear-gradient(115deg,hsl(var(--primary) / .095),transparent 80%);
+}
+.career-list > li[data-lit]::after { background: var(--spot); }
+.career-list > li::before { top: 0; }
+.credentials section::before {
+  border-block: 1px solid var(--edge);
+  border-inline-start: .25rem double var(--signal);
+  background: linear-gradient(130deg,hsl(var(--primary) / .09),transparent 65%);
+  clip-path: polygon(0 0,calc(100% - 2.6rem) 0,100% 2.6rem,100% 100%,0 100%);
+}
+.credentials section::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  border: 1.3rem solid transparent;
+  border-color: transparent transparent hsl(var(--primary) / .25) hsl(var(--primary) / .4);
+}
+.credentials .home-heading { padding-right: 1.2rem; overflow-wrap: anywhere; }
+.workflow { counter-reset: workflow; align-self: center; }
+.workflow summary { gap: 1rem; justify-content: flex-start; }
+.workflow summary svg { margin-left: auto; }
+.workflow summary::before { counter-increment: workflow; content: counter(workflow,decimal-leading-zero); font: .9rem var(--font-code); color: var(--signal); }
+.workflow details[open] { background: linear-gradient(0deg,hsl(var(--primary) / .07),transparent); }
+.signature-line {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 3rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--edge);
+  font: 600 clamp(1.25rem,3vw,2rem) var(--font-display);
+  letter-spacing: -.04em;
+}
+.signature-line a { margin-left: auto; font: 500 1rem var(--font-body); letter-spacing: normal; min-height: 44px; }
+.signature-seal { position: relative; width: clamp(3rem,8vw,5.5rem); flex-shrink: 0; }
+.signature-seal::before, .signature-seal::after {
+  content: "";
+  position: absolute;
+  inset: -.375rem;
+  border: 1px dashed var(--signal);
+  border-radius: 50%;
+}
+.signature-seal::after { inset: -.8rem; border-style: solid; opacity: .3; }
+.home-contact { background: radial-gradient(ellipse at var(--beam, 50%) 45%,hsl(var(--primary) / .09),transparent 69%); }
+@media (min-width: 56rem) {
+  .project-pair article { grid-template-columns: 56% 1fr; grid-template-rows: 1fr auto auto 1fr; column-gap: 5%; }
+  .project-pair article + article { grid-template-columns: 1fr 56%; }
+  .project-pair .home-eyebrow { align-self: end; margin-top: 0; }
+  .portal-view { grid-row: 1/5; align-self: center; }
+  .project-pair article + article .portal-view { grid-column: 2; }
+  .project-pair .text-action { margin-top: 0; }
+  .career-list > li:nth-child(2) { padding-left: 4rem; }
+  .credentials section + section { margin-top: 3.5rem; }
+}
+@media (max-width: 32rem) {
+  .signature-line { gap: .8rem; font-size: 1.1rem; }
+  .signature-line a { font-size: .875rem; }
+  .signature-line a svg { display: none; }
+  .career-list { padding-left: 1rem; }
+  .career-list > li::before { left: calc(-1rem - 5px); }
+  .field-drawing { width: 80%; }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .portrait-plane img, .portal-view figure > :first-child, .field-drawing {
+    transform: var(--near-plane);
+    transition: transform var(--duration-fast) ease-out;
+  }
+  .portal-view::after, .portrait-plane::after, .credentials section::before,
+  .drawing-far, .career-list > li::after { transform: var(--far-plane); }
+  .drawing-near { transform: translateY(var(--drift)); }
+  .signature-seal::before { rotate: var(--yaw,0deg); scale: 1.05; }
+  .signature-seal::after { transform: perspective(20rem) rotateX(60deg) rotateZ(-24deg) scale(1.36); }
+  .split-section:has(.workflow details[open]) .drawing-near { transform: translateY(-15px); }
+  .drawing-near, .skill-port { transition: transform .35s var(--ease-standard); }
+  [data-lit] > .skill-port { transform: perspective(14rem) rotateX(14deg) translateY(-4px); }
+}

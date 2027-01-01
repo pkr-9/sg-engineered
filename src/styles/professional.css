@@ -1,0 +1,262 @@
+.professional-index {
+  --draft-line: hsl(var(--ink) / .35);
+  --guide: hsl(var(--ink) / .65);
+  --blue: hsl(var(--ink));
+  --column-gap: clamp(2rem, 5vw, 5rem);
+  padding-block: var(--header-height) var(--section-space);
+  overflow-wrap: anywhere;
+}
+.professional-heading {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(1rem, 2.25vw, 2rem) clamp(1.8rem, 3vw, 2.625rem);
+  border-bottom: 1px solid var(--draft-line);
+}
+.professional-heading nav { margin-bottom: .5rem; }
+.professional-heading nav a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--blue); }
+.professional-heading h1 {
+  font: 650 clamp(2.25rem, 4.4vw, 4rem)/1.08 var(--font-display);
+  letter-spacing: -.055em;
+}
+.professional-heading h1 span { color: var(--blue); }
+.professional-heading::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  bottom: 0;
+  right: 0;
+  width: 49%;
+  aspect-ratio: 640 / 176;
+  background: var(--blue);
+  mask: url("./professional-skyline.svg") no-repeat bottom right / contain;
+  opacity: .78;
+}
+.professional-heading::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 -9px;
+  height: 8px;
+  background:
+    repeating-linear-gradient(90deg, var(--guide) 0 1px, transparent 1px 60px),
+    repeating-linear-gradient(90deg, var(--draft-line) 0 1px, transparent 1px 10px) top / 100% 4px no-repeat;
+}
+.professional-entry + .professional-entry { margin-top: var(--section-space); border-top: 1px solid var(--draft-line); }
+.professional-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  align-items: center;
+  gap: 1.5rem var(--column-gap);
+  padding-block: clamp(3rem, 4vw, 4rem);
+}
+.professional-credit, .professional-credit p, .professional-contribution h3,
+.professional-drawing a, .professional-workflow header a, .workflow-label, .professional-topics a {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+}
+.professional-credit {
+  flex-wrap: wrap;
+  gap: .5rem 1.4rem;
+  color: var(--blue);
+  font: 500 clamp(.75rem, 1.05vw, .875rem)/1.5 var(--font-code);
+}
+.professional-credit p + p { color: hsl(var(--success)); text-transform: capitalize; }
+.professional-entry svg { width: 1.1rem; height: 1.1rem; flex: none; }
+.professional-brief h2 {
+  margin-block: .95rem .4rem;
+  font: 650 clamp(2.5rem, 3.85vw, 3.75rem)/1.05 var(--font-display);
+  letter-spacing: -.055em;
+}
+.professional-category {
+  font: 550 clamp(1.05rem, 1.4vw, 1.25rem)/1.4 var(--font-display);
+  letter-spacing: -.02em;
+}
+.professional-copy {
+  color: hsl(var(--muted-foreground));
+  font-size: clamp(.9375rem, 1.15vw, 1rem);
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+.professional-category + p { margin-top: .75rem; }
+.professional-contribution { margin-top: 1.35rem; }
+.professional-contribution h3 {
+  color: var(--blue);
+  font: 550 1.05rem/1.4 var(--font-display);
+  margin-bottom: .4rem;
+}
+.professional-overview .project-actions { margin-top: 1.6rem; }
+.professional-overview .project-actions a { min-height: 2.875rem; }
+
+/* Registration crosses surround the original project illustration. */
+.professional-drawing { position: relative; padding: 0 .875rem; }
+.professional-drawing a {
+  min-height: 2.75rem;
+  width: fit-content;
+  margin: 0 0 .5rem auto;
+  color: var(--blue);
+  font-size: .875rem;
+  font-weight: 500;
+}
+.professional-drawing a svg { width: 1rem; height: 1rem; }
+.professional-drawing figure { display: grid; }
+.professional-drawing img, .professional-drawing figure::before { grid-area: 1 / 1; }
+.professional-drawing img { border-radius: .25rem; border-color: var(--draft-line); }
+.professional-drawing figcaption { margin-top: 1.5rem; }
+.professional-drawing figure::before {
+  --horizontal: linear-gradient(transparent calc(50% - .5px), var(--blue) 0 calc(50% + .5px), transparent 0);
+  --vertical: linear-gradient(90deg, transparent calc(50% - .5px), var(--blue) 0 calc(50% + .5px), transparent 0);
+  content: "";
+  margin: -.875rem;
+  border: 1px dashed var(--draft-line);
+  background:
+    var(--horizontal) top left, var(--vertical) top left,
+    var(--horizontal) top right, var(--vertical) top right,
+    var(--horizontal) bottom left, var(--vertical) bottom left,
+    var(--horizontal) bottom right, var(--vertical) bottom right;
+  background-size: .875rem .875rem;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+.professional-drawing a:hover, .professional-workflow header a:hover,
+.workflow-steps a:is(:hover, :focus-visible) .workflow-label,
+.professional-topics a:is(:hover, :focus-visible) {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: .3rem;
+}
+
+.professional-workflow {
+  padding-block: clamp(2rem, 3vw, 3rem);
+  border-top: 1px solid var(--draft-line);
+}
+.professional-workflow header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .25rem 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: .75rem;
+}
+.professional-workflow h3 {
+  font: 600 clamp(1.65rem, 2.35vw, 2.125rem)/1.2 var(--font-display);
+  letter-spacing: -.04em;
+}
+.professional-workflow header a {
+  min-height: 2.75rem;
+  color: var(--blue);
+  font-size: .9rem;
+  font-weight: 550;
+}
+.professional-workflow > p { max-width: 92ch; }
+.workflow-steps, .professional-topics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--column-gap);
+}
+.workflow-steps { counter-reset: step; margin-top: 1.6rem; }
+.workflow-steps li { counter-increment: step; }
+.workflow-steps a { display: block; height: 100%; }
+.workflow-sketch {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+.workflow-sketch img {
+  width: 7.25rem;
+  height: 5.5rem;
+  transition: transform var(--duration-normal) var(--ease-standard);
+}
+.workflow-steps li:not(:last-child) .workflow-sketch::before,
+.workflow-steps li:not(:last-child) .workflow-sketch::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: calc(1rem - var(--column-gap));
+}
+.workflow-sketch::before { left: 8rem; border-top: 1px dashed var(--guide); }
+.workflow-sketch::after {
+  width: .55rem;
+  height: .55rem;
+  transform: translateY(-45%) rotate(45deg);
+  border-right: 1px solid var(--blue);
+  border-top: 1px solid var(--blue);
+}
+.workflow-label {
+  margin-block: .9rem .5rem;
+  font: 600 1.4rem/1.25 var(--font-display);
+  letter-spacing: -.03em;
+}
+.workflow-label::before {
+  content: counter(step, decimal-leading-zero);
+  color: var(--blue);
+  font: 500 .875rem var(--font-code);
+  letter-spacing: 0;
+}
+.workflow-label svg { color: var(--blue); }
+.professional-topics {
+  padding-block: 1.125rem;
+  border-block: 1px solid var(--draft-line);
+}
+.professional-topics a {
+  min-height: 2.75rem;
+  font-weight: 550;
+  font-size: clamp(.9rem, 1.3vw, 1.05rem);
+}
+.professional-topics svg { color: var(--blue); }
+.professional-topics svg:last-child { margin-left: auto; }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .workflow-steps a:hover img { transform: translateY(-.25rem); }
+}
+@media (max-width: 63.999rem) {
+  .professional-index { --column-gap: 2rem; max-width: 48rem; }
+  .professional-heading h1 { font-size: clamp(2rem, 4.6vw, 2.5rem); }
+  .professional-overview { grid-template-columns: minmax(0, 1fr); padding-block: 2.5rem; }
+  .professional-drawing { max-width: 42rem; justify-self: center; }
+  .professional-topics { gap: 1rem; }
+}
+@media (max-width: 47.999rem) {
+  .professional-heading h1 { font-size: clamp(1.85rem, 6.3vw, 2.75rem); }
+  .professional-heading h1 span { display: block; }
+  .professional-heading::after { width: 56%; }
+  .professional-workflow header { margin-bottom: .35rem; }
+  .workflow-steps, .professional-topics { grid-template-columns: 1fr; gap: 0; }
+  .workflow-steps { margin-top: .75rem; }
+  .workflow-steps li + li { border-top: 1px dashed var(--draft-line); }
+  .workflow-steps a {
+    display: grid;
+    grid-template-columns: 21% 1fr;
+    column-gap: clamp(.875rem, 3vw, 1.5rem);
+    padding-block: 1.25rem;
+  }
+  .workflow-sketch { grid-row: span 2; }
+  .workflow-sketch img { height: auto; }
+  .workflow-sketch::before, .workflow-sketch::after { display: none; }
+  .workflow-label { margin-top: 0; }
+  .professional-workflow { padding-bottom: 1rem; }
+  .professional-topics { padding-block: .2rem; }
+  .professional-topics a { padding-block: 1rem; }
+  .professional-topics a + a { border-top: 1px solid var(--draft-line); }
+}
+@media (max-width: 32rem) {
+  .professional-heading::after { width: 62%; }
+  .professional-heading h1 { font-size: clamp(2.15rem, 9.45vw, 3rem); }
+  .professional-heading { padding-bottom: 1.125rem; }
+  .professional-credit { flex-direction: column; align-items: start; }
+  .professional-brief h2 { margin-top: .65rem; }
+  .professional-overview { gap: .9rem; }
+  .professional-overview .project-actions { gap: .5rem; }
+  .professional-overview .project-actions a { padding-inline: .75rem; font-size: .8125rem; }
+  .workflow-steps a { grid-template-columns: 4.25rem 1fr; row-gap: .45rem; align-items: center; }
+  .workflow-sketch { grid-row: auto; }
+  .workflow-steps .professional-copy { grid-column: 1 / -1; }
+  .workflow-label { margin: 0; }
+}
+@media (max-width: 22rem) {
+  .professional-heading::after { width: 56%; }
+  .professional-overview .project-actions a { padding-inline: .5rem; gap: .375rem; }
+}
+@media print {
+  .professional-index { padding: 0; }
+  .professional-heading nav, .professional-overview .project-actions, .professional-drawing a { display: none; }
+}

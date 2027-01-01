@@ -1,77 +1,55 @@
 import Hero from "@/components/layout/Hero";
+import { usePlanes } from "@/spatial/motion";
+import { siteConfig } from "@/data/portfolio-data";
+import { Download } from "lucide-react";
+import Architecture from "@/components/home/Architecture";
+import FeaturedWork from "@/components/home/FeaturedWork";
 import TechEcosystem from "@/components/specific/TechEcosystem";
 import Experience from "@/components/specific/about/Experience";
 import Education from "@/components/specific/about/Education";
 import Certifications from "@/components/specific/about/Certifications";
 import AIWorkflowSection from "@/components/sections/AIWorkflowSection";
 import ProfessionalSummary from "@/components/sections/ProfessionalSummary";
-// import { StickyGearBackground } from "@/components/layout/StickyGearBackground";
 import ContactForm from "@/components/sections/ContactForm";
-import { useEffect } from "react";
-import { applySeo } from "@/lib/seo";
+import { usePageSeo } from "@/lib/seo";
+import { pages } from "@/data/pages";
+import "@/styles/home.css";
+import "@/styles/chapters.css";
+import "@/graphics/facility.css";
 
-export default function Home() {
-  useEffect(() => {
-    applySeo({
-      title: "Pappu Kumar | Java Full-Stack Software Engineer",
-      description:
-        "Portfolio of Pappu Kumar, a Java Full-Stack Software Engineer building web applications with Java, Spring Boot, Spring Security, React, TypeScript, PostgreSQL, Docker, and AWS.",
-      path: "/",
-      keywords:
-        "Pappu Kumar, Java Full-Stack Software Engineer, Java Developer, Spring Boot, Spring Security, Spring Data JPA, Hibernate, React, TypeScript, PostgreSQL, JUnit, Docker, AWS, Portfolio",
-    });
-  }, []);
+export function Component() {
+  usePageSeo(pages.home);
+  const chapters = usePlanes(".capability-intro, .layer-notes li, .project-pair article, .split-section > div:first-child, .career-list > li, .credentials section, .home-contact");
 
   return (
-    <div className="flex w-full flex-col overflow-hidden bg-transparent">
-      {/* <StickyGearBackground /> */}
-
-      <div className="relative z-10">
-        {/* 1. Professional Hero Section */}
+    <div ref={chapters} className="cinematic-home shell-width">
+      <section className="system-story" aria-label="Profile and software architecture">
         <Hero />
-
-        <ProfessionalSummary />
-
-        {/* 3. Professional History (Timeline) */}
-        <section className="relative bg-transparent py-12 sm:py-20 lg:py-24">
-          <div className="container max-w-7xl">
-            <Experience />
-          </div>
-        </section>
-
-        {/* 2. Tech Stack & Competencies */}
-        <TechEcosystem />
-
-        {/* 2.5. AI-assisted engineering workflow */}
-        <AIWorkflowSection />
-
-        {/* 4. Academic Core & Achievements (Split Layout) */}
-        <section className="relative bg-transparent py-12 sm:py-20 lg:py-24">
-          <div className="container max-w-6xl">
-            <Education />
-          </div>
-        </section>
-
-        {/* 5. Certifications */}
-        <section className="relative bg-transparent py-12 sm:py-20 lg:py-24">
-          <div className="container max-w-6xl">
-            <Certifications />
-          </div>
-        </section>
-
-        {/* 6. Contact Section (Anchored for the Navbar link) */}
-        <section
-          id="contact"
-          className="relative scroll-mt-24 bg-transparent py-12 sm:py-20 lg:py-24"
-        >
-          <div className="container">
-            {/* We reuse your existing Contact page component, but wrap it beautifully */}
-            <div className="mx-auto max-w-3xl rounded-xl border border-border bg-card p-4 shadow-sm sm:rounded-2xl sm:p-8 lg:p-12">
-              <ContactForm />
-            </div>
-          </div>
-        </section>
+        <Architecture />
+        <div className="capabilities">
+          <ProfessionalSummary />
+          <TechEcosystem />
+        </div>
+      </section>
+      <Experience />
+      <AIWorkflowSection />
+      <FeaturedWork />
+      <div className="credentials home-section">
+        <Education />
+        <Certifications />
       </div>
+      <section id="contact" className="home-section">
+        <div className="home-contact">
+          <div className="signature-line">
+            <span className="signature-seal" aria-hidden="true">
+              <img src="/assets/images/logo.png" alt="" width="90" height="90" />
+            </span>
+            <span>SG Engineered</span>
+            <a className="text-action" href={siteConfig.resume} download><Download aria-hidden /> Résumé</a>
+          </div>
+          <ContactForm />
+        </div>
+      </section>
     </div>
   );
 }

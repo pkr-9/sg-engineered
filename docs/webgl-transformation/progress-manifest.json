@@ -1,0 +1,244 @@
+{
+  "project": "SG Engineered 4.0",
+  "current": null,
+  "report": "reports/final-implementation-report.md",
+  "modules": [
+    {
+      "id": "M00",
+      "name": "Dependency compatibility",
+      "depends": [],
+      "spec": "modules/M00.md",
+      "status": "verified",
+      "delivered": "Audit peer ranges, runtime imports, lock and baseline without upgrading React.",
+      "evidence": "00-dependency-resolution.md",
+      "check": "No invalid peers or mixed Three constructors. Type, test, dev and export checks run before changing pages."
+    },
+    {
+      "id": "M01",
+      "name": "Repository and design contract",
+      "depends": [
+        "M00"
+      ],
+      "spec": "modules/M01.md",
+      "status": "verified",
+      "delivered": "Capture current chapters and map seven public pages, document sources and behavior to five worlds.",
+      "evidence": "reports/baseline-report.md",
+      "check": "Verify screenshots, static boundaries, content and a recoverable ordered roadmap."
+    },
+    {
+      "id": "M02",
+      "name": "Renderer and architectural kit",
+      "depends": [
+        "M01"
+      ],
+      "spec": "modules/M02.md",
+      "status": "verified",
+      "check": "Inspect a real perspective image with occlusion and lighting. Confirm nonzero render calls, triangles and mesh count.",
+      "evidence": "Real Chrome Fiber webgl2 frame in tests/universe-gate.html. Seven geometries, ten calls, 25,468 triangles. Reviewed proof.png with three occluding assemblies and shadows.",
+      "issues": [
+        "Fiber 8 internally uses the deprecated Three.Clock. Vite renders correctly."
+      ],
+      "delivered": "Initialize one Fiber demand renderer with PBR materials, lights and three separated hardware bays in a local proving ground."
+    },
+    {
+      "id": "M03",
+      "name": "Camera and scroll gate",
+      "depends": [
+        "M02"
+      ],
+      "spec": "modules/M03.md",
+      "status": "verified",
+      "check": "Verify three positions, reverse, resize, touch, still readable text, GL state and sequential images before any page transformation.",
+      "evidence": "Browser gate passed. Z traveled from 6.8 to -5.19 to -17.19, reversed to 6.79. CDP touch moved the camera and rotor at 390 × 844. Fixed wall clipping by widening portrait FOV. See reports/gate.json and foundation.webp.",
+      "issues": [],
+      "delivered": "Measure native scroll targets. Interpolate reversible camera poses, aim, field of view and artifact articulation in real space."
+    },
+    {
+      "id": "M04",
+      "name": "Shared host and input",
+      "depends": [
+        "M03"
+      ],
+      "spec": "modules/M04.md",
+      "status": "verified",
+      "check": "Check interaction, focus, still mode, unload and recovery. No click through a form or scroll gesture.",
+      "evidence": "Chrome hit-tested a real rotor at 600,380 and invoked the HTML inspect button. Gate at rest retained 10 draws. Production recovery and preference changes are covered again in M16–17.",
+      "issues": [],
+      "delivered": "Load the active environment in the persistent shell. Bridge actual pointers and touch taps to raycasts with DOM counterparts. Guard preferences, context and imports."
+    },
+    {
+      "id": "M05",
+      "name": "Entrance and portrait",
+      "depends": [
+        "M04"
+      ],
+      "spec": "modules/M05.md",
+      "status": "verified",
+      "check": "Compare desktop, phone and portrait approach. Preserve actions and readable layer links.",
+      "evidence": "Inspected Chrome 1360 × 820 and touch 390 × 844. The entrance has 11 geometries, 29,742 rendered triangles and six HTML layer links. The camera approaches a framed local photograph in the second bay. Both widths show project, résumé and contact actions.",
+      "issues": [],
+      "delivered": "Construct milled hardware, a portrait frame and an entrance corridor. Anchor the professional introduction alongside them."
+    },
+    {
+      "id": "M06",
+      "name": "Systems and milestones",
+      "depends": [
+        "M05"
+      ],
+      "spec": "modules/M06.md",
+      "status": "verified",
+      "check": "Inspect a selected layer, two job stops and the design review. Check reverse and fast scroll, preserve verified text.",
+      "evidence": "Inspected Chrome views at steps 3.85, 7.92, 8.86, 9.93 and back to 1.88. The selected layer moved forward, both dated roles matched the HTML and the design bench framed the workflow disclosures.",
+      "issues": [],
+      "delivered": "Explode the six-part assembly at linked milestones. Travel to dated structures and a conceptual engineering review bench."
+    },
+    {
+      "id": "M07",
+      "name": "Gateways and resolution",
+      "depends": [
+        "M06"
+      ],
+      "spec": "modules/M07.md",
+      "status": "verified",
+      "check": "Check both gateway stops, credential and contact framing, links and résumé.",
+      "evidence": "Checked both illuminated portals, archive and signature in Chrome. Gateways point to the two registered case study paths. The closing action points to the local résumé PDF. Fixed caption alignment.",
+      "issues": [],
+      "delivered": "Build distinct interactive gateway structures and bring the assembly back together at the signature and form."
+    },
+    {
+      "id": "M08",
+      "name": "Exhibition architecture",
+      "depends": [
+        "M07"
+      ],
+      "spec": "modules/M08.md",
+      "status": "verified",
+      "check": "Verify entrance, camera translation between stops and linear mobile presentation.",
+      "evidence": "Reviewed the entrance and empty numbered stands 01–03 in desktop and portrait Chrome. Camera traveled from the entrance through two bays. The mobile caption obscured the plinth at center alignment, so the object pass will offset mobile stops.",
+      "issues": [],
+      "delivered": "Model a shared lit hall, three exhibit stops and sightlines. Arrange the existing index and notes along its path."
+    },
+    {
+      "id": "M09",
+      "name": "Exhibition objects",
+      "depends": [
+        "M08"
+      ],
+      "spec": "modules/M09.md",
+      "status": "verified",
+      "check": "Test click and keyboard destinations, disclosure notes, collection and focus return.",
+      "evidence": "Inspected three artifacts and Chrome ray target #personal .gallery-stage. Keyboard Enter reached /projects#static, the company index opened and Back from Finance restored gallery-stage focus. The first test assumed a slash before #static. Repeated using the registered URL.",
+      "issues": [],
+      "delivered": "Translate the sculptures into world-space PBR artifacts. Connect picking, project access and the static collection."
+    },
+    {
+      "id": "M10",
+      "name": "Technical chamber",
+      "depends": [
+        "M09"
+      ],
+      "spec": "modules/M10.md",
+      "status": "verified",
+      "check": "Select a node, follow a related topic, reset, switch layers and check compact sheet and technical map.",
+      "evidence": "Verified the 10-node workflow, selected Expert review, followed Evidence versions in the seven-node engineering layer, reset and showed the conventional wires. At 390px Private evidence opened the sheet. Widened overview framing at the right edge and brought the selected inspector into view. TypeScript passed.",
+      "issues": [],
+      "delivered": "Raise the sanitized topics into clusters connected along documented edges. Drive camera focus and selection from the same inspector state."
+    },
+    {
+      "id": "M11",
+      "name": "TenderLink editorial",
+      "depends": [
+        "M10"
+      ],
+      "spec": "modules/M11.md",
+      "status": "verified",
+      "check": "Inspect desktop and mobile text, open workflow and study, verify deep links, print and JSON integrity.",
+      "evidence": "Chrome opened #version-bound-evidence directly. Inspected scope figures, workflow, risk and five-step decision layout at 1320 and 390. The phone document stayed 390px wide and print media retained 16 disclosures.",
+      "issues": [],
+      "delivered": "Give the article numbered chapters, reader navigation, evidence-first scope, decision rationale and distinct tradeoffs, results and targets."
+    },
+    {
+      "id": "M12",
+      "name": "SG/OS stations",
+      "depends": [
+        "M11"
+      ],
+      "spec": "modules/M12.md",
+      "status": "verified",
+      "check": "Check launcher, focus, examples, screenshots, article and compact one-app mode.",
+      "evidence": "Reviewed the seven terminals, launcher, selected examples and screenshot windows, switched to the phone single-app view and returned to the article. Adding a fourth person rendered four shares of 25,000 paise. Widened the launcher camera and reserved compact station space.",
+      "issues": [],
+      "delivered": "Create seven real workstations. Select via ray or accessible app links. Frame the active station and synchronize the synthetic split."
+    },
+    {
+      "id": "M13",
+      "name": "Finance Tracker editorial",
+      "depends": [
+        "M12"
+      ],
+      "spec": "modules/M13.md",
+      "status": "verified",
+      "check": "Verify coverage labels, print, deep links and no omitted content in the static document and article.",
+      "evidence": "Opened ?view=article#testing. Seven chapters, 50 disclosures in print DOM, 41 verified locally, two partial and one unmet out of 44. Inspected dinner story, split-by-paisa example, local coverage and measured profiles at desktop and 390px. Adjusted disclosure anchor spacing for the compact toolbar.",
+      "issues": [],
+      "delivered": "Provide a product narrative, navigable chapters, example/result contrast, risk handling and clearly labeled quantitative local test evidence."
+    },
+    {
+      "id": "M14",
+      "name": "Impossible chamber",
+      "depends": [
+        "M13"
+      ],
+      "spec": "modules/M14.md",
+      "status": "verified",
+      "check": "Inspect at two perspectives. Exercise error, retry and successful mocked delivery only.",
+      "evidence": "Two production Chrome views show the perspective gap and aligned stair flights. Both /contact/ and /#contact passed tests/contact.browser.py with intercepted validation, failure, retry and success. No messages sent.",
+      "issues": [],
+      "delivered": "Place it within architectural stairs, reflecting surfaces and arches. Choreograph camera alignment, focus and light."
+    },
+    {
+      "id": "M15",
+      "name": "World transitions",
+      "depends": [
+        "M14"
+      ],
+      "spec": "modules/M15.md",
+      "status": "verified",
+      "check": "Verify canvas identity, rapid input, Back and Forward, title, hash and scroll restoration.",
+      "evidence": "Chrome preserved the same canvas through facility, museum, studio, Back, Forward, Back, atlas and chamber with real navigation. Back restored the gallery at 1135 px twice. Shift interrupted the arrival and the article hash and page titles matched.",
+      "issues": [],
+      "delivered": "Keep the renderer mounted across routes. Blend arrival camera and environmental changes while removing outgoing objects."
+    },
+    {
+      "id": "M16",
+      "name": "Adaptive performance",
+      "depends": [
+        "M15"
+      ],
+      "spec": "modules/M16.md",
+      "status": "verified",
+      "check": "Measure calls, geometry and scroll timing. Force reduced motion, missing GL and context loss.",
+      "evidence": "Chrome passed hybrid inputs, demand idle, GL loss and restoration, constrained memory, import failure, unsupported graphics and reduced motion. Initial 126 responsive checks were clean. The 390px layout shift was corrected with an early illustration slot. Both repeat mobile samples had zero CLS. Warm desktop CLS was 0.032–0.033. See reports/performance.json.",
+      "issues": [
+        "The cold desktop warmup took 2832 ms to reach LCP and was still on the illustration when sampled. Performance was measured using a loopback server with software graphics."
+      ],
+      "delivered": "Tune DPR and batching, visibility, quality and cleanup. Verify both themes and mobile touch and keyboard alternatives."
+    },
+    {
+      "id": "M17",
+      "name": "Integration and evidence",
+      "depends": [
+        "M16"
+      ],
+      "spec": "modules/M17.md",
+      "status": "verified",
+      "delivered": "Retarget the spatial assertions to the shared renderer. Run production checks and document evidence and limits.",
+      "evidence": "reports/final-implementation-report.md, 29 captured frames, 126 responsive checks, 28 axe scans, four navigation journeys, ordinary HTTP and no-script routes, print PDFs, mocked contact, renderer recovery, both TypeScript configurations and 35 passing automated tests.",
+      "issues": [
+        "Physical devices, live email, real hosting and assistive technology were outside this local verification.",
+        "Cold desktop LCP and download size remain optimization opportunities. See the performance section."
+      ],
+      "check": "Prove static directory access, no script fallback, type checks, browser flows, visual chapters and original data hashes."
+    }
+  ]
+}

@@ -1,5 +1,3 @@
-import emailjs from "@emailjs/browser";
-
 export type ContactEmailPayload = {
     username: string;
     email: string;
@@ -45,6 +43,11 @@ function getEmailJsConfig(): EmailJsConfig {
 
 export async function sendContactMessage(payload: ContactEmailPayload) {
     const config = getEmailJsConfig();
+    // EmailJS probes browser storage during initialization. Restrict that work
+    // to actual submissions so a blocked SDK cannot disable page hydration.
+    const { default: emailjs } = await import("@emailjs/browser").catch(() => {
+        throw new Error("The message service could not load. Please use the email link on this page.");
+    });
 
     return emailjs.send(
         config.serviceId,

@@ -1,0 +1,268 @@
+{
+  "project": "SG Engineered 3.0",
+  "currentModule": null,
+  "nextModule": null,
+  "previousRoadmap": "docs/redesign/README.md — M13 held",
+  "modules": [
+    {
+      "id": "M01",
+      "name": "Adaptive interaction",
+      "spec": "modules/M01-input.md",
+      "dependencies": [],
+      "status": "complete",
+      "pendingTasks": [],
+      "validation": [
+        "Chrome touch → mouse → Tab, live reduced motion, visibility subscription and detach passed."
+      ],
+      "decisions": [
+        "Root media and modality attributes, one passive frame queue with batched bounds reads and an 80 ms exit grace. WebGL capability is tested on the actual canvas in M03."
+      ],
+      "issues": [],
+      "completedTasks": [
+        "Track media queries, real pointer type, keyboard and motion on the root. Share passive event scheduling and visibility with exit grace.",
+        "Change modality and motion live. Verify detach, offscreen suspension and keyboard focus without firing an action."
+      ]
+    },
+    {
+      "id": "M02",
+      "name": "Spatial motion",
+      "spec": "modules/M02-planes.md",
+      "dependencies": [
+        "M01"
+      ],
+      "status": "complete",
+      "pendingTasks": [],
+      "validation": [
+        "Chrome 1440 and 390 on both indexes. Observed lit planes, live reset to zero, legible links."
+      ],
+      "decisions": [
+        "Local refs update depth and lighting independently of the stationary actions."
+      ],
+      "issues": [],
+      "completedTasks": [
+        "Separate a material, image and lit edge. Use pointer coordinates, touch scroll, press and focus. Keep controls stationary.",
+        "Inspect both category pages and a narrow layout. Verify no scroll updates while reduced."
+      ]
+    },
+    {
+      "id": "M03",
+      "name": "WebGL foundation",
+      "spec": "modules/M03-renderer.md",
+      "dependencies": [
+        "M02"
+      ],
+      "status": "complete",
+      "pendingTasks": [],
+      "validation": [
+        "Chrome software WebGL 2 showed six meshed layers, zero GL errors on resize and successful loss/restore. Forced null context retained SVG and six anchors."
+      ],
+      "decisions": [
+        "Lazy native WebGL 2, one buffer per independently moving part and procedural meshes. No additional dependencies."
+      ],
+      "issues": [],
+      "completedTasks": [
+        "Build a lazy depth-tested renderer and an original working stack. Reuse mesh buffers, shade edges and metals, fit the viewport and handle context loss.",
+        "Render triangles, resize and force context loss and recovery. Block WebGL and verify SVG and links."
+      ]
+    },
+    {
+      "id": "M04",
+      "name": "Cinematic system",
+      "spec": "modules/M04-core.md",
+      "dependencies": [
+        "M03"
+      ],
+      "status": "complete",
+      "pendingTasks": [],
+      "validation": [
+        "Inspected initial, separated and closing assembly states at 1440px and tapped the API anchor at 390px."
+      ],
+      "decisions": [
+        "A single canvas reads the same board coordinates as the SVG. Scroll changes camera position, compression and exposure. Narrow windows use a linear inline model."
+      ],
+      "issues": [],
+      "completedTasks": [
+        "Carry one GPU assembly through the hero and capabilities. Drive pose, separation, illumination and framing from scroll and input.",
+        "Check first, middle and assembled states and tap a mobile layer link. No scroll capture or hidden headings."
+      ]
+    },
+    {
+      "id": "M05",
+      "name": "Homepage chapters",
+      "spec": "modules/M05-chapters.md",
+      "dependencies": [
+        "M04"
+      ],
+      "status": "complete",
+      "pendingTasks": [],
+      "validation": [
+        "Reviewed eight positions each in desktop dark and phone light, with live graphics, disclosure, résumé and width checks."
+      ],
+      "decisions": [
+        "Original isometric drawings link the career and AI chapters. Real media, split portals and the contact form remain HTML."
+      ],
+      "issues": [],
+      "completedTasks": [
+        "Compose a field guide to the stack, illuminated project openings, a career rail, process assembly, credentials and signature ending. Preserve all original copy and real images.",
+        "Review each section on phone and desktop, check native disclosures, résumé, forms and hash targets."
+      ]
+    },
+    {
+      "id": "M06",
+      "name": "Engineering Museum",
+      "spec": "modules/M06-gallery.md",
+      "dependencies": [
+        "M03"
+      ],
+      "status": "complete",
+      "pendingTasks": [],
+      "validation": [
+        "Checked Chrome desktop dark and touch light, three destinations, three sculpted objects, native disclosure, reduced fallback, PDF download and print iframe creation."
+      ],
+      "decisions": [
+        "Independent on-demand bays share a frame queue. Fixed collapsed triangle normals on the lathe axis and aligned the bronze mounts."
+      ],
+      "issues": [
+        "Physical printing not performed."
+      ],
+      "completedTasks": [
+        "Mount architectural displays with distinct industrial, finance and prototype objects. Light the active exhibit, move the camera and preserve plinth identities.",
+        "Check both themes, vertical touch path, access, notes, print and all three destinations with and without graphics."
+      ]
+    },
+    {
+      "id": "M07",
+      "name": "TenderLink atlas",
+      "spec": "modules/M07-atlas.md",
+      "dependencies": [
+        "M03"
+      ],
+      "status": "complete",
+      "pendingTasks": [],
+      "validation": [
+        "Chrome 1440 dark and 390 touch light. Toggled 3D, selected and inspected topics, switched layers, zoomed and reset. Restored sheet focus."
+      ],
+      "decisions": [
+        "Keep the technical plane coordinates. Matched the 3D tubes to the annotated SVG curves after review found duplicate lines."
+      ],
+      "issues": [],
+      "completedTasks": [
+        "Add a selectable spatial view with raised connected objects. Share selection, pan, zoom and two subject layers. Retain the technical view.",
+        "Change layer, select, fit and reset, check inspector and compact sheet. Verify no invented connections."
+      ]
+    },
+    {
+      "id": "M08",
+      "name": "Spatial SG/OS",
+      "spec": "modules/M08-workspace.md",
+      "dependencies": [
+        "M03"
+      ],
+      "status": "complete",
+      "pendingTasks": [],
+      "validation": [
+        "Verified #split-bill, 3 to 4 shares, restored focus, screenshot app, before/after print events and article at 390 and 1440."
+      ],
+      "decisions": [
+        "The new segmented wheel uses splitPaise results and labels each synthetic share. Extra window layers are inert."
+      ],
+      "issues": [],
+      "completedTasks": [
+        "Build depth-aware app surfaces and transitions and illustrate an existing synthetic example. Keep actual screenshots and the mobile one-app workflow.",
+        "Switch apps, return to launcher, open a deep link and inspect the example, article and print modes."
+      ]
+    },
+    {
+      "id": "M09",
+      "name": "Impossible contact",
+      "spec": "modules/M09-loop.md",
+      "dependencies": [
+        "M03"
+      ],
+      "status": "complete",
+      "pendingTasks": [],
+      "validation": [
+        "Verified desktop and mobile sculptures, focus response and immediate reduced fallback. Form tests for both surfaces passed validation, failed delivery and retry with mocks. 16 export tests passed."
+      ],
+      "decisions": [
+        "Sweep a bevelled copper ribbon through three half twists. Keep form state entirely outside graphics."
+      ],
+      "issues": [],
+      "completedTasks": [
+        "Build a dimensional folded sculpture with a controlled perspective, responsive light and field focus. Leave delivery entirely with MessageForm.",
+        "Verify mouse, touch, reduced motion, failure, validation and mocked delivery. Never signal a simulated delivery as real."
+      ]
+    },
+    {
+      "id": "M10",
+      "name": "Spatial navigation",
+      "spec": "modules/M10-arrival.md",
+      "dependencies": [
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M09"
+      ],
+      "status": "complete",
+      "pendingTasks": [],
+      "validation": [
+        "16 production export tests and four Chrome journeys passed, including interrupted arrival, Back and Forward, restored gallery notes, focus and deep links."
+      ],
+      "decisions": [
+        "Use identifiable cancellable Web Animations on the destination. Previous pathname selects which artifact comes forward on return."
+      ],
+      "issues": [],
+      "completedTasks": [
+        "Connect departure and destination shapes with direction-aware depth, preserve instant history, anchors and input cancellation.",
+        "Test deep URLs, Back and Forward, theme persistence, focus restoration, interrupted movement and reduced motion."
+      ]
+    },
+    {
+      "id": "M11",
+      "name": "Performance and access",
+      "spec": "modules/M11-quality.md",
+      "dependencies": [
+        "M10"
+      ],
+      "status": "complete",
+      "pendingTasks": [],
+      "validation": [
+        "Static fallback, context restoration, idle disposal, and 3 quality and mesh tests passed. Two warm samples per viewport measured 61–62 fps, LCP 348–560 ms and CLS under 0.001."
+      ],
+      "decisions": [
+        "Lower resolution on sustained pressure. Defer GL initialization until idle and skip unrelated keyboard and focus updates."
+      ],
+      "issues": [
+        "Cold desktop warmup reached 4420 ms LCP and 22 sampled fps. No field INP or hardware GPU measurement."
+      ],
+      "completedTasks": [
+        "Adapt resolution to capability and measured pressure. Audit disabled graphics, motion, print, visibility, disposal and failed imports.",
+        "Compare local startup and scroll with the recorded export. Check a forced low tier, theme and context recovery."
+      ]
+    },
+    {
+      "id": "M12",
+      "name": "Integration and validation",
+      "spec": "modules/M12-review.md",
+      "dependencies": [
+        "M11"
+      ],
+      "status": "complete",
+      "pendingTasks": [],
+      "validation": [
+        "Both type checks passed. ESLint zero errors and eight existing warnings. 17 Node and 16 export tests passed. 378 layout cases and 28 axe scans showed zero violations or layout flags. 1,326 contrast samples passed. Verified direct static routes, scripted fallbacks, touch, keyboard and mocked forms."
+      ],
+      "decisions": [
+        "The follow-up test found that :target could disappear on hydration. The route fragment now controls app launch motion explicitly. Saved the tested site in dist and retained the previous ZIP unchanged."
+      ],
+      "issues": [
+        "No hardware phone, native screen reader, live service delivery, field telemetry or hosting deployment. See reports/validation-report.md."
+      ],
+      "completedTasks": [
+        "Exercise all seven routes, document measurements and omissions, refine captures and preserve static deployment.",
+        "Run both type checks, lint, content, export, navigation, form, spatial and responsive checks. Compare both input files by hash."
+      ]
+    }
+  ]
+}

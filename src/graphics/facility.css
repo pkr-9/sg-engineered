@@ -1,0 +1,70 @@
+@media screen {
+  [data-world=facility] :is(.split-section,.credentials,.project-pair,.project-pair article) {display:block}
+  [data-world=facility] :is(.layer-notes li,.career-list > li,.project-pair article,.credentials section) {
+    min-height:80svh;display:flex;flex-direction:column;justify-content:center;gap:.6rem;align-items:flex-start;
+    scroll-margin-top:10svh;
+  }
+  [data-world=facility] .career-list { margin-top:2rem }
+  [data-world=facility] .project-pair .home-eyebrow {align-self:start}
+  [data-world=facility] .workflow { margin-top:2rem }
+  [data-world=facility] .layer-notes li {padding-block:2rem}
+  [data-world=facility] .layer-notes li .skill-port {position:static}
+  [data-world=facility] :is(.model svg,.model::before,.model-label::before,.portrait-plane,.field-drawing,.portal-view) { display:none }
+  [data-world=facility] .architecture {
+    height: auto;
+    position: sticky;
+    top: calc(100svh - 8.6rem);
+    padding: .5rem;
+    align-self: start;
+    z-index: 2;
+    background:hsl(var(--background) / .88);
+    border: 1px solid var(--edge);
+    border-radius:.65rem;
+    width:fit-content;
+  }
+  [data-world=facility] .model {
+    display:flex; justify-content:center; flex-wrap:wrap; aspect-ratio:auto; max-width:none;
+  }
+  [data-world=facility] .model-label {
+    width:auto; position: static; transform:none; min-height:2.75rem; padding-inline:.62rem;
+  }
+  [data-world=facility] .architecture figcaption { width:100% }
+  [data-world=facility] .capability-intro { min-height: 88svh; display:grid;align-content:center }
+}
+@media screen and (min-width:920px) {
+  [data-world=facility] .home-section { width:47% }
+  [data-world=facility] .section-line { flex-wrap:wrap }
+  [data-world=facility] .credentials section {min-height:0;margin-top:2rem}
+  [data-world=facility] .home-contact :is(form,.grid) {grid-template-columns:minmax(0,1fr)}
+  [data-world=facility] .home-contact .signature-line {font-size:clamp(1.5rem,2vw,2.1rem)}
+  [data-world=facility] .home-contact .signature-line { flex-wrap:wrap }
+  [data-world=facility] .workflow-lists {grid-template-columns:1fr}
+  [data-world=facility] .system-story { display:grid;grid-template-columns:46% 54% }
+  [data-world=facility] .architecture { grid-column:2;grid-row:1/3 }
+  [data-world=facility] .home-intro { min-height:calc(100svh - var(--header-height));align-items:start;text-align:left }
+  [data-world=facility] .home-intro h1 {font-size:min(5vw,4.5rem)}
+}
+@media screen and (max-width:919px) {
+  [data-world=facility] :is(.layer-notes li,.career-list > li,.project-pair article,.credentials section,.split-section,.home-contact,.featured .section-line,.capability-intro) {
+    min-height:0;padding:1.4rem 1rem;background:hsl(var(--background) / .97);
+    margin-block:46svh 0; scroll-margin-top:47svh;
+  }
+  [data-world=facility] .split-section .career-list > li {margin-block:0}
+  [data-world=facility] .split-section .career-list > li+li {margin-top:2rem}
+  [data-world=facility] .layer-notes li:first-child {margin-top:1rem}
+  [data-world=facility] #competencies {margin-top:43svh;background:hsl(var(--background))}
+  [data-world=facility] .architecture { position:relative;top:auto }
+  [data-world=facility] .capability-intro {align-content:start;scroll-margin-top:45svh}
+}
+/* Paint the still illustration in the same slot as the first live view.
+   Its link list stays below the introduction in both presentations. */
+@media screen and (max-width:919px) and (prefers-reduced-motion:no-preference) {
+  .cinematic-home .system-story {position:relative}
+  .cinematic-home .home-intro {padding-top:var(--phone-stage,38svh);justify-content:flex-start}
+  .cinematic-home .home-intro > * {background:hsl(var(--background) / .95);width:100%;justify-content:center}
+  .cinematic-home .home-intro h1 {font-size:min(9vw,3rem)}
+  html:not([data-world]) .system-story .model {position:static;aspect-ratio:auto;display:flex;flex-wrap:wrap;justify-content:center}
+  html:not([data-world]) .system-story .model svg {position:absolute;inset:0 auto auto 6%;height:var(--phone-stage,38svh);width:100%}
+  html:not([data-world]) .system-story .model::before,html:not([data-world]) .system-story .model-label::before {display:none}
+  html:not([data-world]) .system-story .model-label {position:static;width:auto;min-height:44px;padding-inline:.6rem;transform:none}
+}

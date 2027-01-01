@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 660 430" fill="none">
+  <defs>
+    <linearGradient id="back" x2=".95" y2=".4">
+      <stop stop-color="#c8bfff"/><stop offset=".1" stop-color="#a190ff"/><stop offset=".6" stop-color="#594ed2"/><stop offset="1" stop-color="#4131a8"/>
+    </linearGradient>
+    <linearGradient id="sheet" x2=".35" y2="1">
+      <stop stop-color="#fff"/><stop offset=".53" stop-color="#d1daff"/><stop offset="1" stop-color="#9596df"/>
+    </linearGradient>
+    <linearGradient id="mint" x2=".4" y2="1">
+      <stop stop-color="#d6fffa"/><stop offset=".34" stop-color="#67e5cd"/><stop offset="1" stop-color="#187c98"/>
+    </linearGradient>
+    <linearGradient id="cover" x1=".15" x2=".64" y2="1">
+      <stop stop-color="#d4d7ff" stop-opacity=".95"/><stop offset=".25" stop-color="#a597fb" stop-opacity=".96"/>
+      <stop offset=".65" stop-color="#8168eb"/><stop offset="1" stop-color="#4530ba"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2=".88" y2=".78">
+      <stop stop-color="#fff"/><stop offset=".37" stop-color="#dfdaff"/><stop offset=".7" stop-color="#bfaaff"/><stop offset="1" stop-color="#7466fa"/>
+    </linearGradient>
+    <linearGradient id="shine" x2=".85" y2=".15">
+      <stop stop-color="#fff" stop-opacity=".04"/><stop offset=".32" stop-color="#d3ceff" stop-opacity=".32"/>
+      <stop offset=".33" stop-color="#fff" stop-opacity="0"/><stop offset=".83" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#b79fff" stop-opacity=".45"/>
+    </linearGradient>
+    <linearGradient id="spine" x2="0" y2="1">
+      <stop stop-color="#6756dc"/><stop offset=".56" stop-color="#2e1989"/><stop offset=".86" stop-color="#8975ff"/><stop offset="1" stop-color="#5742ca"/>
+    </linearGradient>
+    <linearGradient id="gold" x1=".25" x2=".78" y2="1">
+      <stop stop-color="#fff5c6"/><stop offset=".19" stop-color="#ffdb86"/><stop offset=".64" stop-color="#ffab43"/><stop offset="1" stop-color="#f78536"/>
+    </linearGradient>
+    <linearGradient id="edge" x2=".35" y2="1">
+      <stop stop-color="#ffe5a1"/><stop offset=".35" stop-color="#c96624"/><stop offset=".65" stop-color="#ffb63b"/><stop offset=".88" stop-color="#bf581a"/><stop offset="1" stop-color="#ffbe63"/>
+    </linearGradient>
+    <radialGradient id="orb" cx=".32" cy=".22" r=".75">
+      <stop stop-color="white"/><stop offset=".34" stop-color="#9efff0"/><stop offset=".8" stop-color="#37b9d4"/><stop offset="1" stop-color="#2972b8"/>
+    </radialGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#8074ff" stop-opacity=".7"/><stop offset="1" stop-color="#9788ff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur" x="-80%" width="260%" y="-150%" height="400%"><feGaussianBlur stdDeviation="13"/></filter>
+    <filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5"/></filter>
+    <path id="spark" d="M0-12Q1-1 10 0Q1 1 0 12Q-1 1-10 0Q-1-1 0-12" fill="currentColor"/>
+    <path id="folder" d="M182 326 211 193Q215 175 234 175H331Q344 175 354 187L362 196Q369 205 384 205H521Q546 205 539 229L505 337Q499 358 476 358H201Q174 358 182 326Z"/>
+    <path id="rupee" d="M-21-27H21M-21-13H21M-14-27C10-27 10 3-13 3H-18L9 30" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <g id="coin">
+      <circle r="57" cx="-8" cy="5" fill="url(#edge)" stroke="#ffc974" stroke-width="1.5"/>
+      <circle r="55" cx="-7" cy="5" stroke="#803203" stroke-opacity=".32" stroke-width="5" stroke-dasharray="1 4.6"/>
+      <circle r="56" fill="url(#gold)" stroke="#ffecb7" stroke-width="2"/>
+      <circle r="47" stroke="#fff2be" stroke-width="3"/>
+      <circle r="44.5" stroke="#d7792a" stroke-width="2.5"/>
+      <use xlink:href="#rupee" x="-2" y="3" stroke="#c56922"/>
+      <use xlink:href="#rupee" stroke="#ffefb9"/>
+    </g>
+  </defs>
+  <ellipse cx="328" cy="213" rx="313" ry="202" fill="url(#halo)"/>
+  <ellipse cx="341" cy="377" rx="170" ry="15" fill="#241961" opacity=".5" filter="url(#blur)"/>
+  <g stroke="#a9acff" stroke-opacity=".56">
+    <ellipse transform="translate(321 229) rotate(-18)" rx="299" ry="95"/>
+    <ellipse transform="translate(331 225) rotate(18)" rx="269" ry="138" stroke-dasharray="2 6"/>
+  </g>
+  <g color="#e0deff">
+    <use xlink:href="#spark" transform="translate(135 93) scale(.82)"/>
+    <use xlink:href="#spark" transform="translate(573 211) scale(.72)"/>
+    <use xlink:href="#spark" transform="translate(461 33) scale(.55)"/>
+    <use xlink:href="#spark" transform="translate(427 375) scale(.63)"/>
+  </g>
+  <g fill="url(#orb)">
+    <circle cx="81" cy="197" r="9"/>
+    <circle cx="505" cy="64" r="5"/>
+    <circle cx="161" cy="365" r="6"/>
+    <circle cx="582" cy="270" r="12"/>
+  </g>
+  <g transform="translate(-6 35) skewY(-6)">
+    <!-- Folded back and inner pocket -->
+    <path d="M152 327V146Q152 120 178 120H271Q286 120 295 134L303 145H464Q486 145 486 169V340Q486 364 459 364H186Q152 364 152 327" fill="url(#spine)" stroke="#9581fa" stroke-width="2"/>
+    <path d="M157 328V142Q157 117 181 117H274Q286 117 296 129L308 142H468Q490 142 490 167V327L180 351Q157 348 157 328" fill="url(#back)" stroke="url(#rim)" stroke-width="2"/>
+    <path d="M169 150H460V320H169Z" fill="#251963" opacity=".4" filter="url(#soft)"/>
+    <!-- A receipt and a ledger sheet -->
+    <g transform="rotate(-10 306 180)">
+      <rect x="207" y="68" width="168" height="224" rx="17" fill="#8e88d2"/>
+      <rect x="211" y="64" width="168" height="224" rx="17" fill="url(#sheet)" stroke="white" stroke-width="2"/>
+      <path d="M232 90h40m-40 19h102m-102 17h80m-80 17h103" stroke="#7e7cdd" stroke-width="7" stroke-linecap="round"/>
+      <g fill="#9594e6"><circle cx="330" cy="90" r="4"/><circle cx="346" cy="90" r="4"/></g>
+    </g>
+    <g transform="rotate(11 405 161)">
+      <rect x="307" y="85" width="171" height="213" rx="17" fill="#202789" opacity=".25" filter="url(#soft)"/>
+      <rect x="318" y="82" width="173" height="209" rx="17" fill="#3c94ad"/>
+      <rect x="321" y="77" width="173" height="209" rx="17" fill="url(#mint)" stroke="#dffff6" stroke-width="2"/>
+      <path d="M344 103h43M344 117h25" stroke="#198e87" stroke-width="6.5" stroke-linecap="round"/>
+      <g fill="#167e84">
+        <rect x="353" y="148" width="17" height="29" rx="4" opacity=".42"/>
+        <rect x="379" y="130" width="17" height="47" rx="4" opacity=".61"/>
+        <rect x="405" y="145" width="17" height="32" rx="4" opacity=".8"/>
+        <rect x="431" y="110" width="17" height="67" rx="4"/>
+      </g>
+      <path d="M344 185h125" stroke="#248c90" stroke-width="2"/>
+    </g>
+    <use xlink:href="#folder" transform="translate(-9 6)" fill="url(#spine)" stroke="#9781ff" stroke-width="2"/>
+    <use xlink:href="#folder" transform="translate(-4 3)" fill="#9386ff"/>
+    <use xlink:href="#folder" fill="url(#cover)" stroke="url(#rim)" stroke-width="3"/>
+    <use xlink:href="#folder" fill="url(#shine)"/>
+    <path d="M190 324 219 196Q222 182 235 182H336M381 212H520Q537 212 531 230" stroke="#fff" stroke-opacity=".58" stroke-linecap="round" stroke-width="2"/>
+    <path d="M204 352H472Q496 352 500 335L528 248" stroke="#e9d9ff" stroke-linecap="round" opacity=".34" stroke-width="2"/>
+    <g transform="translate(357 274) skewX(-14)">
+      <circle cy="3" r="45" fill="#402693" opacity=".3" filter="url(#soft)"/>
+      <circle r="45" fill="#9b97ff" stroke="#e3dcff" stroke-width="2" fill-opacity=".85"/>
+      <use xlink:href="#rupee" transform="scale(.85) translate(0 3)" stroke="#6f4abc"/>
+      <use xlink:href="#rupee" transform="scale(.85)" stroke="#fcf5ff"/>
+    </g>
+    <path d="M222 327h36m9 0h10" stroke="#e8deff" stroke-linecap="round" stroke-width="5" opacity=".8"/>
+  </g>
+  <use xlink:href="#coin" transform="translate(525 135) rotate(20) scale(.77 .86)"/>
+  <use xlink:href="#coin" transform="translate(136 287) rotate(-19) scale(.56 .68)"/>
+  <g color="white">
+    <use xlink:href="#spark" transform="translate(500 89) scale(1.1)"/>
+    <use xlink:href="#spark" transform="translate(290 182) scale(.96)"/>
+    <use xlink:href="#spark" transform="translate(91 306) scale(.8)"/>
+    <use xlink:href="#spark" transform="translate(484 332) scale(1.1)"/>
+  </g>
+</svg>

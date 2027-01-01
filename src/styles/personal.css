@@ -1,0 +1,259 @@
+.personal-index {
+  padding-top: calc(var(--header-height) + 1.35rem);
+  padding-bottom: var(--section-space);
+  --sgos-edge: hsl(var(--ink) / .22);
+  --sgos-glass: hsl(var(--card) / .72);
+}
+.personal-index > nav { margin-bottom: 1.1rem; }
+.sgos-heading, .sgos-signature, .sgos-meta, .sgos-meta span, .sgos-dock a, .sgos-dock a > span + span, .sgos-audiences dt {
+  display: flex;
+  align-items: center;
+}
+.sgos-heading {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .85rem 1rem;
+  margin-bottom: clamp(1.4rem, 2.4vw, 2rem);
+}
+.sgos-heading h1 {
+  font: 650 var(--display)/1.05 var(--font-display);
+  letter-spacing: -.055em;
+}
+.sgos-heading h1 span, .sgos-signature { color: hsl(var(--ink)); }
+.sgos-signature {
+  gap: .7rem;
+  font: 650 1.35rem/1 var(--font-display);
+  letter-spacing: -.055em;
+}
+.sgos-signature svg { width: 1.9rem; }
+.sgos-signature span {
+  padding: .15rem 0 .15rem 1rem;
+  border-left: 1px solid var(--sgos-edge);
+  margin-left: .35rem;
+  color: hsl(var(--muted-foreground));
+  font: 500 .79rem/1.3 var(--font-code);
+  letter-spacing: .01em;
+}
+.sgos-launcher {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  --inset: clamp(1.5rem, 3.6vw, 3.5rem);
+  background:
+    radial-gradient(ellipse 48% 72% at 71% 61%, hsl(252 93% 75% / .45), transparent),
+    linear-gradient(112deg, hsl(var(--card)) 18%, hsl(var(--secondary)) 48%, hsl(var(--ambient)) 84%);
+  border: 1px solid var(--sgos-edge);
+  border-radius: 1.75rem;
+  box-shadow: inset 0 1px 0 #fff2, 0 24px 54px -29px hsl(var(--shade) / .36);
+}
+.sgos-launcher::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: repeating-radial-gradient(ellipse 83% 59% at 100% 102%, transparent 0 12px, hsl(var(--ink) / .17) 13px, transparent 14px 21px);
+  mask-image: linear-gradient(100deg, transparent 27%, black 98%);
+}
+.sgos-brief {
+  align-self: center;
+  padding: var(--inset) 0 var(--inset) var(--inset);
+}
+.sgos-meta {
+  gap: .5rem 1.15rem;
+  flex-wrap: wrap;
+  font: 500 .8rem/1.4 var(--font-code);
+  color: hsl(var(--ink));
+}
+.sgos-meta span + span {
+  font: 550 .8rem/1.5 var(--font-body);
+  gap: .5rem;
+  color: hsl(var(--warning));
+}
+.sgos-meta span + span::before {
+  content: "";
+  width: .48rem;
+  height: .48rem;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 .22rem hsl(var(--warning) / .12);
+}
+.sgos-brief h2 {
+  margin: .95rem 0 1rem;
+  font: 625 clamp(2.1rem, 3.5vw, 3.25rem)/1.07 var(--font-display);
+  letter-spacing: -.05em;
+  text-wrap: balance;
+}
+.sgos-brief p, .sgos-details dd, .sgos-audiences dd {
+  color: hsl(var(--muted-foreground));
+  font-size: 1rem;
+  line-height: 1.65;
+}
+.sgos-brief p { color: hsl(var(--foreground) / .85); }
+.sgos-brief .project-actions { margin-top: 1.65rem; }
+.sgos-brief .project-actions a { height: 2.95rem; border-radius: .8rem; padding-inline: 1.2rem; }
+.sgos-brief .project-actions a:first-child { box-shadow: 0 .4rem 1.25rem -.5rem hsl(var(--primary) / .45); }
+.sgos-art {
+  background: url("./finance-folder.svg") no-repeat center / contain;
+  margin-block: .25rem;
+  pointer-events: none;
+}
+.sgos-dock {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: .25rem;
+  border-top: 1px solid var(--sgos-edge);
+  padding: 1rem;
+  background: var(--sgos-glass);
+  box-shadow: inset 0 1px 0 #fff2;
+  backdrop-filter: blur(18px);
+}
+.sgos-dock a {
+  flex-direction: column;
+  text-align: center;
+  gap: .75rem;
+  padding: .65rem 0;
+  border-radius: 1rem;
+  font-size: .91rem;
+  font-weight: 550;
+  letter-spacing: -.015em;
+  transition: background-color var(--duration-fast), color var(--duration-fast);
+}
+.sgos-dock a:hover, .sgos-dock a:focus-visible {
+  background: hsl(var(--ink) / .08);
+  color: hsl(var(--ink));
+}
+.sgos-dock a > span + span { gap: .35rem; }
+.sgos-dock a > span + span svg { width: .88rem; height: .88rem; color: hsl(var(--ink)); }
+.sgos-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(3.5rem, 4.6vw, 4.15rem);
+  aspect-ratio: 1;
+  border-radius: 26%;
+  background: linear-gradient(145deg, var(--top), var(--bottom) 84%);
+  box-shadow: inset 0 1px 2px 1px #ffffff90, inset 0 -3px 4px #100e532b,
+              0 2px 0 color-mix(in srgb, var(--bottom) 65%, #0c0d31), 0 7px 15px -6px var(--bottom);
+}
+.sgos-icon::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: inherit;
+  background: linear-gradient(163deg, #ffffff47, #ffffff05 54%, transparent 55%);
+}
+.sgos-icon svg { position: relative; width: 78%; filter: drop-shadow(0 2px 1px #170e402e); }
+.sgos-icon-scenarios { --top: #6ddfff; --bottom: #315eee; }
+.sgos-icon-features { --top: #53f2ce; --bottom: #078684; }
+.sgos-icon-engineering { --top: #c7a1ff; --bottom: #7048da; }
+.sgos-icon-technology { --top: #ffaca2; --bottom: #d54278; }
+.sgos-icon-testing { --top: #ffe49e; --bottom: #f38335; }
+.sgos-icon-screenshots { --top: #ed9dff; --bottom: #9f3ec3; }
+@media (prefers-reduced-motion: no-preference) {
+  .sgos-icon { transition: transform var(--duration-normal) var(--ease-standard); }
+  .sgos-dock a:is(:hover, :focus-visible) .sgos-icon { transform: translateY(-.35rem) scale(1.06); }
+  .sgos-dock a:active .sgos-icon { transform: scale(.95); }
+}
+
+.sgos-details, .sgos-audiences {
+  margin-top: clamp(3rem, 5.5vw, 4.75rem);
+}
+.sgos-details, .sgos-audiences dl {
+  display: grid;
+  gap: 2.5rem clamp(2rem, 6vw, 6rem);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.personal-index h3 {
+  font: 600 clamp(1.65rem, 2.4vw, 2rem)/1.15 var(--font-display);
+  letter-spacing: -.045em;
+  margin-bottom: 1.65rem;
+}
+.personal-index dt {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-bottom: .45rem;
+}
+.sgos-details dl > div + div { margin-top: 1.4rem; }
+.sgos-details ul { padding-left: 1.25rem; list-style: disc; }
+.sgos-details li::marker { color: hsl(var(--ink)); }
+.sgos-preview img { width: 100%; height: auto; max-height: none; }
+.sgos-audiences dl { gap: 2rem; grid-template-columns: repeat(4, 1fr); }
+.sgos-audiences dl > div { border-top: 1px solid var(--sgos-edge); padding-top: 1.35rem; }
+.sgos-audiences dt { gap: .65rem; }
+.sgos-audiences svg { flex: none; width: 1.35rem; color: hsl(var(--ink)); }
+.sgos-audiences dd { font-size: .95rem; }
+
+@media (max-width: 70rem) {
+  .sgos-dock { padding: .8rem .45rem; }
+  .sgos-dock a { font-size: .83rem; }
+  .sgos-dock a > span + span svg { display: none; }
+  .sgos-audiences dl { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 58rem) and (max-height: 51rem) {
+  .personal-index { padding-top: calc(var(--header-height) + 1rem); }
+  .personal-index > nav { margin-bottom: .85rem; }
+  .sgos-heading { margin-bottom: 1.3rem; }
+  .sgos-heading h1 { font-size: min(3.25rem, var(--display)); }
+  .sgos-brief { padding-block: 2rem; }
+  .sgos-dock { padding-block: .65rem; }
+}
+@media (max-width: 58rem) {
+  .sgos-launcher { grid-template-columns: 1.35fr 1fr; }
+  .sgos-brief .project-actions a { padding-inline: .85rem; }
+  .sgos-dock { grid-template-columns: repeat(3, 1fr); row-gap: .65rem; }
+  .sgos-dock a > span + span svg { display: block; }
+  .sgos-details { grid-template-columns: 1fr; }
+  .sgos-preview figure { max-width: 40rem; }
+}
+@media (max-width: 47.999rem) {
+  .personal-index { padding-top: calc(var(--header-height) + 1rem); }
+  .personal-index > nav { margin-bottom: .9rem; }
+  .sgos-heading { align-items: flex-start; flex-direction: column; }
+  .sgos-signature { font-size: 1.05rem; gap: .5rem; }
+  .sgos-signature svg { width: 1.4rem; }
+  .sgos-signature span { font-size: .72rem; padding-left: .8rem; }
+  .sgos-launcher { grid-template-columns: minmax(0, 1fr); border-radius: 1.35rem; }
+  .sgos-brief { padding: 0 var(--inset) var(--inset); }
+  .sgos-brief h2 { font-size: clamp(1.65rem, 6.3vw, 2.2rem); }
+  .sgos-brief p { font-size: .94rem; }
+  .sgos-brief .project-actions { margin-top: 1.25rem; }
+  .sgos-art { grid-row: 1; height: clamp(10.5rem, 41vw, 14rem); }
+  .sgos-launcher::before {
+    mask-image: linear-gradient(transparent, black 18%, transparent 46%);
+  }
+  .sgos-launcher {
+    background:
+      radial-gradient(ellipse 58% 27% at 54% 12%, hsl(252 93% 75% / .52), transparent),
+      linear-gradient(hsl(var(--ambient)), hsl(var(--card)) 42%, hsl(var(--secondary)));
+  }
+}
+@media (max-width: 36rem) {
+  .sgos-launcher { --inset: 1.15rem; }
+  .sgos-dock a > span + span svg { display: none; }
+  .sgos-dock a { font-size: .78rem; text-wrap: balance; }
+  .sgos-icon { width: 3rem; }
+  .sgos-dock { padding-inline: .3rem; }
+  .sgos-meta { font-size: .72rem; }
+  .sgos-brief .project-actions { gap: .55rem; }
+  .sgos-brief .project-actions a { font-size: .825rem; padding-inline: .7rem; flex: 1; }
+  .sgos-audiences dl { grid-template-columns: 1fr; gap: 1.35rem; }
+}
+@media (max-width: 24rem) {
+  .sgos-art { height: 8.75rem; }
+  .sgos-brief .project-actions a { padding-inline: .35rem; }
+}
+@media (max-width: 22rem) {
+  .sgos-brief .project-actions { flex-direction: column; }
+  .sgos-brief .project-actions a { flex: none; }
+  .sgos-dock { grid-template-columns: 1fr 1fr; }
+}
+@media print {
+  .personal-index { width: 100%; padding: 0; }
+  .personal-index nav, .sgos-signature, .sgos-art, .sgos-brief .project-actions { display: none; }
+  .sgos-launcher { display: block; border: 0; background: none; box-shadow: none; }
+  .sgos-brief { padding: 0; }
+  .sgos-details section, .sgos-audiences dl > div { break-inside: avoid; }
+}
