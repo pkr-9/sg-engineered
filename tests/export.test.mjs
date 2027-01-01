@@ -131,11 +131,17 @@ test("the static collection exports all 15 companies and 24 website links withou
   assert.doesNotMatch(html, /tenderlink\.tech|deelhub\.(?:site|in|org|xyz|buzz|shop)\b/);
 });
 
-test("the professional index exports an illustration and direct links to the standalone case study", () => {
+test("the professional index opens the displayed PNG and links directly to the case study", () => {
   const main = documents.get("/projects/professional/").match(/<main\b[^>]*>([\s\S]+?)<\/main>/)[1];
   const study = documents.get("/projects/tenderlink-platform/");
-  const picture = main.match(/<img [^>]*src="(\/assets\/tenderlink-cover-[^"]+\.svg)"/)?.[1];
-  assert.ok(picture && main.includes(`href="${picture}"`));
+  const tag = main.match(/<img [^>]*src="\/assets\/tenderlink-cover-[^"]+\.png"[^>]*>/)?.[0];
+  assert.ok(tag, "Missing TenderLink landing-page image");
+  const picture = tag.match(/src="([^"]+)"/)[1];
+  assert.ok(main.includes(`href="${picture}"`) && study.includes(`src="${picture}"`));
+  const png = readFileSync(join("dist", picture));
+  assert.deepEqual(png, readFileSync("src/data/tenderlink/tenderlink-cover.png"));
+  assert.ok(tag.includes(`width="${png.readUInt32BE(16)}"`) && tag.includes(`height="${png.readUInt32BE(20)}"`));
+  assert.match(tag, /alt="TenderLink homepage/);
   for (const value of ["TenderLink", "My contribution", "Ashwamedh Motors Pvt. Ltd.", "completed", "Spring Boot",
     "PostgreSQL", "Tender workflow", "https://etenderlink.com/", 'href="/projects#major-projects"']) {
     assert.ok(main.includes(value), value);

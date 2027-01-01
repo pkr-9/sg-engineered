@@ -1,0 +1,7 @@
+build,profile,lighthouse,browser_benchmark,performance,accessibility,best_practices,seo,LCP_ms,TBT_ms,CLS,observed_utc
+pre-redesign,mobile,13.9.1,1744,64,98,96,100,23078.3577,362,0,2026-12-31T17:29:01.744Z
+pre-redesign,desktop,13.9.1,1919.5,78,98,96,100,4196.7375,41,0,2026-12-31T17:35:43.325Z
+4.0 before geometry reuse,mobile,13.9.1,1279.5,40,100,96,100,4098.2318,3858.5,0,2027-01-01T03:20:38.605Z
+4.0 before geometry reuse,desktop,13.9.1,1280,65,100,96,100,868.3257,766.0,0.0288,2027-01-01T03:21:08.022Z
+4.0 release,mobile,13.9.1,1637.5,49,100,96,100,3792.6718,1611.0,0,2027-01-01T03:26:13.627Z
+4.0 release,desktop,13.9.1,2017,75,100,96,100,379.0579,503.0,0.0288,2027-01-01T03:26:33.171Z

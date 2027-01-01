@@ -50,7 +50,13 @@ export function readTenderLink(input: unknown) {
   const data = tenderLink.parse(input);
   checkIds(data.platforms.map(item => item.id));
   checkIds([...data.majorFeatures, ...data.engineeringCaseStudies].map(item => item.id));
-  return data;
+  // The source still describes the retired SVG. Match both public projections
+  // to the landing-page PNG used by the shared TenderLinkCover component.
+  return { ...data, image: {
+    width: 1349, height: 747,
+    alt: "TenderLink homepage with a free trial offer and panels for matching, GeM integration, alerts and bid compliance.",
+    caption: "TenderLink landing page for government, private and NGO tenders in India.",
+  } };
 }
 
 export function professionalSummary(data: ReturnType<typeof readTenderLink>) {

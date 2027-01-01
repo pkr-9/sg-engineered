@@ -1,13 +1,12 @@
 import { usePlanes } from "@/spatial/motion";
 import { PortfolioImage } from "@/components/PortfolioImage";
 import {
-  ArrowRight, ArrowUpRight, Blocks, Braces, Building2, CircleCheck, GitBranch, Maximize2, SquareTerminal,
+  ArrowRight, ArrowUpRight, Blocks, Braces, Building2, CircleCheck, GitBranch, SquareTerminal,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { tenderLink } from "@/data/project-registry";
 import data from "@/data/tenderlink/tenderlink.json?summary";
 import workflow from "@/data/tenderlink/tenderlink.json?workflow";
-import cover from "@/data/tenderlink/tenderlink-cover.svg";
 import { TenderLinkActions, TenderLinkCover } from "./TenderLinkOverview";
 
 const stageLabels = {
@@ -41,10 +40,7 @@ function TenderLinkOverview() {
         <TenderLinkActions />
       </div>
       <div ref={plane} className="professional-drawing">
-        <a href={cover} target="_blank" rel="noopener noreferrer">
-          <Maximize2 aria-hidden /> Open illustration <span className="sr-only">in a new tab</span>
-        </a>
-        <TenderLinkCover />
+        <TenderLinkCover enlarge />
       </div>
     </div>
   );

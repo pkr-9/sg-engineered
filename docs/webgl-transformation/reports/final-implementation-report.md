@@ -72,7 +72,7 @@ Tests ran against the production directory served on loopback. The export includ
 | /projects/personal-finance-tracker-platform/ | Finance Tracker workspace and reading mode |
 | /contact/ | Contact and direct email |
 
-The custom export still creates full HTML for each route. Use the contents of dist at the domain root with ordinary directory-index serving. The standalone 404 document is available for the host's error-page configuration. The website needs no Node process on the server. The older shared-hosting handoff remains on hold. Its ZIP was left as found. There was no upload, deployment, push or live email.
+The custom export still creates full HTML for each route. Use the contents of dist at the domain root with ordinary directory-index serving. The standalone 404 document is available for the host's error-page configuration. The website needs no Node process on the server. The subsequent [M13 shared-hosting handoff](../../redesign/handoff/README.md) supersedes this implementation snapshot for packaging and release checks. There was no upload, deployment, push or live email.
 
 ### Results
 

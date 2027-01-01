@@ -29,7 +29,7 @@ export function group(parent: T.Object3D, x=0,y=0,z=0) {
 
 // Convert the portfolio's interleaved milled surfaces into a single draw per assembly.
 // Vertex colors are authored in sRGB. Emissive inlays contribute in linear space.
-export function cast(parent: T.Object3D, source: Mill, metallic=.43, roughness=.36) {
+export function surface(source: Mill) {
   const geometry = new T.BufferGeometry();
   const verts = source.vertices;
   const count = verts.length / 10;
@@ -50,6 +50,11 @@ export function cast(parent: T.Object3D, source: Mill, metallic=.43, roughness=.
   geometry.setAttribute("normal",new T.BufferAttribute(normals,3));
   geometry.setAttribute("color",new T.BufferAttribute(colors,3));
   geometry.setAttribute("inlay",new T.BufferAttribute(glow,1));
+  return geometry;
+}
+
+export function cast(parent: T.Object3D, source: Mill | T.BufferGeometry, metallic=.43, roughness=.36) {
+  const geometry = source instanceof T.BufferGeometry ? source : surface(source);
   const mat = new T.MeshStandardMaterial({vertexColors:true,metalness:metallic,roughness,side:T.DoubleSide});
   mat.onBeforeCompile = shader => {
     shader.vertexShader = "attribute float inlay; varying float shine;\n" + shader.vertexShader.replace(
@@ -79,49 +84,62 @@ export function podium(parent: T.Group, p: Palette, size=1) {
     const a = i*tau/64;
     m.beam([2*Math.cos(a),.61,2*Math.sin(a)],[(i%4?1.94:1.82)*Math.cos(a),.61,(i%4?1.94:1.82)*Math.sin(a)],.014,p.white);
   }
-  cast(parent,m).scale.set(size,1,size);
+  const stand = cast(parent,m);
+  stand.scale.set(size,1,size);
+  return stand;
 }
 
 // A continuous rail gallery. Successive bays share sightlines down the nave.
 export function hall(parent:T.Group, p:Palette, length:number, style:WorldId) {
   const m = new Mill();
   const classical = style === "museum" || style === "chamber";
-  for(let i=-1;i<=length;i++) {
-    const z=-i*12;
-    m.box(0,-.14,z,14,.27,11.99,p.stone);
-    m.box(0,7.65,z,14,.3,12,p.dark);
-    for (let j=-2;j<=2;j++) {
-      m.box(j*2.5,-.005,z,.016,.014,12,p.dark);
-      m.box(0,0,z+j*2.4,14,.01,.016,p.dark);
-    }
-    for(const s of [-1,1]) {
-      m.box(s*6.8,3.75,z,.2,7.5,12,p.stone);
-      m.box(s*5.8,.06,z,.07,.04,12,p.glow);
-      m.box(s*3.75,.02,z,.025,.02,12,p.trim);
-      m.box(s*3.6,7.37,z,.3,.16,12,p.white);
-      for(let k=0;k<3;k++) {
-        const at=z-4+k*4;
-        m.box(s*6.53,3.4,at,.3,6.3,3.65,p.dark);
-        m.box(s*6.32,3.5,at,.18,5.65,3.14,p.stone);
-        for (let t=-2;t<=2;t++) m.box(s*6.19,3.5,at+t*.58,.08,5.6,.04,p.steel);
-        m.box(s*6.04,2.64,at,.1,.036,4,p.glow);
-        const a:Vec = [s*5.83,.05,at+2];
-        const b:Vec = [s*5.83,5,at+2];
-        const c:Vec = [s*3.94,7.16,at+2];
-        if (classical) drum(m,.26,0,5,p.steel,a[0],a[2],12);
-        else m.beam(a,b,.4,p.steel);
-        m.beam(b,c,.4,p.steel);
-        m.beam(c,[0,7.16,c[2]],.4,p.steel);
-        m.box(a[0],.33,a[2],.81,.66,.78,p.dark);
-        m.box(a[0],.68,a[2],.77,.045,.76,p.glow);
-        m.box(s*5.57,3.25,a[2],.04,3.3,.068,p.glow);
-        m.beam([s*5.55,5,at+2],[s*3.83,6.87,at+2],.06,p.glow);
-        m.box(s*2.12,6.9,at+2,3.32,.04,.07,p.trim);
-      }
+  // Build one section at the origin. Copies share buffers and material, and
+  // Three can cull sections behind the camera or beyond its far plane.
+  const z=0;
+  m.box(0,-.14,z,14,.27,11.99,p.stone);
+  m.box(0,7.65,z,14,.3,12,p.dark);
+  for (let j=-2;j<=2;j++) {
+    m.box(j*2.5,-.005,z,.016,.014,12,p.dark);
+    m.box(0,0,z+j*2.4,14,.01,.016,p.dark);
+  }
+  for(const s of [-1,1]) {
+    m.box(s*6.8,3.75,z,.2,7.5,12,p.stone);
+    m.box(s*5.8,.06,z,.07,.04,12,p.glow);
+    m.box(s*3.75,.02,z,.025,.02,12,p.trim);
+    m.box(s*3.6,7.37,z,.3,.16,12,p.white);
+    for(let k=0;k<3;k++) {
+      const at=z-4+k*4;
+      m.box(s*6.53,3.4,at,.3,6.3,3.65,p.dark);
+      m.box(s*6.32,3.5,at,.18,5.65,3.14,p.stone);
+      for (let t=-2;t<=2;t++) m.box(s*6.19,3.5,at+t*.58,.08,5.6,.04,p.steel);
+      m.box(s*6.04,2.64,at,.1,.036,4,p.glow);
+      const a:Vec = [s*5.83,.05,at+2];
+      const b:Vec = [s*5.83,5,at+2];
+      const c:Vec = [s*3.94,7.16,at+2];
+      if (classical) drum(m,.26,0,5,p.steel,a[0],a[2],12);
+      else m.beam(a,b,.4,p.steel);
+      m.beam(b,c,.4,p.steel);
+      m.beam(c,[0,7.16,c[2]],.4,p.steel);
+      m.box(a[0],.33,a[2],.81,.66,.78,p.dark);
+      m.box(a[0],.68,a[2],.77,.045,.76,p.glow);
+      m.box(s*5.57,3.25,a[2],.04,3.3,.068,p.glow);
+      m.beam([s*5.55,5,at+2],[s*3.83,6.87,at+2],.06,p.glow);
+      m.box(s*2.12,6.9,at+2,3.32,.04,.07,p.trim);
     }
   }
-  m.box(0,3.6,-length*12-5,14,8,.2,p.stone);
-  cast(parent,m,.22,.52).castShadow=false;
+  const shell=new T.Object3D();
+  parent.add(shell);
+  const section=cast(shell,m,.22,.52);
+  section.castShadow=false;
+  for(let i=-1;i<=length;i++) {
+    if(i===0) continue;
+    const copy=section.clone();
+    copy.position.z=-i*12;
+    shell.add(copy);
+  }
+  const end=new Mill();
+  end.box(0,3.6,-length*12-5,14,8,.2,p.stone);
+  cast(shell,end,.22,.52).castShadow=false;
 }
 
 export function dispose(root:T.Object3D) {

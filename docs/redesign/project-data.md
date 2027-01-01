@@ -46,7 +46,7 @@ The [canvas model](../../src/components/projects/professional/canvas/model.ts) s
 | `engineeringCaseStudies[]` | Six inspector stories with problem, risk, steps, tradeoff, outcome and demonstrated skills |
 | `qualityAndDelivery`, `impact` | Testing, delivery, observability, four design targets and qualitative outcomes. The measured-results list is empty. |
 
-Use the [local SVG](../../src/data/tenderlink/tenderlink-cover.svg) for the document’s unresolved `image.src`. Preserve its alternative text, size and illustration caption. Keep any existing approved screenshots clearly distinguished from the illustration.
+The [landing page PNG](../../src/data/tenderlink/tenderlink-cover.png) supersedes the illustration described by the original JSON. The build reader supplies its dimensions, caption and alternative text to both public projections. The index opens the same image displayed by the case study. The export test checks the PNG bytes and dimensions against the rendered markup.
 
 **Publication check** — Select approved public fields at build time before importing data into browser code. Hiding a field in JSX still leaves it accessible if bundled. Inspect exported HTML, JS, data files and any source maps for `editorialMetadata`, private source paths and unintended disclosures. Keep the existing project status within the scope of the portfolio narrative. Do not infer independently verified deployment, adoption or operational results.
 

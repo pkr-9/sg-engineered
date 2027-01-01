@@ -2,6 +2,8 @@
 
 The five environments use one shared header, footer and set of controls. The professional and personal project families keep separate page components and JSON readers.
 
+For SG Engineered 4.0, use the [art direction](../webgl-transformation/04-art-direction.md) and [graphics architecture](../webgl-transformation/03-graphics-architecture.md) for the current environments. The controls and reading surfaces below also serve visitors using the static illustrations. See [maintenance](handoff/maintenance.md) for project, canvas and SG/OS changes.
+
 ## Choose a palette
 
 Set each route’s `environment` in [pages.ts](../../src/data/pages.ts). The static exporter writes it on the HTML element. [useEnvironment](../../src/hooks/use-environment.ts) updates it on client navigation before paint, including history traversal. Dialogs rendered under the document body inherit the same palette.

@@ -1,5 +1,7 @@
 # Integration checks
 
+This page records M12. For the current release, use the [4.0 quality review](handoff/README.md), which includes Lighthouse, browser coverage and the archive verification results.
+
 ## Reproduce the checks
 
 Run the [local build and browser checks](static-hosting.md#build-assets-and-browser-checks) against the production export. The [navigation test](../../tests/navigation.browser.py) uses a directory-index HTTP server with no application fallback. It covers keyboard activation, motion preferences, interrupted arrival effects, the gallery's open notes and scroll offset, Back, Forward, the Projects breadcrumb, mobile menu focus and a Finance Tracker deep link. [Export tests](../../tests/export.test.mjs) check per-page assets, metadata, links, filename case, sitemap and the standalone error document.

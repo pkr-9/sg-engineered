@@ -2,7 +2,7 @@
 
 **The Multiverse of Engineering** · Five planned visual environments · Three project categories · Seven public routes
 
-**Current checkpoint** — M00 through M12 are complete. M13 is next. See the [design system](design-system.md), [project data guide](project-data.md) and [static hosting guide](static-hosting.md).
+**Current checkpoint** — M00 through M13 are complete. The [SG Engineered 4.0 release review](handoff/README.md) records the local handoff, remaining performance targets and checks that need a live host. See the [design system](design-system.md), [project data guide](project-data.md), [maintenance notes](handoff/maintenance.md) and [static hosting guide](static-hosting.md).
 
 ## What visitors will see
 
@@ -234,6 +234,8 @@ Align the conflicting font declarations in `index.html` and Tailwind. Prefer Spa
 - A plain file server served all seven directory routes with slash redirects, explicit indexes, direct bookmarks, refreshes and history with and without JavaScript. Missing paths returned HTTP 404. Verified the sitemap, metadata, link targets, case-sensitive local assets and standalone error document. All 102 ZIP entries matched the export byte for byte. No production deployment was performed.
 
 #### M13 · Quality review and shared-hosting handoff
+
+**Complete for the local 4.0 release.** See the [review and evidence](handoff/README.md), [file inventory](handoff/files.csv) and [archive checksum](handoff/release.sha256).
 
 **Needs M12.** Run production build, lint, both TypeScript checks, content tests, browser tests and static output checks. Verify WCAG 2.2 AA criteria with automated checks plus manual keyboard, focus, screen-reader, touch and contrast review. Inspect Chromium, Firefox and WebKit where available.
 

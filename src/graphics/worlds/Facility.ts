@@ -5,15 +5,14 @@ import { clamp } from "../timeline";
 import { plate } from "@/spatial/core";
 import { links, ledger } from "@/spatial/gallery";
 import { palette } from "../kit";
-import { cast, group, hall, Mill, podium, type Palette } from "../kit";
+import { cast, group, hall, Mill, podium, surface, type Palette } from "../kit";
 import { imagePanel, portal, label } from "../display";
 import type { Builder, Stop } from "../types";
 
-function core(room:T.Group,p:Palette) {
-  podium(room,p);
+function core(room:T.Group,p:Palette,boards:T.BufferGeometry[]) {
   const stack=group(room,0,.89);
   const parts=layers.map(({id},i)=>{
-    const board=cast(stack,plate(i),.32,.3);
+    const board=cast(stack,boards[i],.32,.3);
     board.userData.action='.model-label[href="#layer-'+id+'"]';
     return board;
   });
@@ -31,7 +30,12 @@ function core(room:T.Group,p:Palette) {
 export const build:Builder=p=>{
   const root=new T.Group();
   hall(root,p,9,"facility");
-  const entrance=core(group(root),p);
+  // Share immutable surfaces within this visit. Each interactive board still
+  // has its own transform and material for independent highlighting.
+  const boards=layers.map((_,i)=>surface(plate(i)));
+  const start=group(root);
+  const stand=podium(start,p);
+  const entrance=core(start,p,boards);
   const portrait=group(root,-1,0,-12);
   portal(portrait,p,1.94,4.08);
   const frame=new Mill();
@@ -44,7 +48,9 @@ export const build:Builder=p=>{
     {name:"Core",selector:".home-intro",eye:[2.25,4.21,7.45],aim:[0,2.13,0],fov:48},
     {name:"Portrait",selector:"#architecture",eye:[-2.1,2.6,-5.32],aim:[-1,2.32,-12]},
   ];
-  const model=core(group(root,0,0,-24),p);
+  const inspectionRoom=group(root,0,0,-24);
+  inspectionRoom.add(stand.clone());
+  const model=core(inspectionRoom,p,boards);
   layers.forEach(({id},i)=>{
     const h=4.52-i*.69;
     stops.push({name:id,selector:"#layer-"+id,eye:[-2.4+i*.91,h+1.16,-17.36],aim:[0,h,-23.52],fov:43});
@@ -69,8 +75,8 @@ export const build:Builder=p=>{
       eye:[-x,3.22,z+7.2],aim:[x,2.33,z]});
   });
   const bench=group(root,0,0,-60);
-  podium(bench,p);
-  const sample=cast(bench,plate(0));
+  bench.add(stand.clone());
+  const sample=cast(bench,boards[0]);
   sample.scale.setScalar(1.19);
   sample.position.y=1.19;
   const inspection=portal(bench,p,2,2.36);
@@ -92,11 +98,12 @@ export const build:Builder=p=>{
     return {gate,inner,object};
   });
   const end=group(root,0,0,-108);
-  const finish=core(end,p);
+  end.add(stand.clone());
+  const finish=core(end,p,boards);
   const sign=group(end,0,0,-.68);
   imagePanel(sign,"/assets/images/logo.png",1.95,1.95,3.95);
   const archive=group(root,0,0,-96);
-  podium(archive,p);
+  archive.add(stand.clone());
   const books=new Mill();
   for(let i=0;i<8;i++){
     const x=-1.32+i*.38,h=2.3+(i%3)*.37;

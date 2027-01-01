@@ -1,0 +1,15 @@
+route,viewport_px,first_focus_after_skip,focus_visible,top_px,bottom_px,virtual_reader_h1_at_1440,solid_text_checks_both_themes_at_1440,lowest_normal_ratio,lowest_large_ratio,layered_text_excluded
+/,1440,View projects,True,569,619,"heading, Java Full-Stack Software Engineer., level 1",308,5,5.51,22
+/projects/,1440,Download Resume,True,153,197,"heading, Software Engineering Museum, level 1",150,5.6,5.8,86
+/projects/professional/,1440,Projects,True,112,156,"heading, Professional Projects, level 1",102,6.12,6.41,0
+/projects/tenderlink-platform/,1440,Projects,True,101,118,"heading, TenderLink, level 1",730,5.16,6.41,26
+/projects/personal/,1440,Projects,True,103,120,"heading, Personal Projects, level 1",106,6.3,6.3,20
+/projects/personal-finance-tracker-platform/,1440,Projects,True,101,118,"heading, Personal Finance Tracker Platform, level 1",80,6.05,6.3,70
+/contact/,1440,GitHub,True,768,812,"heading, Let’s build something unexpected., level 1",62,5.84,5.25,16
+/,390,View projects,True,418,465,,,,,
+/projects/,390,Download Resume,True,190,234,,,,,
+/projects/professional/,390,Projects,True,84,128,,,,,
+/projects/tenderlink-platform/,390,Projects,True,89,106,,,,,
+/projects/personal/,390,Projects,True,85,102,,,,,
+/projects/personal-finance-tracker-platform/,390,Projects,True,89,106,,,,,
+/contact/,390,GitHub,True,623,667,,,,,

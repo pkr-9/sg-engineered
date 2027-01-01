@@ -148,7 +148,8 @@ test("professional routes render the company, website and source-specific engine
     const { html, status } = await render(path);
     assert.equal(status, 200);
     assert.match(html, /Ashwamedh Motors Pvt. Ltd./);
-    assert.match(html, /tenderlink-cover\.svg/);
+    assert.match(html, /tenderlink-cover\.png/);
+    assert.doesNotMatch(html, /tenderlink-cover\.svg/);
     assert.ok(html.includes(`href="${tender.links.website.url}"`));
     assert.doesNotMatch(html, /Finance Tracker|editorialMetadata/);
     if (path.endsWith("platform")) {
@@ -169,7 +170,8 @@ test("the professional index only requests the three linked TenderLink workflow 
   for (const { id } of stages) {
     assert.ok(html.includes(`href="/projects/tenderlink-platform#${id}"`), id);
   }
-  for (const text of [tender.name, tender.category, tender.status, tender.shortDescription, tender.image.alt, tender.image.caption]) {
+  const {image} = readTenderLink(tender);
+  for (const text of [tender.name, tender.category, tender.status, tender.shortDescription, image.alt, image.caption]) {
     assert.ok(html.includes(text), text);
   }
   const sample = structuredClone(tender);

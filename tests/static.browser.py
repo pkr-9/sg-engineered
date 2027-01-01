@@ -1,7 +1,11 @@
 """Check standalone exported documents on a plain directory server, including no-script loads."""
 
+import argparse
+import tempfile
 import urllib.error
 import urllib.request
+from urllib.parse import quote
+from zipfile import ZipFile
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -26,17 +30,27 @@ class Static(SimpleHTTPRequestHandler):
 
 
 def check_http(origin):
+    for file in ROOT.rglob("*"):
+        if file.is_file():
+            url = origin + "/" + quote(file.relative_to(ROOT).as_posix())
+            with urllib.request.urlopen(url) as response:
+                assert response.status == 200 and response.read() == file.read_bytes(), url
+                if file.suffix == ".js":
+                    assert response.headers.get_content_type() in ("text/javascript", "application/javascript"), url
+                if file.suffix == ".css":
+                    assert response.headers.get_content_type() == "text/css", url
     for path in ROUTES:
         doc = (ROOT / path.strip("/") / "index.html").read_bytes()
         for url in dict.fromkeys([path.rstrip("/"), path, path+"index.html"]):
             with urllib.request.urlopen(origin+url) as response:
                 assert response.status == 200 and response.read() == doc, url
-    try:
-        urllib.request.urlopen(origin+"/projects/does-not-exist")
-        raise AssertionError("Missing route returned content")
-    except urllib.error.HTTPError as error:
-        assert error.code == 404
-    print("Directory, slash redirect, index document and missing path checks passed")
+    for missing in ["/projects/does-not-exist", "/assets/does-not-exist.js"]:
+        try:
+            urllib.request.urlopen(origin+missing)
+            raise AssertionError("Missing URL returned content: "+missing)
+        except urllib.error.HTTPError as error:
+            assert error.code == 404
+    print("All files, scripts, styles, directory indexes, redirects and missing paths passed")
 
 
 def check_browser(browser, origin, scripted, width):
@@ -96,9 +110,9 @@ def check_browser(browser, origin, scripted, width):
     ctx.close()
 
 
-if __name__=="__main__":
+def exercise(directory):
     ThreadingHTTPServer.request_queue_size = 64
-    with ThreadingHTTPServer(("127.0.0.1",0),partial(Static,directory=str(ROOT))) as server:
+    with ThreadingHTTPServer(("127.0.0.1",0),partial(Static,directory=str(directory))) as server:
         Thread(target=server.serve_forever, daemon=True).start()
         host=f"http://127.0.0.1:{server.server_port}"
         try:
@@ -110,3 +124,22 @@ if __name__=="__main__":
                 chrome.close()
         finally:
             server.shutdown()
+
+
+if __name__=="__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--archive", type=Path, help="Serve an isolated extraction and compare responses to dist")
+    archive = parser.parse_args().archive
+    if archive:
+        with tempfile.TemporaryDirectory() as stage, ZipFile(archive) as release:
+            paths = sorted(f.relative_to(ROOT).as_posix() for f in ROOT.rglob("*") if f.is_file())
+            if sorted(release.namelist()) != paths:
+                raise ValueError("The ZIP must contain exactly the dist files at its root")
+            for name in paths:
+                content = (ROOT / name).read_bytes()
+                if release.getinfo(name).file_size != len(content) or release.read(name) != content:
+                    raise ValueError("Unexpected ZIP content: "+name)
+                release.extract(name, stage)
+            exercise(stage)
+    else:
+        exercise(ROOT)
