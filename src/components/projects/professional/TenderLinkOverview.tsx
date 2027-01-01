@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { tenderLink } from "@/data/project-registry";
 import data from "@/data/tenderlink/tenderlink.json?summary";
-import cover from "@/data/tenderlink/tenderlink-cover.svg";
+import cover from "@/data/tenderlink/tenderlink-cover.png";
 
 export function TenderLinkCover() {
   const { alt, width, height, caption } = data.image;
